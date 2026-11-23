@@ -3,6 +3,15 @@
 **王子乐** · 南方科技大学 2026 级 · 树礼书院 · 深圳
 
 方向 **数据科学 / 人工智能**。
+
+<p>
+  <a href="https://awesome639.github.io/"><b>Website</b></a> ·
+  <a href="https://www.linkedin.com/in/子乐-王-576886451/">LinkedIn</a> ·
+  <a href="https://www.kaggle.com/andrewoscar">Kaggle</a> ·
+  <a href="https://zindi.world/user/andrewoscar">Zindi</a> ·
+  <a href="https://orcid.org/0009-0003-6134-6996">ORCID</a> ·
+  <a href="mailto:12610701@mail.sustech.edu.cn">Email</a>
+</p>
 喜欢做**能真的用起来**的东西 —— 不是 demo，是能上线、能给人用的那种。
 
 ---
