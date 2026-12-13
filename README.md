@@ -1,17 +1,19 @@
-# Hi, I'm Andrew Oscar 👋
+# Hi, I'm Zile WANG · 王子乐 👋
 
-**王子乐** · 南方科技大学 2026 级 · 树礼书院 · 深圳
+**南方科技大学 2026 级 · 树礼书院 · 深圳**  
+（自取英文名 Andrew Oscar）
 
-方向 **数据科学 / 人工智能**。
+方向 **数据科学 / 人工智能 / HarmonyOS 开发**。
 
 <p>
   <a href="https://awesome639.github.io/"><b>Website</b></a> ·
-  <a href="https://www.linkedin.com/in/子乐-王-576886451/">LinkedIn</a> ·
+  <a href="https://www.linkedin.com/in/%E5%AD%90%E4%B9%90-%E7%8E%8B-576886451/">LinkedIn</a> ·
   <a href="https://www.kaggle.com/andrewoscar">Kaggle</a> ·
   <a href="https://zindi.world/user/andrewoscar">Zindi</a> ·
   <a href="https://orcid.org/0009-0003-6134-6996">ORCID</a> ·
   <a href="mailto:12610701@mail.sustech.edu.cn">Email</a>
 </p>
+
 喜欢做**能真的用起来**的东西 —— 不是 demo，是能上线、能给人用的那种。
 
 ---
@@ -20,7 +22,7 @@
 
 ### [One More · 一局](https://github.com/AWEsome639/one-more)
 
-**355 款小游戏，不用联网也能玩。**（v2.0.1）
+**355 款小游戏，不用联网也能玩。**（已发布 v2.0.1）
 
 <p>
   <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/01-首页.png" width="150">
@@ -28,12 +30,12 @@
   <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/05-游戏内页.png" width="150">
 </p>
 
-- HarmonyOS 原生（ArkTS / ArkUI），**420 个 `.ets`** 文件从零写出；v2.0 起要求 HarmonyOS 6.0（API 20）
+- HarmonyOS 原生（ArkTS / ArkUI），已发布版 420 个 `.ets` 文件从零写出；v2.0 起要求 HarmonyOS 6.0（API 20）
 - 完全离线 · 零采集 · 无广告 · 无内购
 - 12 种语言 · 深色模式 · 成长系统 · 355 款通关进度
+- **v2.1.0 开发中**：扩展到 394 款、18 种语言、100 个成就，每天推进
 
-> 已经把「想法 → 代码 → 上架」这条路完整走了一遍：v1.0 走邀请测试上过架；
-> v2.0.1 因个人开发者拿不到游戏版号，改走邀请测试与指定设备安装。
+> 已经把「想法 → 代码 → 上架」这条路完整走了一遍：v1.0 走邀请测试上过架；v2.0.1 已发布；v2.1.0 正在持续迭代。
 
 ---
 
@@ -83,8 +85,8 @@
 
 | | |
 |---|---|
-| 写过的最大的项目 | **355 款游戏 / 420 个 `.ets` 源文件** |
-| 上过架的鸿蒙应用 | 1 个（v1.0 邀请测试；v2.0.1 制作中） |
+| 写过的最大的项目 | **355 款游戏已发布（v2.0.1）／420 个 `.ets` 源文件** |
+| 上过架的鸿蒙应用 | 1 个（v1.0 邀请测试；v2.0.1 已发布，v2.1.0 迭代中） |
 | 数据竞赛 | 84 项报名 · 18 项有名次 · 最好前 3.7%；Zindi 两次进前十（第 7/190、前 10/469） |
 | 最常待的地方 | 图书馆三楼靠窗 |
 
