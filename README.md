@@ -92,6 +92,16 @@
 
 ---
 
+## ✍️ 写过的一些东西
+
+喜欢把踩过的坑写成能复算的记录，不写鸡汤：
+
+- [用「可复算门禁」维护 394 款游戏](https://github.com/AWEsome639/one-more/issues/3) —— 一个人的大项目怎么不靠肉眼验收
+- [门禁自己骗了人：一次 DevEco 密文误报与 allowlist 的静默失效](https://github.com/AWEsome639/one-more/issues/4) —— 降级路径不可观测时会发生什么
+- [84 场竞赛后，我最重要的三条经验](https://github.com/AWEsome639/data-science-competitions/issues/1) —— 先修尺子再量东西
+
+---
+
 ## 📫 找我
 
 - 邮箱：**12610701@mail.sustech.edu.cn**
