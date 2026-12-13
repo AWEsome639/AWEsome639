@@ -100,6 +100,8 @@
 - [门禁自己骗了人：一次 DevEco 密文误报与 allowlist 的静默失效](https://github.com/AWEsome639/one-more/issues/4) —— 降级路径不可观测时会发生什么
 - [84 场竞赛后，我最重要的三条经验](https://github.com/AWEsome639/data-science-competitions/issues/1) —— 先修尺子再量东西
 
+一共 **60 篇**，按 8 个系列整理在 👉 **[写作索引页](https://awesome639.github.io/writing.html)**：可复算门禁逐条、交付总览逐项、治理文件逐条、README 逐节、竞赛代码逐目录、证据边界、writeup 配图逐张，外加 10 篇长文。每篇都带复算命令或证据路径；网关重试产生的一篇重复已关闭，索引里只收唯一的那份。
+
 ---
 
 ## 📫 找我
