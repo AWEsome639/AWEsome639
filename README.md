@@ -24,6 +24,8 @@
 
 **355 款小游戏，不用联网也能玩。**（已发布 v2.0.1）
 
+[![Latest release](https://img.shields.io/github/v/release/AWEsome639/one-more?style=flat-square)](https://github.com/AWEsome639/one-more/releases/latest)
+
 <p>
   <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/01-首页.png" width="150">
   <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/04-AZ列表.png" width="150">
