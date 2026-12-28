@@ -55,6 +55,22 @@
 
 **commit**：`284ae0e4`（nfl-bdb）、`ebbffe41`（underwater）、`8a137c63`（tianchi）、`9ca0bd3a`（shihai-nfl-figs）、`c937af57`（cad2bim-work）、`9ed26d78`（gallery 分组 + 26 张计数）
 
+## Round 6 · 2026-12-28
+
+**做了什么**
+
+- **再生 3 张**：双机对弈（局域网，两块相对面板）、螺旋网格（刷题的长跑曲线）、点云剖面（八类语义点云分层）
+- `one-more` README 在截图带下面加一条局域网对战宽图，正好压在“局域网对战 22 款”这个卖点上
+- `oj-solutions` README 加第二张图（螺旋线爬到终点），对应“三站 3070 题”那条主线
+- `cad2bim-task002` README 加首图——它是 cad2bim 三仓里唯一连一张图都没有的
+
+**为什么**
+
+- one-more 的卖点里“局域网对战”在 README 上一行字带过，没有任何视觉；而它恰好是“完全离线”之外最不好解释的能力
+- task002 与 task001 内容同源、命名相似，人一眼分不清；给 task002 一张“点云分层”的封面，比加一段解释有效
+
+**commit**：`0f436f67`（oj-solutions 第二图）、`0ce5555e`（cad2bim-task002 首图）、`cacb995b`（one-more 局域网图）
+
 ---
 
 ## 图片底库（短链尾号）
@@ -87,6 +103,9 @@
 | `3cudxCqHi9` | 球场方格 | nfl-bdb-2027-university-track / gallery |
 | `bqPZnV0tvH` | 玻璃图表 | shihai-nfl-figs / gallery |
 | `2IbPEfJKUu` | 图层剖面 | cad2bim-work / gallery |
+| `MavLqkuol7` | 双机对弈 | one-more README / 待入 gallery |
+| `SrzoVPv8Oz` | 螺旋网格 | oj-solutions README / 待入 gallery |
+| `p6CyM8mGBB` | 点云剖面 | cad2bim-task002 README / 待入 gallery |
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 
@@ -94,12 +113,12 @@
 
 ## 待办池（从高到低）
 
-1. `writing.html`（22KB）通篇无图，首屏需要 hero（纸页堆叠已生成但未落地）
-2. `index.html` 的 Gallery 卡片还写着 “18 covers”，实际已是 26 张
-3. `one-more` 可以再补一张局域网对战主题图
-4. `oj-solutions` 缺题号目录索引，点进去只能翻文件树
-5. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 3 轮 blocked）
-6. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档
+1. `writing.html`（22KB）通篇无图，首屏需要 hero（纸页堆叠已生成但未落地）——连续 4 轮延后，下轮优先单独做
+2. `index.html` 的 Gallery 卡片还写着 “18 covers”，实际已是 26 张（再等齐 29 张一次改完）
+3. `gallery.html` 需追上 Round 6 的 3 张新图（累计 29 张）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 4 轮 blocked）
+5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档
+6. `data-science-competitions` README 可加第二张图（目前仅一张封面）
 7. 各仓 README 徽章风格不统一
 
 ## 约束
