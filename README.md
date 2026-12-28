@@ -32,6 +32,7 @@
 ## 🧭 这个账号的地图
 
 只有一个原则：一个仓库只放一件事，README 里能一句话说清它是什么。
+完整清单：**[awesome639.github.io/projects.html](https://awesome639.github.io/projects.html)**
 
 | 仓库 | 是什么 | 主要语言 |
 |---|---|---|
@@ -52,6 +53,10 @@
 
 **355 款小游戏，不用联网也能玩。**（已发布 v2.0.1）
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/zyWWJFkLji" width="100%" alt="One More · 355 mini-games as tiles">
+</p>
+
 <p>
   <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/01-首页.png" width="150" alt="One More 首页">
   <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/04-AZ列表.png" width="150" alt="One More A-Z 列表">
@@ -66,6 +71,10 @@
 > 已经把「想法 → 代码 → 上架」这条路完整走了一遍：v1.0 走邀请测试上过架；v2.0.1 已发布；v2.1.0 正在持续迭代。
 
 ### CAD2BIM（实验中）
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/JuZ9UkJ5Hr" width="100%" alt="CAD2BIM · drawing to building">
+</p>
 
 把 DXF 图纸转成 IFC4 建筑模型的实验管线：图层语义识别（柱/墙/梁/门窗洞）为主路线，无图层语义时用渲染提取 + 几何启发式回退，并用八类语义占用点云的对称覆盖 F1 评分。代码与任务数据在 [cad2bim-work](https://github.com/AWEsome639/cad2bim-work) 和 [cad2bim-task002](https://github.com/AWEsome639/cad2bim-task002)。
 
@@ -95,6 +104,10 @@
 ---
 
 ## 🔬 数据竞赛
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/z8X42HNy7g" width="100%" alt="Competition curves and ranking ladder">
+</p>
 
 比起刷榜，我更在意**「这套东西真能跑起来吗」**。
 
