@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Zile WANG, 王子乐, HarmonyOS, ArkTS, Data Science, SUSTech 2026">
+  <title>Zile WANG · 王子乐</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.62" stop-color="#F5F8FD"/>
+      <stop offset="1" stop-color="#EDF2FB"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.84" cy="0.12" r="0.58">
+      <stop offset="0" stop-color="#2C5BFF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#2C5BFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.1" cy="0.95" r="0.52">
+      <stop offset="0" stop-color="#00B3A4" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#00B3A4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#0B1220" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="300" fill="url(#bg)"/>
+  <rect width="1280" height="300" fill="url(#grid)" opacity="0.045"/>
+  <rect width="1280" height="300" fill="url(#glowA)"/>
+  <rect width="1280" height="300" fill="url(#glowB)"/>
+  <rect x="80" y="62" width="46" height="3" rx="1.5" fill="#2C5BFF"/>
+  <text x="80" y="128" font-family="Helvetica Neue, Helvetica, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="46" font-weight="700" letter-spacing="0.6" fill="#0A1020">Zile WANG<tspan dx="16" font-size="27" font-weight="500" fill="#5B6B86">王子乐</tspan></text>
+  <text x="80" y="168" font-family="Helvetica Neue, Helvetica, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" letter-spacing="0.3" fill="#4B5C78">HarmonyOS · ArkTS · Data Science · SUSTech 2026</text>
+  <text x="80" y="199" font-family="Helvetica Neue, Helvetica, Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="15.5" fill="#6B7A94">Build things that actually ship — not demos.</text>
+  <g font-family="Helvetica Neue, Helvetica, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="80" y="254" font-size="26" font-weight="700" fill="#0A1020">355<tspan dx="9" font-size="13.5" font-weight="400" fill="#7C8AA0">mini-games shipped</tspan></text>
+    <text x="384" y="254" font-size="26" font-weight="700" fill="#0A1020">84<tspan dx="9" font-size="13.5" font-weight="400" fill="#7C8AA0">competitions entered</tspan></text>
+    <text x="700" y="254" font-size="26" font-weight="700" fill="#0A1020">121<tspan dx="9" font-size="13.5" font-weight="400" fill="#7C8AA0">certificates earned</tspan></text>
+  </g>
+  <text x="1200" y="128" text-anchor="end" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" fill="#8593A8">github.com/AWEsome639</text>
+  <rect x="0" y="299" width="1280" height="1" fill="#DDE5F2"/>
+</svg>
