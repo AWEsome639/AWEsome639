@@ -184,9 +184,37 @@
 
 ---
 
-## 图片底库（短链尾号，共 50 张）
+## Round 20 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4`
+**做了什么**
+
+- `projects.html`（10643 → 11786 bytes）：导航补 `Stack`；新增 `Stack` 一节（一张宽图 + 一张卡片链回 `stack.html`），把“四条流水线怎么收尾”做成索引页的一个入口；站点仓描述补上 stack 页；页脚加一行页内链接（home · projects · writing · essays · stack · gallery）
+- `essays.html`（7442 → 7845 bytes）：导航补齐到 Home·Projects·Writing·Essays·Stack·Gallery·GitHub，并把 `aria-current` 标在 Essays 自己身上（新增 `.links a[aria-current]` 样式）；页脚同样加页内链接行
+- `404.html`（新建 4172 bytes）：不存在路径的兜底页，一张断线图 + 六个页面各一句用途，导航与主站一致，带 `robots: noindex`
+- 两张新图各只落一处，没有复用旧图
+
+**为什么**
+
+- Round 19 把 stack 页接进了首页、图库、README，唯独 `projects.html` 这个“全部公开仓的索引”还看不见它——目录缺一页，等于这套流水线没有出处
+- `essays.html` 的导航停在上一代五链（缺 Stack、也没有 aria-current）：在六个页面之间来回跳时，读者看不出自己站在哪
+- 站点此前没有 404：错一个字符就落到 GitHub 默认的白底页，和全站暗色语言完全断裂。404 页比多写一篇正文便宜，被撞见的概率却比任何一篇文章都高
+
+**commit**：`40466a69`（projects）、`3ec41009`（essays）、`0454f597`（404）
+
+**复核**：三个文件都用 commit sha 钉住的 raw 拉回与本地稿 `diff` —— projects 0 差异（11786 bytes）；essays 唯一差异是一处 CSS 换行（本地两行并成一行，线上仍是两行，语义相同）；404 唯一差异是一句中“练习 / 站点”改成“练习 / 栈与站点”（故意）。推前三个文件都跑过 `HTMLParser` 查标签配平，全部 `stack_left=[]`、`err=[]`
+
+**本轮生图 2 张**
+
+- `R7KprIbJxZ`：四根细电蓝管汇入一块薄板、板内透薄荷绿 → `projects.html` Stack 节
+- `DDpi75bOYj`：一条电蓝细线半途断开、断口一小片薄荷绿光 → `404.html`
+
+两张均已备份到本地 `covers/`（2048×1152）
+
+---
+
+## 图片底库（短链尾号，共 52 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -195,12 +223,11 @@
 
 ## 待办池（从高到低）
 
-1. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
-2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-3. 全站导航矩阵核一遍（`index.html` / `writing.html` 已是 Home·Projects·Writing·Essays·Stack·Gallery，`projects.html` / `essays.html` 还没齐）
-4. `projects.html` 里补 `stack.html` 的内链（现在只链了 essays 与 gallery）
-5. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 16 轮 blocked）
-6. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
+1. `gallery.html` 补“Round 20”分组（+2 图，47 → 49），保持存档页一轮不落
+2. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
+3. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 17 轮 blocked）
+5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
 
