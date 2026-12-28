@@ -188,7 +188,19 @@
 | 003 | [355 款游戏的验收闸门](https://awesome639.github.io/essay-gates.html) | 一个人怎么知道自己那三百多款游戏还是好的 |
 | 004 | [84 场报名，18 个名次](https://awesome639.github.io/essay-payoff.html) | 报名是投入，名次是产出：中间那段该怎么读 |
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（53 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（55 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+
+---
+
+## 🕒 每一小时，都在动
+
+这个账号不是做完一次就放着的东西。它身上挂着一条每小时跑一次的循环：看一眼线上和本地的差，挑一两件真能落地的事，写、推，再把推上去的东西原样拉回来对一遍。
+
+<img src="https://aka.doubaocdn.com/s/pf3ho43IlH" alt="A thin closed loop floating in a dark field with one small lit block travelling along it" width="100%">
+
+- 每次至少一个 commit，不写「巡检通过」这类空话
+- 推完按 commit 短链把原文拉回来 `diff`，零差异才算写完
+- 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)
 
 ---
 
