@@ -91,13 +91,9 @@
 
 **做了什么**
 
-- **Essay 004 上线**：`essay-payoff.html`（《84 场报名，18 个名次》）
-  - 把 84 看成三段曲线（前十场换流程 / 中段换手法 / 近二十场换判据），并写明“仅同类重复的场次收益归零”
-  - 18 个名次是长尾而不是均值：第 7/190、前 10/469、最好前 3.7% 全部原样引用；并反过来说 66 场无名次并不等于失败
-  - 三个报名判据（数据形态新不新 / 评分能否自己复算 / 做完能不能写成一篇文章）
-  - 与 Essay 003 互链，末尾指回 `data-science-competitions` 与 issue #1
+- **Essay 004 上线**：`essay-payoff.html`（《84 场报名，18 个名次》）（把 84 看成三段曲线、18 个名次是长尾、三个报名判据、与 003 互链）
 - `essays.html`：004 置顶为已发布（共四篇），Queue 去掉已写的这一条（5 → 4 条），JSON-LD `hasPart` 扩到四篇
-- `sitemap.xml`：加 `essay-payoff.html`（现 9 条，今天改过的页加 `lastmod`，XML 已用 ElementTree 解析验证通过）
+- `sitemap.xml`：加 `essay-payoff.html`（现 9 条，今天改过的页加 `lastmod`，已用 ElementTree 解析验证通过）
 
 **为什么**
 
@@ -169,7 +165,7 @@
 
 - `index.html`（11891 → 12575 bytes）：导航补 `Stack`；首屏下方 Latest 条从 Essay 003 换成 **Essay 004**（并顺带提一句 stack 页）；Essays 卡从“Three essays so far / 5 more queued”改成“Four / 4”并补上 004 一行；末尾新增 `Stack` 一节（一张卡 + `kYh1F22DZ4`）
 - `gallery.html`：导航补 `Stack`；新增「Round 18」分组，收入 `9bxIvAkZsE`、`wKkC2Ccyb1`，`<figure>` 45 → **47 张**
-- `README.md`（11286 → 12112 bytes）：徽章行 `Essays-3 published` → `4 published`、新增 `Stack-4 pipelines`；仓库地图里站点仓描述改为“个人站点、写作索引、文章系列、图库与「四条流水线」”；新增 🧱 四条流水线 一节（一句话 + stack 入口）；Essay 系列标题“一个类比，三篇文章”→“四篇”并补 004 行
+- `README.md`（11286 → 12112 bytes）：徽章行 `Essays-3 published` → `4 published`、新增 `Stack-4 pipelines`；仓库地图里站点仓描述改为“个人站点、写作索引、文章系列、图库与「四条流水线」”；新增 🧱 四条流水线 一节；Essay 系列标题“一个类比，三篇文章”→“四篇”并补 004 行
 
 **为什么**
 
@@ -188,8 +184,8 @@
 
 **做了什么**
 
-- `projects.html`（10643 → 11786 bytes）：导航补 `Stack`；新增 `Stack` 一节（一张宽图 + 一张卡片链回 `stack.html`），把“四条流水线怎么收尾”做成索引页的一个入口；站点仓描述补上 stack 页；页脚加一行页内链接（home · projects · writing · essays · stack · gallery）
-- `essays.html`（7442 → 7845 bytes）：导航补齐到 Home·Projects·Writing·Essays·Stack·Gallery·GitHub，并把 `aria-current` 标在 Essays 自己身上（新增 `.links a[aria-current]` 样式）；页脚同样加页内链接行
+- `projects.html`（10643 → 11786 bytes）：导航补 `Stack`；新增 `Stack` 一节（一张宽图 + 一张卡片链回 `stack.html`）；站点仓描述补上 stack 页；页脚加一行页内链接
+- `essays.html`（7442 → 7845 bytes）：导航补齐到 Home·Projects·Writing·Essays·Stack·Gallery·GitHub，并把 `aria-current` 标在 Essays 自己身上；页脚加页内链接行
 - `404.html`（新建 4172 bytes）：不存在路径的兜底页，一张断线图 + 六个页面各一句用途，导航与主站一致，带 `robots: noindex`
 - 两张新图各只落一处，没有复用旧图
 
@@ -197,11 +193,11 @@
 
 - Round 19 把 stack 页接进了首页、图库、README，唯独 `projects.html` 这个“全部公开仓的索引”还看不见它——目录缺一页，等于这套流水线没有出处
 - `essays.html` 的导航停在上一代五链（缺 Stack、也没有 aria-current）：在六个页面之间来回跳时，读者看不出自己站在哪
-- 站点此前没有 404：错一个字符就落到 GitHub 默认的白底页，和全站暗色语言完全断裂。404 页比多写一篇正文便宜，被撞见的概率却比任何一篇文章都高
+- 站点此前没有 404：错一个字符就落到 GitHub 默认的白底页，和全站暗色语言完全断裂
 
 **commit**：`40466a69`（projects）、`3ec41009`（essays）、`0454f597`（404）
 
-**复核**：三个文件都用 commit sha 钉住的 raw 拉回与本地稿 `diff` —— projects 0 差异（11786 bytes）；essays 唯一差异是一处 CSS 换行（本地两行并成一行，线上仍是两行，语义相同）；404 唯一差异是一句中“练习 / 站点”改成“练习 / 栈与站点”（故意）。推前三个文件都跑过 `HTMLParser` 查标签配平，全部 `stack_left=[]`、`err=[]`
+**复核**：三个文件都用 commit sha 钉住的 raw 拉回与本地稿 `diff` —— projects 0 差异（11786 bytes）；essays 唯一差异是一处 CSS 换行；404 唯一差异是一句中“练习 / 站点”改成“练习 / 栈与站点”（故意）。推前三个文件都跑过 `HTMLParser`，全部 `stack_left=[]`、`err=[]`
 
 **本轮生图 2 张**
 
@@ -240,9 +236,36 @@
 
 ---
 
-## 图片底库（短链尾号，共 54 张）
+## Round 22 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj`
+**做了什么**
+
+- `tianchi-sql-camp-notes/README.md`（8301 → 8781 bytes）：末尾新增「十二天，收成一份笔记」一节，落 `ANxJAVwBLj` 作为第二封面；首封面、Task 01–06 全部原文与代码示例一字未动
+- `map.html`（10118 → 12719 bytes）：新增「06 这十二页是怎么长出来的」——按轮次列九段落点（01–02 / 03–05 / 06–08 / 09–13 / 14–16 / 17–19 / 20 / 21 / 22），配一张时间线图 `5V6rHTroVS`，末尾指回台账；`description` 与 `og:description` 同步，多一条 `figure.inline` 样式
+- `gallery.html`（14541 → 15200 bytes）：导航补 `Map`；新增「Round 22」分组（`5V6rHTroVS` / `RDpEFLXbj7`），`<figure>` 51 → **53 张**；Round 21 组 `ANxJAVwBLj` 的说明补上“现用作天池 SQL 笔记第二封面”
+
+**为什么**
+
+- 待办池第 1 条（天池第二封面）挂了整整两轮：图上一轮就生成了却没落，等于白生；一个仓只有一张头图，下面七千字正文全靠文字扛
+- `map.html` 只讲“现在有什么”，不讲“怎么来的”。这十二页本身就是一轮一轮堆出来的，把落点按轮次写下来，新读者能看出这不是一次成型的站点，而是每次加一块的台账式施工
+- 图库又落后一轮：Round 22 两张不在存档里；顺手把 `Map` 补进图库导航（图库是十二页里横跳最频繁的一页）
+
+**commit**：`d668fc90`（tianchi）、`2edb6bb9`（map）、`3d7314a7`（gallery）
+
+**复核**：三个文件都以 commit sha 钉住的 raw 拉回，与本地“在线上旧版上只做预期改动”构造的期望版 `diff` —— 天池 0 差异（8781 bytes，两张封面 CDN 链接各一处）；map 与推送前线上版 `diff` 只有故意新增的 06 节、一条样式与两处 description，`HTMLParser` `err=[]`、`unclosed=[]`、`<h2>` 6、`5V6rHTroVS` 1 处；gallery 差异只有 cnt 51→53、导航多一行 `Map`、一句说明补注与 Round 22 两条，`<figure>` 53、`<h2>` 13、0 错
+
+**本轮生图 2 张**
+
+- `5V6rHTroVS`：一条细横线、几十枚极细刻度、三四枚被薄荷绿点亮 → `map.html` 06 节
+- `RDpEFLXbj7`：一段悬浮环带、内壁一段亮着，外面几道细弧作参照 → 图库「Round 22」组
+
+两张均已备份到本地 `covers/`（2048×1152）
+
+---
+
+## 图片底库（短链尾号，共 57 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -251,10 +274,10 @@
 
 ## 待办池（从高到低）
 
-1. `tianchi-sql-camp-notes` 第二张封面（用 `ANxJAVwBLj`，README 8301 bytes 需整篇重推）
-2. 各页导航补 `Map`（目前只有首页 Latest/Elsewhere 与 sitemap 认识这一页，其余页面的导航仍是旧矩阵）
+1. 其余五个页面导航补 `Map`（projects / writing / essays / stack / 404；首页与图库已补）
+2. 主页 `README.md` 接入 `map.html` 与图库入口（现 12112 bytes，仍不认识这两页，需整篇重推）
 3. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 18 轮 blocked）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 19 轮 blocked）
 5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
