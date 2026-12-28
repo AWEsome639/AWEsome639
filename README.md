@@ -1,20 +1,48 @@
-# Hi, I'm Zile WANG · 王子乐 👋
-
-**南方科技大学 2026 级 · 树礼书院 · 深圳**  
-（自取英文名 Andrew Oscar）
-
-方向 **数据科学 / 人工智能 / HarmonyOS 开发**。
-
-<p>
-  <a href="https://awesome639.github.io/"><b>Website</b></a> ·
-  <a href="https://www.linkedin.com/in/%E5%AD%90%E4%B9%90-%E7%8E%8B-576886451/">LinkedIn</a> ·
-  <a href="https://www.kaggle.com/andrewoscar">Kaggle</a> ·
-  <a href="https://zindi.world/user/andrewoscar">Zindi</a> ·
-  <a href="https://orcid.org/0009-0003-6134-6996">ORCID</a> ·
-  <a href="mailto:12610701@mail.sustech.edu.cn">Email</a>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AWEsome639/AWEsome639/main/assets/header-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AWEsome639/AWEsome639/main/assets/header-light.svg">
+    <img src="https://raw.githubusercontent.com/AWEsome639/AWEsome639/main/assets/header-light.svg" alt="Zile WANG · 王子乐 — HarmonyOS · ArkTS · Data Science · SUSTech 2026" width="100%">
+  </picture>
 </p>
 
-喜欢做**能真的用起来**的东西 —— 不是 demo，是能上线、能给人用的那种。
+<p align="center">
+  <a href="https://awesome639.github.io/"><img src="https://img.shields.io/badge/Website-awesome639.github.io-2C5BFF?style=flat-square" alt="Website"></a>
+  <a href="https://www.linkedin.com/in/%E5%AD%90%E4%B9%90-%E7%8E%8B-576886451/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://www.kaggle.com/andrewoscar"><img src="https://img.shields.io/badge/Kaggle-andrewoscar-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle"></a>
+  <a href="https://zindi.world/user/andrewoscar"><img src="https://img.shields.io/badge/Zindi-andrewoscar-FF6B00?style=flat-square" alt="Zindi"></a>
+  <a href="https://orcid.org/0009-0003-6134-6996"><img src="https://img.shields.io/badge/ORCID-0009--0003--6134--6996-A6CE39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
+  <a href="mailto:12610701@mail.sustech.edu.cn"><img src="https://img.shields.io/badge/Email-12610701@mail.sustech.edu.cn-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/github/followers/AWEsome639?style=flat-square&label=followers&color=2C5BFF" alt="followers">
+  <img src="https://img.shields.io/github/stars/AWEsome639?style=flat-square&label=stars&color=2C5BFF" alt="stars">
+  <img src="https://img.shields.io/github/v/release/AWEsome639/one-more?style=flat-square&label=One%20More&color=0A59F7" alt="One More release">
+  <img src="https://img.shields.io/badge/SUSTech-2026-1F4FD8?style=flat-square" alt="SUSTech 2026">
+</p>
+
+**南方科技大学 2026 级 · 树礼书院 · 深圳**（自取英文名 Andrew Oscar）  
+方向 **数据科学 / 人工智能 / HarmonyOS 开发**。
+
+> 喜欢做**能真的用起来**的东西 —— 不是 demo，是能上线、能给人用的那种。
+
+---
+
+## 🧭 这个账号的地图
+
+只有一个原则：一个仓库只放一件事，README 里能一句话说清它是什么。
+
+| 仓库 | 是什么 | 主要语言 |
+|---|---|---|
+| [**one-more**](https://github.com/AWEsome639/one-more) | 355 款离线小游戏（HarmonyOS 原生，已发布 v2.0.1） | ArkTS |
+| [**data-science-competitions**](https://github.com/AWEsome639/data-science-competitions) | Kaggle / Zindi / DrivenData 竞赛代码与复盘 | Python |
+| [**nfl-bdb-2027-university-track**](https://github.com/AWEsome639/nfl-bdb-2027-university-track) | NFL Big Data Bowl 2027 大学组：Combine 体测 → 常规赛表现 | Python |
+| [**cad2bim-work**](https://github.com/AWEsome639/cad2bim-work) · [**cad2bim-task002**](https://github.com/AWEsome639/cad2bim-task002) | DXF → IFC4 实验管线与任务数据 | Python |
+| [**oj-solutions**](https://github.com/AWEsome639/oj-solutions) | LibreOJ / UOJ / Hydro 题解（C++14，带推导与验证记录） | C++ |
+| [**shihai-harness**](https://github.com/AWEsome639/shihai-harness) | Google PLE 自主 agent harness | Python |
+| [**AWEsome639.github.io**](https://github.com/AWEsome639/AWEsome639.github.io) | 个人站点与写作索引 | HTML |
+| [**onemore-privacy**](https://github.com/AWEsome639/onemore-privacy) | One More 的隐私政策 | HTML |
 
 ---
 
@@ -24,12 +52,10 @@
 
 **355 款小游戏，不用联网也能玩。**（已发布 v2.0.1）
 
-[![Latest release](https://img.shields.io/github/v/release/AWEsome639/one-more?style=flat-square)](https://github.com/AWEsome639/one-more/releases/latest)
-
 <p>
-  <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/01-首页.png" width="150">
-  <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/04-AZ列表.png" width="150">
-  <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/05-游戏内页.png" width="150">
+  <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/01-首页.png" width="150" alt="One More 首页">
+  <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/04-AZ列表.png" width="150" alt="One More A-Z 列表">
+  <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/05-游戏内页.png" width="150" alt="One More 游戏内页">
 </p>
 
 - HarmonyOS 原生（ArkTS / ArkUI），已发布版 420 个 `.ets` 文件从零写出；v2.0 起要求 HarmonyOS 6.0（API 20）
@@ -41,22 +67,18 @@
 
 ### CAD2BIM（实验中）
 
-把 DXF 图纸转成 IFC4 建筑模型的实验管线：图层语义识别（柱/墙/梁/门窗洞）
-为主路线，无图层语义时用渲染提取 + 几何启发式回退，并用八类语义占用点云
-的对称覆盖 F1 评分。代码与任务数据在
-[cad2bim-work](https://github.com/AWEsome639/cad2bim-work) 和
-[cad2bim-task002](https://github.com/AWEsome639/cad2bim-task002)。
+把 DXF 图纸转成 IFC4 建筑模型的实验管线：图层语义识别（柱/墙/梁/门窗洞）为主路线，无图层语义时用渲染提取 + 几何启发式回退，并用八类语义占用点云的对称覆盖 F1 评分。代码与任务数据在 [cad2bim-work](https://github.com/AWEsome639/cad2bim-work) 和 [cad2bim-task002](https://github.com/AWEsome639/cad2bim-task002)。
 
 ---
 
 ## 🧰 会用
 
 <p>
-  <img src="https://img.shields.io/badge/-ArkTS-3178C6?style=flat-square&logo=typescript&logoColor=white">
-  <img src="https://img.shields.io/badge/-ArkUI-1A1A2E?style=flat-square">
-  <img src="https://img.shields.io/badge/-HarmonyOS-0A59F7?style=flat-square&logo=harmonyos&logoColor=white">
-  <img src="https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white">
-  <img src="https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white">
+  <img src="https://img.shields.io/badge/-ArkTS-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="ArkTS">
+  <img src="https://img.shields.io/badge/-ArkUI-1A1A2E?style=flat-square" alt="ArkUI">
+  <img src="https://img.shields.io/badge/-HarmonyOS-0A59F7?style=flat-square&logo=harmonyos&logoColor=white" alt="HarmonyOS">
+  <img src="https://img.shields.io/badge/-Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/-Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git">
 </p>
 
 `ArkTS` `ArkUI` `HarmonyOS Next` `Python` `数据分析` `机器学习（在学）`
@@ -76,8 +98,7 @@
 
 比起刷榜，我更在意**「这套东西真能跑起来吗」**。
 
-截至目前：**84 项赛事报名**（Kaggle 72 · DrivenData 6 · 天池 1 · 和鲸 3 · 百度 AI Studio 1 · 云赛 1），
-**18 项拿到平台正式名次**，最好进入**前 3.7%**。下面是几个自己觉得有意思的：
+截至目前：**84 项赛事报名**（Kaggle 72 · DrivenData 6 · 天池 1 · 和鲸 3 · 百度 AI Studio 1 · 云赛 1），**18 项拿到平台正式名次**，最好进入**前 3.7%**。下面是几个自己觉得有意思的：
 
 | 赛事 | 主办 | 做了什么 | 结果 |
 |---|---|---|---|
@@ -90,6 +111,8 @@
 **[NFL Big Data Bowl 2027 · University Track](https://github.com/AWEsome639/nfl-bdb-2027-university-track)** —— 用 Combine 体测数据预测常规赛表现，公开代码 + 完整 writeup。
 
 代码都在 → [data-science-competitions](https://github.com/AWEsome639/data-science-competitions)
+
+---
 
 ## 📊 一些数字
 
