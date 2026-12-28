@@ -344,9 +344,37 @@
 
 **新坑（记下别再犯）**：`create_or_update_file` 没有「本地文件直传」通道，`content` 必须整篇内联。这一轮第一笔把占位字符串直接推了上去，25KB 正文被替换成 11 字节；发现后立刻整篇重推恢复（`42ac9b6a`），再靠 commit sha 拉回 `diff` 确认零差异。占位符、省略号、`…` 一律不能出现在 `content` 里。
 
-## 图片底库（短链尾号，共 62 张）
+## Round 26 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc`
+**做了什么**
+
+1. `map.html`（12719 → 13632，`02c5fd3e`）：第 06 节轮次表补上 23 / 24 / 25 三行（分别对应「Map 接进各页」「stack 补旁证图」「writing 补最后一处 Map 并画证据边界」）；把上一轮只进图库、没落正文的台阶图 `ejjJHxwAHc` 落进这一节，并配上图注「一级一级往上，只有最上面那一级是亮的」；CSS 补 `figure.inline figcaption` 一条规则——这一页此前的内嵌图没有图注样式。
+2. `index.html`（13147 → 13657，`cc9d942d`）：在 `Gallery` 与 `Elsewhere` 之间新增 `Map` 一节（一张卡 + 新图 `YIMkGKcRXC`：一本极薄的装订册，翻开的页边透薄荷绿），首页此前只在 Elsewhere 里给 Map 一行纯文字链；`.latest` 换成上一轮的两处改动（写作页的证据边界图、地图页轮次表）。
+3. `README.md`（14036 → 14236，`a28ec5f0`）：🧱 四条流水线 一节补一张新图 `zywN9L4vuR`（四条细带并行向右、末端一起汇入一道窄窗，窗内透薄荷绿），此前这是 README 里唯一「只有字没有图」的大节；Essay 节末尾图库括注 59 → 61。
+4. `gallery.html`（17104 → 17715，`a7dd60c0`）：新增「Round 26」分组（`YIMkGKcRXC` / `zywN9L4vuR`），`<figure>` 59 → **61**，静态回退 `<span id="cnt">` 同步 59 → 61。
+
+**为什么**
+
+第 1 条是待办池挂了整整一轮的那条：轮次表停在 22 行，站点又推了 23–25 三轮，索引比台账落后是最难看的落差；台阶图上一轮只存档、没落任何正文页，等于白生。第 2 条补的是首页的缺口——十二页里有一页（Map）在首页只剩一行纯文字，而其它每一页都有自己的卡和封面。第 3 条顺手把 README 里唯一没有配图的大节补齐。四处都不是新造内容，而是「已有的东西缺一块」：这次补的图和文字，全都在解释已经存在的东西。
+
+**commit**：`02c5fd3e`（map）· `cc9d942d`（index）· `a28ec5f0`（README）· `a7dd60c0`（gallery），外加本条台账
+
+**复核**
+
+- 四个文件都按 **commit sha** 钉住 raw 拉回，与本地副本 `diff` 全部**零差异**（13632 / 13657 / 14236 / 17715 bytes）。
+- `index.html` 推前跑 `HTMLParser`：`err=[]`、`unclosed=[]`；`gallery.html` 推后 `<figure>` 61、`<img>` 61、`<figcaption>` 61、`<h2>` 17，四数一致；`map.html` 含 `ejjJHxwAHc` 1 处、`<h2>` 仍 6。
+- 本轮未动任何已发布数字与外链；只新增内容与样式。
+
+**生图 2 张**
+
+- `YIMkGKcRXC` — 薄装订册悬浮，书脊由细线串起几十片半透明薄页，页边对齐成刻度、一小段透薄荷绿（2048×1152）→ 首页 `Map` 卡
+- `zywN9L4vuR` — 四条极细电蓝流水带并行向右，一起汇入一道竖直窄窗，窗内泛薄荷绿（2048×1152）→ README「四条流水线」节
+
+两张均已备份到本地 `covers/`
+
+## 图片底库（短链尾号，共 64 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -355,9 +383,9 @@
 
 ## 待办池（从高到低）
 
-1. `map.html` 第 06 节轮次表补 23 / 24 / 25 三行，并把台阶图 `ejjJHxwAHc` 落进这一节（本轮已生成、已进图库，页上还没用）
-2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-3. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 21 轮 blocked）
+1. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
+2. `stack.html` 的 `figure.inline` 缺 `figcaption` 规则，两张内嵌图都没有图注（可补样式，并把图注按 `writing.html` 同一口径写上）
+3. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 22 轮 blocked）
 4. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
