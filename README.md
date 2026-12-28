@@ -8,6 +8,8 @@
 
 <p align="center">
   <a href="https://awesome639.github.io/"><img src="https://img.shields.io/badge/Website-awesome639.github.io-2C5BFF?style=flat-square" alt="Website"></a>
+  <a href="https://awesome639.github.io/essays.html"><img src="https://img.shields.io/badge/Essays-3%20published-12D6C4?style=flat-square" alt="Essays"></a>
+  <a href="https://awesome639.github.io/gallery.html"><img src="https://img.shields.io/badge/Gallery-visual%20archive-3D6BFF?style=flat-square" alt="Gallery"></a>
   <a href="https://www.linkedin.com/in/%E5%AD%90%E4%B9%90-%E7%8E%8B-576886451/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://www.kaggle.com/andrewoscar"><img src="https://img.shields.io/badge/Kaggle-andrewoscar-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle"></a>
   <a href="https://zindi.world/user/andrewoscar"><img src="https://img.shields.io/badge/Zindi-andrewoscar-FF6B00?style=flat-square" alt="Zindi"></a>
@@ -42,7 +44,7 @@
 | [**cad2bim-work**](https://github.com/AWEsome639/cad2bim-work) · [**cad2bim-task002**](https://github.com/AWEsome639/cad2bim-task002) | DXF → IFC4 实验管线与任务数据 | Python |
 | [**oj-solutions**](https://github.com/AWEsome639/oj-solutions) | LibreOJ / UOJ / Hydro 题解（C++14，带推导与验证记录） | C++ |
 | [**shihai-harness**](https://github.com/AWEsome639/shihai-harness) | Google PLE 自主 agent harness | Python |
-| [**AWEsome639.github.io**](https://github.com/AWEsome639/AWEsome639.github.io) | 个人站点与写作索引 | HTML |
+| [**AWEsome639.github.io**](https://github.com/AWEsome639/AWEsome639.github.io) | 个人站点、写作索引、文章系列与图库 | HTML |
 | [**onemore-privacy**](https://github.com/AWEsome639/onemore-privacy) | One More 的隐私政策 | HTML |
 
 ---
@@ -147,6 +149,20 @@
 - [84 场竞赛后，我最重要的三条经验](https://github.com/AWEsome639/data-science-competitions/issues/1) —— 先修尺子再量东西
 
 一共 **66 篇**，按 8 个系列整理在 👉 **[写作索引页](https://awesome639.github.io/writing.html)**：可复算门禁逐条、交付总览逐项、治理文件逐条、README 逐节、竞赛代码逐目录、证据边界、writeup 配图逐张，外加 10 篇长文。每篇都带复算命令或证据路径；网关重试产生的一篇重复已关闭，索引里只收唯一的那份。
+
+---
+
+## 🧠 Essay 系列（一个类比，三篇文章）
+
+起点是一个想法：**人脑可以类比 Agent Harness，意识是 Agent，脑结构是 Harness。** 顺着它写成了三篇：
+
+| | 篇目 | 一句话 |
+|---|---|---|
+| 001 | [意识是 Agent，脑结构是 Harness](https://awesome639.github.io/essay-harness.html) | 拿人脑当设计图：哪些层该改写、哪些必须换掉 |
+| 002 | [改 harness 比换模型便宜](https://awesome639.github.io/essay-harness-cost.html) | 把成本说清楚：贵的三个地方与四个旋钮 |
+| 003 | [355 款游戏的验收闸门](https://awesome639.github.io/essay-gates.html) | 一个人怎么知道自己那三百多款游戏还是好的 |
+
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**。
 
 ---
 
