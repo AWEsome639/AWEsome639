@@ -188,7 +188,7 @@
 | 003 | [355 款游戏的验收闸门](https://awesome639.github.io/essay-gates.html) | 一个人怎么知道自己那三百多款游戏还是好的 |
 | 004 | [84 场报名，18 个名次](https://awesome639.github.io/essay-payoff.html) | 报名是投入，名次是产出：中间那段该怎么读 |
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（55 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（59 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
 ---
 
