@@ -163,11 +163,30 @@
 
 两张均已备份到本地 `covers/`（2047×1152）
 
+## Round 19 · 2026-12-29
+
+**做了什么**
+
+- `index.html`（11891 → 12575 bytes）：导航补 `Stack`；首屏下方 Latest 条从 Essay 003 换成 **Essay 004**（并顺带提一句 stack 页）；Essays 卡从“Three essays so far / 5 more queued”改成“Four / 4”并补上 004 一行；末尾新增 `Stack` 一节（一张卡 + `kYh1F22DZ4`）
+- `gallery.html`：导航补 `Stack`；新增「Round 18」分组，收入 `9bxIvAkZsE`、`wKkC2Ccyb1`，`<figure>` 45 → **47 张**
+- `README.md`（11286 → 12112 bytes）：徽章行 `Essays-3 published` → `4 published`、新增 `Stack-4 pipelines`；仓库地图里站点仓描述改为“个人站点、写作索引、文章系列、图库与「四条流水线」”；新增 🧱 四条流水线 一节（一句话 + stack 入口）；Essay 系列标题“一个类比，三篇文章”→“四篇”并补 004 行
+
+**为什么**
+
+- 上一轮新页 `stack.html` 上线后，首页与 README 都还不知道它存在：一个页面没人指路等于没上；gallery 也落后一版
+- 首页 Essays 卡还写着“三篇 / 还差五篇”，而 `essays.html` 已是四篇 / 差四篇——页内自相矛盾比少一张封面更伤可信度
+
+**commit**：`72d0efec`（index）、`171be423`（gallery）、`1a702540`（README）
+
+**复核**：三个文件都用 commit sha 钉住的 raw 拉回与本地稿 `diff` —— index 与 README 0 差异（12575 / 12112 bytes），gallery 唯一差异是副标题静态回退值 44 → 47（运行时仍由 JS 覆盖）
+
+**本轮生图 1 张**：`kYh1F22DZ4`（三条细轨汇成一条亮线）→ 首页 `Stack` 卡；已备份到 `covers/`（2047×1152）
+
 ---
 
-## 图片底库（短链尾号，共 49 张）
+## 图片底库（短链尾号，共 50 张）
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1`
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -176,13 +195,12 @@
 
 ## 待办池（从高到低）
 
-1. `gallery.html` 导航补 `Stack`，并把两张新图（`9bxIvAkZsE`、`wKkC2Ccyb1`）收进图库（预计 45 → 47 张）
-2. `index.html` 导航与卡片补 `Stack`（首页 11891 bytes，重推同样走本地改 + diff）
-3. `README.md` 补一行指向 `stack.html`，仓库地图里站点仓描述加上“工具与技术栈”
-4. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
-5. 各仓 README 徽章风格不统一（可统一成 shields.io flat-square 同一套色）
-6. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 15 轮 blocked）
-7. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
+1. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
+2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
+3. 全站导航矩阵核一遍（`index.html` / `writing.html` 已是 Home·Projects·Writing·Essays·Stack·Gallery，`projects.html` / `essays.html` 还没齐）
+4. `projects.html` 里补 `stack.html` 的内链（现在只链了 essays 与 gallery）
+5. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 16 轮 blocked）
+6. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
 
@@ -191,7 +209,7 @@
 - 不引入第三方统计卡、访客计数器；徽章只用 shields.io
 - 图片无法用 API 上传二进制，只能用 CDN 短链热链（30 天签名票据，到期需替换）
 - 每轮至少 1 个 commit；无需顾虑提交噪音与页面重量
-- **图片由用户本轮放开**：可以按页面需要多生，但一张图只出现在一个位置；新页默认一张首屏 + （可选）一张内嵌
+- **图片按页面需要决定**（用户 2026-12-29 明确「图片你定，想要多少要多少」）：可以多生，但一张图只出现在一个位置；新页默认一张首屏 + （可选）一张内嵌
 - 大文件（如 writing.html / index.html）重写后必须用脚本比对链接与数字，防止手滑改字
 - 能在页面里算出来的数字（如图数）就用计算值或不写数字，不写死
 - 写完就复核：`</h3>`、`**` 这类残留格式标记也要检查；新页/大页先本地跑 HTMLParser，再推
