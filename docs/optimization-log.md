@@ -68,7 +68,7 @@
 
 ## Round 13 · 2026-12-28
 
-- **Essay 003 上线**：`essay-gates.html`（《355 款游戏的验收闸门》）：三层闸门表、必须可复算、误报比漏报代价高（带 one-more issue #4 的真事）、“数字要有出处”、闸门做不到的三件事
+- **Essay 003 上线**：`essay-gates.html`（《355 款游戏的验收闸门》）：三层闸门表、必须可复算、误报代价更高（带 one-more issue #4 的真事）、“数字要有出处”、闸门做不到的三件事
 - `essays.html` 重写为三篇并列 + Queue 五条；`sitemap.xml` 加 `essay-gates.html`（8 条）
 - **commit**：`eb2e37bb`、`42beebc5`
 
@@ -82,34 +82,39 @@
 
 ## Round 15 · 2026-12-28
 
-**策略调整**：用户这一轮明确说“图片适量就行”“图也别疯狂放”。从前十二轮攒的 46 张图已足够支撑现在所有页面，
-后续改为**图片按需、文本与结构优先**（每轮默认 0–1 张，除非新页面确实需要）。
+- `index.html` 重写：顶部加“Latest”条（Essay 003）、Essay 卡改成三篇并列、Gallery 卡不再写死“33 covers”（改成不依赖人的说法）
+- `README.md`：新增 🧠 Essay 系列 一节（三篇表格 + 待写队列 + gallery 入口），顶部徽章补 `Essays` 与 `Gallery`
+- **commit**：`7c92069a`、`fce1ae23`（台账 `49bcdd86`）
+- **本轮生图 0 张**（按用户“图片适量”要求）
+
+## Round 16 · 2026-12-28
 
 **做了什么**
 
-- `index.html` 重写：
-  - 新增顶部“Latest”条（Essay 003），首页不再只有静态卡片
-  - Essay 卡从“Two essays”改成三篇并列（001 / 002 / 003），Queue 仍为 5
-  - Gallery 卡那句写死的“33 covers”拆掉 —— 改成不写数字的说法，并补一句“图库自己数图”，从此再也不会陈旧
-- `README.md`:
-  - 新增 **🧠 Essay 系列** 一节（三篇表格 + 待写队列 + gallery 入口）
-  - 顶部徽章行加 `Essays · 3 published`、`Gallery · visual archive`；
-  - 仓库地图里站点仓描述补上“写作索引 / 文章系列 / 图库”
+- **Essay 004 上线**：`essay-payoff.html`（《84 场报名，18 个名次》）
+  - 把 84 看成三段曲线（前十场换流程 / 中段换手法 / 近二十场换判据），并写明“仅同类重复的场次收益归零”
+  - 18 个名次是长尾而不是均值：第 7/190、前 10/469、最好前 3.7% 全部原样引用；并反过来说 66 场无名次并不等于失败
+  - 三个报名判据（数据形态新不新 / 评分能否自己复算 / 做完能不能写成一篇文章）
+  - 与 Essay 003 互链，末尾指回 `data-science-competitions` 与 issue #1
+- `essays.html`：004 置顶为已发布（共四篇），Queue 去掉已写的这一条（5 → 4 条），JSON-LD `hasPart` 扩到四篇
+- `sitemap.xml`：加 `essay-payoff.html`（现 9 条，今天改过的页加 `lastmod`，XML 已用 ElementTree 解析验证通过）
 
 **为什么**
 
-- 首页那句“33 covers”是全站唯一一处会自己变错的硬编码数字，早就应当改成不依赖人的写法
-- README 是 GitHub 上看到的第一屏，之前没有 Essay 系列入口，新读者看不到那个“人脑 ↔ Harness”的起点
+- 这是待办池第 5 条，也是账号里唯一一条能把“报名多、名次少”这件看似弱的事讲成方法论的题
+- 全文只用了已发布事实：84 项拆分（Kaggle 72 / DrivenData 6 / 天池 1 / 和鲸 3 / 百度 1 / 云赛 1）、18 个名次、前 3.7%、Zindi 两项名次
 
-**commit**：`7c92069a`（index）、`fce1ae23`（README）
+**commit**：`6657f48a`（essay-payoff）、`9c673491`（essays）、`2b89cada`（sitemap）
 
-**本轮生图 0 张**（按用户“图片适量”要求，本轮不动图库，只修结构与文字）
+**复核**：线上 `essay-payoff.html` 10022 bytes、`essays.html` 7442 bytes、sitemap 9 个 `<loc>` 且含 payoff
+
+**本轮生图 1 张**：`RBWs9omT8i`（收益曲线）—— 按“图片适量”，只给新文章配了一张
 
 ---
 
-## 图片底库（短链尾号，共 46 张）
+## 图片底库（短链尾号，共 47 张）
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb`
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -119,10 +124,10 @@
 ## 待办池（从高到低）
 
 1. `writing.html` 页头加一行指向 `essays.html`（大文件 24883 bytes，重推需脚本比对 66 条笔记）
-2. Essay 004：84 场竞赛的收益曲线（待写，展厅已有数据）
+2. 把 new gallery 一张“收益曲线”进图库（下一轮随图库改动一起加）
 3. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
 4. 各仓 README 徽章风格不统一（可统一成 shields.io flat-square 同一套色）
-5. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 12 轮 blocked）
+5. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 13 轮 blocked）
 6. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
 
 ## 约束
@@ -132,7 +137,7 @@
 - 不引入第三方统计卡、访客计数器；徽章只用 shields.io
 - 图片无法用 API 上传二进制，只能用 CDN 短链热链（30 天签名票据，到期需替换）
 - 每轮至少 1 个 commit；无需顾虑提交噪音与页面重量
-- **图片适量**：图库已有 46 张，够用；默认不再每轮生图，新页面真的需要才生
+- **图片适量**：已有 47 张，默认不再每轮生图；只有新页面真的需要一张头图才生，每轮最多 1 张
 - 大文件（如 writing.html / index.html）重写后必须用脚本比对链接与数字，防止手滑改字
 - 能在页面里算出来的数字（如图数）就用计算值或不写数字，不写死
-- 写完就复核：`</h3>`、`**` 这类残留格式标记也要检查，不只是看字数对不对
+- 写完就复核：`</h3>`、`**` 这类残留格式标记也要检查；XML 类文件用 XML 解析器验证，不只看字数
