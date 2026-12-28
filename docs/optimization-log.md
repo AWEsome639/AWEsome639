@@ -45,7 +45,7 @@
 
 ## Round 8 · 2026-12-28
 
-- 第一篇独立文章页 `essay-harness.html`（《意识是 Agent，脑结构是 Harness》）；gallery 26 → **33 张**；sitemap 登记
+- 第一篇独立文章页 `essay-harness.html`；gallery 26 → **33 张**；sitemap 登记
 - **commit**：`6210e37f`、`3b95392c`、`5f4f1720`
 
 ## Round 9 · 2026-12-28
@@ -57,29 +57,35 @@
 
 ## Round 10 · 2026-12-28
 
+- **Essay 002**：`essay-harness-cost.html`（《改 harness 比换模型便宜》）；`essays.html` 两篇，sitemap 7 条
+- `data-science-competitions` README 第二封面（分层柱阵）
+- **commit**：`d305d6cc`、`7a90fc17`、`eafeda2e`
+
+## Round 11 · 2026-12-28
+
 **做了什么**
 
-- **Essay 002 上线**：`essay-harness-cost.html`（《改 harness 比换模型便宜》）
-  - 贵的三个地方（钱 / 时间 / 不可逆）对照表；四个旋钮的性价排序（上下文组织 > 工具边界 > 验证回路 > 提示措辞）；为什么改外围能改行为；什么时候还是得换模型；三个陷阱
-  - 与 Essay 001 互相引用；页尾指向 `shihai-harness`；`BlogPosting` JSON-LD + OG 图
-- `essays.html` 重写：Published 变成两篇（002 置顶），Queue 去掉已写那一条；JSON-LD `hasPart` 两篇
-- `sitemap.xml` 加 `essay-harness-cost.html`（现 7 条）
-- `data-science-competitions` README 加 **第二张封面**（分层柱阵）
+- `shihai-harness` README 加 **第二张封面**：一条长构件穿过校验环、环上刻度被点亮 —— 正好对应仓里 `contract.py` / `selfcheck.py` 那两个门槛
+- `onemore-privacy` README 加 **首张封面**：一个封闭空盒，外部光线在边界处停下（“不收集、不上传”的视觉注解）
+- `index.html` 重写（11080 → 11199 bytes）：Essay 区块从“essay 001 / 6 more queued”改成 **两篇并列**（001 类比 / 002 成本账）+ “5 more queued”，导航 `Essay` → `Essays` 指向索引
 
 **为什么**
 
-- 待办池第 1 条就是它；Essay 001 已提出“约束比能力更决定上限”，002 把这句话兑现成工程判据
-- `data-science-competitions` 一直只有一张图，而它是账号里信息密度最高的仓之一
+- `shihai-harness` 之前只靠一张“工具环”做头图，但它真正的主张是“契约 + 自检”，而不是“工具很多”；第二张图把主张说清楚
+- `onemore-privacy` 是账号里唯一一个没有任何图的仓，又恰好承担“干净”这个叙事，空盒图是成本最低的说服力
+- 首页 Essay 卡已与事实不一致（只有 001 却写 6 条排队），且缺 002 入口；这类“页上与事实不符”必须优先修
 
-**commit**：`d305d6cc`（essay 002 + essays + sitemap）、`7a90fc17`（dsc README 第二封面）
+**commit**：`1cde8a6b`（shihai README）、`cf6f19b5`（privacy README）、`d7f9db95`（home Essay 区块）
 
-**本轮生图 2 张**：`ZlHqk2R0nA`（换支架不换核心）、`wDy05oN9De`（分层柱阵）
+**脚本校验**：链接 diff 仅两处变化（导航 `Essay`→`Essays`、新增 002 链接），其余无删除；84 / 3.7% / 121 / 17-17 / 355 / 394 / 420 / 66 / 33 covers 全部一致，“18 covers”已为 0
+
+**本轮生图 2 张**：`v0HWjkDTVc`（校验环）、`G9RlvyIN62`（空盒边界）
 
 ---
 
-## 图片底库（短链尾号，共 37 张）
+## 图片底库（短链尾号）
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De`
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 
@@ -87,13 +93,13 @@
 
 ## 待办池（从高到低）
 
-1. `shihai-harness` README 第二张图（需新图；`4rO2XyjXKV` 不能复用）
-2. `index.html` 的 Essay 卡文案还是“essay 001 / 6 more queued”，需改成 001+002
-3. `projects.html` 导航补 `Essay` / `Essays`
-4. `writing.html` 页头加一行指向 `essays.html`，把“工程笔记”与“文章”分开
-5. Essay 003（355 款游戏的验收闸门）——接 `one-more` issue #3 / #4
+1. `gallery.html` 落后 6 张（33 → 应 39）：9HJOe734Z8 / ypcIrUoDYu / ZlHqk2R0nA / wDy05oN9De / v0HWjkDTVc / G9RlvyIN62
+2. `projects.html` 导航补 `Essays`，与首页一致
+3. `writing.html` 页头加一行指向 `essays.html`，把“工程笔记”与“文章”分开
+4. Essay 003（355 款游戏的验收闸门）——接 `one-more` issue #3 / #4
+5. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
 6. 各仓 README 徽章风格不统一
-7. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 7 轮 blocked）
+7. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 8 轮 blocked）
 8. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
 
 ## 约束
