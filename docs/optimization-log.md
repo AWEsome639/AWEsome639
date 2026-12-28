@@ -30,14 +30,30 @@
 - `one-more` README 首屏加竖版棋盘头图（原来只有截图，没有任何单人英雄图）
 - `data-science-competitions` README 加排名台阶封面
 - `index.html` 导航加 Gallery，并新增一个 Gallery 卡片（纸页堆叠图）；`projects.html` 导航同步加 Gallery
-- `gallery.html` 新增 Round 4 分组，累计 20 张
+- `gallery.html` 新增 Round 4 分组，累计 21 张
 
 **为什么**
 
 - 三个流量最大的页面（profile、one-more、dsc）之前只有两个有图；one-more 是账号里最重的项目，反而没有任何视觉入口
 - gallery 建好后没有导航入口，只能从 sitemap 或直接改 URL 进入，相当于藏起来了
 
-**commit**：`26fff00e`（one-more）、`3673ad6d`（dsc）、`9e21743b`（站点导航 + 首页 gallery 卡）、下一个是 gallery 分组
+**commit**：`26fff00e`（one-more）、`3673ad6d`（dsc）、`9e21743b`（站点导航 + 首页 gallery 卡）、`c1bc1b2a`（gallery 分组）、`748015c5`（台账）
+
+## Round 5 · 2026-12-28
+
+**做了什么**
+
+- **再生 5 张**：表格光带（天池 SQL）、水下光波（underwater）、球场方格（NFL）、玻璃图表（figures）、建筑图层剖面（cad2bim-work）
+- 把四个一直“裸奔”的小仓 README 全部加上首屏封面：`nfl-bdb-2027-university-track`、`underwater-writeup`、`tianchi-sql-camp-notes`、`shihai-nfl-figs`
+- `cad2bim-work` README 加剖面图（该仓是唯一有完整方法描述、却一张图都没有的技术仓）
+- `gallery.html` 新增 Round 5 分组，累计 26 张；副标题由“20 张”改为准确的 26 张
+
+**为什么**
+
+- 四个小仓是“写了但没人看”的典型：内容完整、安装步骤清楚，但从仓首页进入没有任何视觉锚点，一不小心就被当成草稿
+- 之前每轮只往“大仓”加图，小仓一直是 0 图，仓库网格看起来厚度不均；这轮先把它们拉到同一水平线
+
+**commit**：`284ae0e4`（nfl-bdb）、`ebbffe41`（underwater）、`8a137c63`（tianchi）、`9ca0bd3a`（shihai-nfl-figs）、`c937af57`（cad2bim-work）、`9ed26d78`（gallery 分组 + 26 张计数）
 
 ---
 
@@ -66,6 +82,11 @@
 | `a9kAVzuZ0M` | 纸页堆叠 | 首页 gallery 卡 / gallery |
 | `mwTO903sML` | 排名台阶 | dsc README / gallery |
 | `wTuX2XeD63` | 竖版棋盘 | one-more README / gallery |
+| `bOjJHRM4od` | 表格光带 | tianchi-sql-camp-notes / gallery |
+| `kMVnUauTYR` | 水下光波 | underwater-writeup / gallery |
+| `3cudxCqHi9` | 球场方格 | nfl-bdb-2027-university-track / gallery |
+| `bqPZnV0tvH` | 玻璃图表 | shihai-nfl-figs / gallery |
+| `2IbPEfJKUu` | 图层剖面 | cad2bim-work / gallery |
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 
@@ -74,13 +95,12 @@
 ## 待办池（从高到低）
 
 1. `writing.html`（22KB）通篇无图，首屏需要 hero（纸页堆叠已生成但未落地）
-2. `index.html` 的 Gallery 卡片还写着 “18 covers”，实际已是 20 张
+2. `index.html` 的 Gallery 卡片还写着 “18 covers”，实际已是 26 张
 3. `one-more` 可以再补一张局域网对战主题图
-4. `nfl-bdb-2027-university-track`、`shihai-nfl-figs`、`tianchi-sql-camp-notes`、`underwater-writeup` 四个仓 README 都无图
-5. `oj-solutions` 缺题号目录索引，点进去只能翻文件树
-6. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 3 轮 blocked）
-7. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档
-8. 各仓 README 徽章风格不统一
+4. `oj-solutions` 缺题号目录索引，点进去只能翻文件树
+5. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 3 轮 blocked）
+6. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档
+7. 各仓 README 徽章风格不统一
 
 ## 约束
 
