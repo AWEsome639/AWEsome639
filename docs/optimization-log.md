@@ -327,9 +327,26 @@
 
 ---
 
-## 图片底库（短链尾号，共 60 张）
+## Round 25 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH`
+- `writing.html` 25223 → 25965（`42ac9b6a`）：nav 七链补成八链（Home / Projects / Essays / Stack / Gallery / **Map** / GitHub / How the numbers are defined），页脚补「全站地图」一行，CSS 补 `figure.inline` 与 `figcaption` 两条规则，第 07 节「证据边界」之后新增一张内嵌图 `HFddI65lom`（图注「线在左边是实的，越过那道刻线就只剩虚的」）
+- `gallery.html` 15835 → 17104（`1be8c2e0`）：新增「Round 24」与「Round 25」两组，`<figure>` 55 → 59，静态回退 `<span id="cnt">` 55 → 59（运行时仍由 `querySelectorAll('figure img')` 覆盖）
+- `README.md` 14036（`b78fb537`）：Essay 节末尾的图库括注 55 → 59 张
+- 本文台账：新增本节、底库 60 → 62、待办池改写
+
+为什么：待办池第 1、2 条在同一轮收口——`writing.html` 是最后一份没补 `Map` 的页面，图库又欠着 Round 24 那一组。两件都在同一轮做掉，图库与 README 里的数字才能一次对齐（55 → 59）。
+
+**commit**：`dd6dba83`（误推占位符）、`42ac9b6a`、`1be8c2e0`、`b78fb537`，外加本条台账
+
+**复核**：三份文件按 commit sha 拉回与本地副本 `diff`，全部零差异（25965 / 17104 / 14036 bytes）；`<span id="cnt">59</span>` 与 `<figure>` 59 条、`img` 59 条一致；`writing.html` 的 66 条笔记链接仍是 66，`class="num"` 计数未变。
+
+**生图 2 张**：`HFddI65lom`（一条细线走到刻线处变虚，证「证据到哪儿为止」）已落 `writing.html` §07；`ejjJHxwAHc`（一级级细台阶向上，顶上一级亮）本轮只进图库存档，下一轮落进 `map.html` §06 轮次表旁。
+
+**新坑（记下别再犯）**：`create_or_update_file` 没有「本地文件直传」通道，`content` 必须整篇内联。这一轮第一笔把占位字符串直接推了上去，25KB 正文被替换成 11 字节；发现后立刻整篇重推恢复（`42ac9b6a`），再靠 commit sha 拉回 `diff` 确认零差异。占位符、省略号、`…` 一律不能出现在 `content` 里。
+
+## 图片底库（短链尾号，共 62 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -338,11 +355,10 @@
 
 ## 待办池（从高到低）
 
-1. `writing.html` 导航与页脚补 `Map`（其余四页已于 Round 23/24 补完，这一页 25KB，单独一轮推）
-2. 图库补「Round 24」分组（`xdPvhr3XUt` / `pf3ho43IlH`），55 → 57 张
-3. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 20 轮 blocked）
-5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
+1. `map.html` 第 06 节轮次表补 23 / 24 / 25 三行，并把台阶图 `ejjJHxwAHc` 落进这一节（本轮已生成、已进图库，页上还没用）
+2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
+3. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 21 轮 blocked）
+4. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
 
