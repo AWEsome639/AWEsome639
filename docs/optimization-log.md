@@ -128,17 +128,46 @@
 - 图库落后于文章：Essay 004 已上线一周（同一轮内），图却不在图库里，图库就不成“视觉存档”
 - sitemap 的 `lastmod` 是唯一能让爬虫知道“这页真的改过”的字段，比反复提交 changefreq 有用
 
-**commit**：`e7088497`（sitemap）、`e265acaa`（gallery）、本轮台账
+**commit**：`e7088497`（sitemap）、`e265acaa`（gallery）、`736f5a1a`（台账）
 
 **复核**：把 commit sha 钉住的文件（`raw.githubusercontent.com/.../<sha>/gallery.html`）拉下来与本地副本 `diff`，**0 差异 / 12943 bytes**——这比“看字数对不对”可靠，以后大文件都这么验
 
 **本轮生图 0 张**：用户已明确“图片适量、别疯狂放”，图库已有 47 张，这轮没有新页需要头图，就不生
 
+## Round 18 · 2026-12-29
+
+**做了什么**
+
+- **新页 `stack.html` 上线**（工具与技术栈，10155 bytes）：写作 / 交付 / 竞赛 / 视觉四条流水线，每条配一个验收点；末尾单开一节把 121 张认证归位到“旁证”
+  - 数字全用已发布口径：66 篇 × 8 系列、355 款 / 420 个 .ets / 12 语言 / v2.0.1、v2.1.0 目标 394 / 18 / 143、84 项报名拆分、18 个名次 / 前 3.7%、Zindi 第 7/190 与前 10/469、121 张认证
+  - 三个内部互链：Essay 003（门禁误报）、Essay 004（三条报名判据）
+- `writing.html`（首页写的“待办第 1 条”）终于补上：导航从 Home / Projects / Gallery 变成 **Home / Projects / Essays / Stack / Gallery**，页脚再补 `stack` 与 `gallery` 两行——66 条笔记 66→66、66 个 issue 链接 66→66，零改动
+- `sitemap.xml`：加 `stack.html`（9 → **10 条**），全量 `lastmod` 推到 2026-12-29，ElementTree 解析通过
+
+**为什么要这一页**
+
+- 账号里一直缺一块“我是怎么做的”而不是“我做了什么”：projects 讲结果，essays 讲单点，写作页讲笔记
+- 这页把四条线摆在一起后，一个陌生人能在三分钟内看出“这人的东西都有一个可回查的验收点”
+
+**踩的坑（如实记）**
+
+- 首次 `stack.html` 推送时手滑写了 3 个多余的 `</span>`（交付段三条 `li`），HTMLParser 报 3 处 mismatch，当即修正重推（`0192d044` → `75dd3b84`）。以后新页先本地 parser 跑一遍再推。
+- `writing.html` 全量重推后与本地稿 `diff`，**唯一差异是故意新增的一行页脚 stack 链接**，其余字节完全一致（25223 bytes）——说明“先本地改、再照推”这条路对 25KB 大文件是可重复的。
+
+**commit**：`0192d044`（stack 初版）、`75dd3b84`（stack 修正）、`cff56659`（writing 导航/页脚）、`cce31e28`（sitemap）、本轮台账
+
+**本轮生图 2 张**（用户本轮明确“图片你定，想要多少要多少”）：
+
+- `9bxIvAkZsE`：五个细线方框沿一条细线排开、最末一团薄荷绿光 → `stack.html` 首屏
+- `wKkC2Ccyb1`：一条细线穿过四道细环、最后一环内壁亮着 → `stack.html` “四道关卡”内嵌
+
+两张均已备份到本地 `covers/`（2047×1152）
+
 ---
 
-## 图片底库（短链尾号，共 47 张）
+## 图片底库（短链尾号，共 49 张）
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i`
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -147,12 +176,13 @@
 
 ## 待办池（从高到低）
 
-1. `writing.html` 页头加一行指向 `essays.html`（大文件 24883 bytes，重推需脚本比对 66 条笔记）—— 本地已备好 `r17-writing-new.html`（25110 bytes，导航 + 页脚两处入口，66 条笔记 66→66 校验通过），下一轮直接推
-2. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
-3. 各仓 README 徽章风格不统一（可统一成 shields.io flat-square 同一套色）
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 14 轮 blocked）
-5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
-6. 新建一个“工具与技术栈”页面（`stack.html`），集中写写作管线 / 可复算门禁 / 竞赛工作流 / 图表生产，并从图库与 sitemap 接入
+1. `gallery.html` 导航补 `Stack`，并把两张新图（`9bxIvAkZsE`、`wKkC2Ccyb1`）收进图库（预计 45 → 47 张）
+2. `index.html` 导航与卡片补 `Stack`（首页 11891 bytes，重推同样走本地改 + diff）
+3. `README.md` 补一行指向 `stack.html`，仓库地图里站点仓描述加上“工具与技术栈”
+4. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
+5. 各仓 README 徽章风格不统一（可统一成 shields.io flat-square 同一套色）
+6. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 15 轮 blocked）
+7. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
 
 ## 约束
 
@@ -161,9 +191,9 @@
 - 不引入第三方统计卡、访客计数器；徽章只用 shields.io
 - 图片无法用 API 上传二进制，只能用 CDN 短链热链（30 天签名票据，到期需替换）
 - 每轮至少 1 个 commit；无需顾虑提交噪音与页面重量
-- **图片适量**：已有 47 张，默认不再每轮生图；只有新页面真的需要一张头图才生，每轮最多 1 张
+- **图片由用户本轮放开**：可以按页面需要多生，但一张图只出现在一个位置；新页默认一张首屏 + （可选）一张内嵌
 - 大文件（如 writing.html / index.html）重写后必须用脚本比对链接与数字，防止手滑改字
 - 能在页面里算出来的数字（如图数）就用计算值或不写数字，不写死
-- 写完就复核：`</h3>`、`**` 这类残留格式标记也要检查；XML 类文件用 XML 解析器验证，不只看字数
-- **新定型**：push 完后用 commit sha 钉住的文件（raw 带 sha）拉下来与本地副本 `diff`，零差异才算写完；比看字节数可靠
+- 写完就复核：`</h3>`、`**` 这类残留格式标记也要检查；新页/大页先本地跑 HTMLParser，再推
+- **定型**：push 完后用 commit sha 钉住的文件（raw 带 sha）拉下来与本地副本 `diff`，零差异（或差异全是故意新增）才算写完
 - **断线预案**：连接器不可用时先在本地备好文件并校验，恢复后原样推；不换渠道、不伪造 commit
