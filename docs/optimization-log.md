@@ -110,6 +110,30 @@
 
 **本轮生图 1 张**：`RBWs9omT8i`（收益曲线）—— 按“图片适量”，只给新文章配了一张
 
+## Round 17 · 2026-12-28
+
+**开场遇到的事**
+
+- 本轮开头 GitHub 连接器在运行时不可用：`tool_search` 连查五次都拿不到任何 GitHub 工具，直接调 `mcp__github_oauth__*` 与 `mcp__github__*` 均返回 not found。按约定没换渠道、没伪造 commit，先把两处改动在本地做好、逐项校验，等连接器恢复后一次推上。
+- 恢复后逐条推：本轮的 commit 都来自“先在本地备好、再原样推入”的文件，不靠记忆重写。
+
+**做了什么**
+
+- `sitemap.xml`：给 `writing.html`、`gallery.html`、`essay-harness.html`、`essay-harness-cost.html` 补上 `2026-12-28` 的 `lastmod`（条目数仍为 9，未新增/未删除）
+- `gallery.html`：新增「Round 16」分组，收入 Essay 004 首屏图 `RBWs9omT8i`，`<figure>` 44 → **45 张**；副标题图数仍由 `querySelectorAll('figure img')` 运行时计算，不写死
+- `docs/optimization-log.md`：本条（Round 17）
+
+**为什么**
+
+- 图库落后于文章：Essay 004 已上线一周（同一轮内），图却不在图库里，图库就不成“视觉存档”
+- sitemap 的 `lastmod` 是唯一能让爬虫知道“这页真的改过”的字段，比反复提交 changefreq 有用
+
+**commit**：`e7088497`（sitemap）、`e265acaa`（gallery）、本轮台账
+
+**复核**：把 commit sha 钉住的文件（`raw.githubusercontent.com/.../<sha>/gallery.html`）拉下来与本地副本 `diff`，**0 差异 / 12943 bytes**——这比“看字数对不对”可靠，以后大文件都这么验
+
+**本轮生图 0 张**：用户已明确“图片适量、别疯狂放”，图库已有 47 张，这轮没有新页需要头图，就不生
+
 ---
 
 ## 图片底库（短链尾号，共 47 张）
@@ -123,12 +147,12 @@
 
 ## 待办池（从高到低）
 
-1. `writing.html` 页头加一行指向 `essays.html`（大文件 24883 bytes，重推需脚本比对 66 条笔记）
-2. 把 new gallery 一张“收益曲线”进图库（下一轮随图库改动一起加）
-3. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
-4. 各仓 README 徽章风格不统一（可统一成 shields.io flat-square 同一套色）
-5. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 13 轮 blocked）
-6. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
+1. `writing.html` 页头加一行指向 `essays.html`（大文件 24883 bytes，重推需脚本比对 66 条笔记）—— 本地已备好 `r17-writing-new.html`（25110 bytes，导航 + 页脚两处入口，66 条笔记 66→66 校验通过），下一轮直接推
+2. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
+3. 各仓 README 徽章风格不统一（可统一成 shields.io flat-square 同一套色）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 14 轮 blocked）
+5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
+6. 新建一个“工具与技术栈”页面（`stack.html`），集中写写作管线 / 可复算门禁 / 竞赛工作流 / 图表生产，并从图库与 sitemap 接入
 
 ## 约束
 
@@ -141,3 +165,5 @@
 - 大文件（如 writing.html / index.html）重写后必须用脚本比对链接与数字，防止手滑改字
 - 能在页面里算出来的数字（如图数）就用计算值或不写数字，不写死
 - 写完就复核：`</h3>`、`**` 这类残留格式标记也要检查；XML 类文件用 XML 解析器验证，不只看字数
+- **新定型**：push 完后用 commit sha 钉住的文件（raw 带 sha）拉下来与本地副本 `diff`，零差异才算写完；比看字节数可靠
+- **断线预案**：连接器不可用时先在本地备好文件并校验，恢复后原样推；不换渠道、不伪造 commit
