@@ -117,6 +117,10 @@
 
 ## 🧱 四条流水线
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/zywN9L4vuR" width="100%" alt="四条极细的电蓝流水带并行向右，末端一起汇入一道竖直窄窗，窗内透薄荷绿">
+</p>
+
 写作、交付、竞赛、视觉 —— 这四件事我都按「一条可检查的验收线」来跑，而不是靠自我感觉说「差不多了」。每条流水线的输入、产物和那一条验收点都摆在一页里：👉 **[工具与技术栈 · stack.html](https://awesome639.github.io/stack.html)**
 
 ---
@@ -188,7 +192,7 @@
 | 003 | [355 款游戏的验收闸门](https://awesome639.github.io/essay-gates.html) | 一个人怎么知道自己那三百多款游戏还是好的 |
 | 004 | [84 场报名，18 个名次](https://awesome639.github.io/essay-payoff.html) | 报名是投入，名次是产出：中间那段该怎么读 |
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（59 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（61 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
 ---
 
