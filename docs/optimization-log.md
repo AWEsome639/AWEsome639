@@ -6,11 +6,11 @@
 
 **做了什么**
 
-- 新增 `assets/header-dark.svg` / `assets/header-light.svg`：1280×300 主题自适应头图（深/浅两套，`<picture>` + `prefers-color-scheme` 自动切换）
-- README 重排：头图 → 社交/统计徽章行 → 一句话定位 → **仓库地图**（8 个仓库一眼可扇）→ 原有全部内容
-- 事实零改动：355 / 84 / 18 / 121 / 66 等数字与全部外链保持原文，只动结构与视觉
+- 新增 `assets/header-dark.svg` / `assets/header-light.svg`：1280×300 主题自适应头图（`<picture>` + `prefers-color-scheme`）
+- README 重排：头图 → 徽章行 → 一句话定位 → **仓库地图**（8 个仓库一眼可扇）→ 原有全部内容
+- 事实零改动：355 / 84 / 18 / 121 / 66 等数字与全部外链保持原文
 
-**commit**：`c925dd5a`（头图）、`16f05811`（README）、`58d7123b`（台账）
+**commit**：`c925dd5a`、`16f05811`、`58d7123b`
 
 ---
 
@@ -18,55 +18,77 @@
 
 **做了什么**
 
-- **生图 12 张**（统一视觉语言：深炭蓝 #0d0f12 底 / 电蓝 #3d6bff + 薄荷绿 #12d6c4、细几何线稿、大留白、图内零文字）
-- README 嵌入 3 张封面：One More（磁贴网格）、CAD2BIM（平面图纸展开成立体线框）、数据竞赛（曲线 + 排名阶梯）
-- 站点 `AWEsome639.github.io` 上新 3 张：首屏 hero（玻璃面板 + 坐标系）、4 个 Featured 卡片封面、成就环数字条、写作卡封面
-- `index.html` 同步把 `og:image` / `twitter:image` 换成分享卡（外链分享时终于有图了）
-- 站点导航与 JSON-LD（Round 1.5）已生效，`projects.html` 13 仓索引页 200
+- **生图 12 张**（统一视觉：深炭蓝 #0d0f12、电蓝 #3d6bff + 薄荷绿 #12d6c4、细几何线稿、图内零文字）
+- README 嵌入 3 张封面；站点新 3 张（hero、Featured 卡片、成就环）+ 写作卡封面
+- `og:image` / `twitter:image` 改为分享卡
+- `projects.html` 13 仓索引页、`sitemap.xml`、`robots.txt` 上线
+
+**commit**：`aad8e183`、`cf000488`、`dfdc7747`
+
+---
+
+## Round 3 · 2026-12-28
+
+**做了什么**
+
+- **再生 6 张图**（画框墙、晶格路径、工具环、数据面板、竖版磁贴、线稿天际线）；累计 18 张
+- `oj-solutions` README 加封面（发光二叉树）：该仓原来是一张白底纯表格
+- `shihai-harness` README 加封面（工具环）：把“contract → selfcheck → 提交”讲的就是这圈东西
+- 新建 `gallery.html`：18 张图全部编入一页，分 Repository covers / Site / Second set 三组，每张带中文脚注
+- `sitemap.xml` 登记 gallery，现有 4 个 url
 
 **为什么**
 
-- 纯文字页面缺少视觉锚点；用户明确要求把额度用在生图上，并同意“页面大小无所谓”
-- 分享卡之前指向 one-more 截图，跟站点主题不搭
+- 仓库 README 是最大的流量入口，但之前只有主页和站点有图
+- 图散在各个 commit 里没人看得见，需要一个聚合页当作品集门面
 
-**commit**：`cf000488`（README 封面）、`dfdc7747`（站点首页视觉）、`aad8e183`（projects/sitemap/robots）
+**commit**：`597ddcec`（oj-solutions）、`adfd9ff8`（shihai-harness）、`f4c1c197`（gallery）、`3f9d9549`（sitemap）
 
-**图片映射**
+---
 
-| 位置 | 短链尾号 | 内容 |
+## 图片底库（短链尾号）
+
+| 尾号 | 内容 | 已落地位置 |
 |---|---|---|
-| README / 站点 One More | `zyWWJFkLji` | 圆角磁贴网格，一格发光 |
-| README / 站点 CAD2BIM | `JuZ9UkJ5Hr` | 平面图纸渐变立体线框 |
-| README / 站点竞赛 | `z8X42HNy7g` | 交错曲线 + 细分排名阶梯 |
-| 站点 hero | `wUiolFZis6` | 同心圆坐标 + 斜切玻璃面板 |
-| 分享卡 OG | `C1esD1A2tU` | 左侧留白 + 右侧漂浮磁贴 |
-| 站点写作卡 | `LZt0WXjYko` | 扇面展开半透明纸页 |
-| 站点数字条 | `xYYdE8pdOI` | 环形徽记 + 刻度环 |
-| 站点 NFL 卡 | `ZjuOrI2wKL` | 抽象球场网格 + 轨迹弧 |
-| 未落地（待用） | `JT3U2Ed3Bg` | 发光二叉树 + 代码括号 |
-| 未落地（待用） | `duTqhcYADo` | 环形节点网络（agent） |
-| 未落地（待用） | `XmdnY1gD9s` | 粒子长河横幅 |
-| 未落地（待用） | `PWK3Y1HMBZ` | 等轴测发光方块阵列 |
+| `zyWWJFkLji` | 磁贴网格，一格亮 | README / 站点 / gallery |
+| `JT3U2Ed3Bg` | 发光二叉树 | oj-solutions / gallery |
+| `4rO2XyjXKV` | 工具环 | shihai-harness / gallery |
+| `JuZ9UkJ5Hr` | 图纸立体 | README / 站点 / gallery |
+| `ZjuOrI2wKL` | 球场轨迹 | 站点 NFL 卡 / gallery |
+| `z8X42HNy7g` | 曲线与排名阶梯 | README / 站点 / gallery |
+| `wUiolFZis6` | 坐标系玻璃面板 | 站点 hero / gallery |
+| `C1esD1A2tU` | 分享卡 | og:image / gallery |
+| `LZt0WXjYko` | 扇开纸页 | 站点写作卡 / gallery |
+| `xYYdE8pdOI` | 成就环 | 站点数字条 / gallery |
+| `n0mDD2uclM` | 画框墙 | gallery（og:image 备用）|
+| `m0pDgGEAIY` | 晶格路径 | gallery |
+| `Bifnt82Lpm` | 数据面板 | gallery |
+| `N8V2ox3JPF` | 线稿天际线 | gallery |
+| `XmdnY1gD9s` | 粒子长河 | gallery |
+| `PWK3Y1HMBZ` | 等轴测方块 | gallery |
+| `duTqhcYADo` | 节点网络 | gallery |
+| `G1xUUb2byt` | 竖版磁贴（9:16）| gallery |
 
-> 短链为 30 天签名票据，到期需替换；本地备份在同名 PNG。
+> 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 
 ---
 
 ## 待办池（从高到低）
 
-1. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：当前 MCP 无改 description/topics 的接口）
-2. `oj-solutions` 缺题号目录索引，点进去只能翻文件树
-3. `one-more` 首屏三张截图未压缩（PNG 原图），移动网络加载慢
-4. 剩余 4 张已生成图未落地：`JT3U2Ed3Bg` / `duTqhcYADo` / `XmdnY1gD9s` / `PWK3Y1HMBZ`（可用于 oj-solutions、shihai-harness、主页横幅、数据竞赛页）
-5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档
-6. 写作 66 篇只有索引页一个入口，缺按主题分类的二级页
-7. 各仓 README 徽章风格不统一（有的 flat，有的无徽章）
-8. 站点 `writing.html` 还没图（未读全文，需先读再改）
+1. `index.html` / `projects.html` / `writing.html` 的导航里还没加 gallery 入口（目前只能从 sitemap 发现）
+2. `writing.html`（22KB）通篇无图，需先读全文再插 hero（线稿天际线或画框墙）
+3. `one-more` README 可用竖版磁贴图做 Hero
+4. `data-science-competitions` README 可加数据面板图
+5. `tianchi-sql-camp-notes`、`nfl-bdb-2027-university-track` README 可用已生成的图
+6. `oj-solutions` 缺题号目录索引，点进去只能翻文件树
+7. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口）
+8. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档
+9. 各仓 README 徽章风格不统一
 
 ## 约束
 
 - 不改已发布的事实、数字、外链；只动结构、排版、视觉与新增内容
 - 不删仓库、不改私有仓代码、不动 `one-more` 业务代码
-- 不引入不稳定的第三方图像服务（统计卡、访客数一律不上），徽章只用 shields.io
+- 不引入第三方统计卡、访客计数器；徽章只用 shields.io
 - 图片无法用 API 上传二进制，只能用 CDN 短链热链
-- 每轮至少 1 个 commit，鼓励一轮多件；用户已授权不必顾虑提交噪音与页面重量
+- 每轮至少 1 个 commit，鼓励一轮多件；无需顾虑提交噪音与页面重量
