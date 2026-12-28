@@ -52,31 +52,42 @@
 
 ## Round 8 · 2026-12-28
 
+- **第一篇独立文章页上线**：`essay-harness.html`（《意识是 Agent，脑结构是 Harness》）
+  - 8 行映射表、四处类比塌陷、三层版本（权重/结构/自我模型）、对 harness 设计的三条推论、三个可验证实验
+  - `og:image` + `twitter:summary_large_image` + `theme-color` + canonical + `BlogPosting` JSON-LD，页尾回链 issue #1
+- `sitemap.xml` 登记新页；`gallery.html` 26 → **33 张**（补 Round 6–8 分组，导航加 Essay 001）
+- **commit**：`6210e37f`、`3b95392c`、`5f4f1720`
+
+## Round 9 · 2026-12-28
+
 **做了什么**
 
-- **第一篇独立文章页上线**：`essay-harness.html`（《意识是 Agent，脑结构是 Harness》）
-  - 命题 + 一句话 + 方法论手感：8 行映射表（工作记忆↔上下文、海马↔检索与轨迹、感觉运动↔工具调用、前额叶↔权限门控、基底节↔固定工具链、神经调质↔温度预算、可塑性↔微调、内感受↔空缺）
-  - 三处类比塌陷（脑里没有“核”、脑没有可读配置、缺身体与情绪回路、尺度差）、三层版本（权重/结构/自我模型）、对 harness 设计的三条推论、三个可验证实验
-  - 元信息齐全：`og:image`、`twitter:summary_large_image`、`theme-color`、canonical、`BlogPosting` JSON-LD；首屏长图 + 回链 issue #1
-- `sitemap.xml` 登记新页（priority 0.8）
-- `gallery.html` 追上进度：26 → **33 张**，新增 Round 6–8 分组（局域网、螺旋、点云、长卷、星图、赛道、闸门），导航补 `Essay 001`
-- issue #1 已发布，作为这篇文章的“原文与后续修订位”
+- **新建 `essays.html` 文章索引页**：上方一张“索引书架”横幅图；`Published` 区块放 Essay 001；
+  下面是 **Queue**（6 条待写选题，每条一句为什么值得写、证据在哪里），导航接回四个主页面；带 `CollectionPage` JSON-LD
+- **`index.html` 整页重写**（10446 → 11080 bytes）：
+  - 导航新增 `Essay`
+  - 新增 `Essay` 区块：折页裹光核卡片 + “Read essay 001 →” + “all essays”
+  - Gallery 卡片文案 **“18 covers” → “33 covers”**（拖了三轮的数字终于对上）
+- `sitemap.xml` 加 `essays.html`（现 6 条）
+- 重写后用脚本比对：旧版 48 个链接 → 新版只多 3 个（essay 导航、essay 页、essays 页），**零删除**；数字 84 / 18 名次 / 3.7% / 121 / 17-17 / 355 / 394 / 420 / 66 全部一致
 
 **为什么**
 
-- 此前站点只有“仓库封面”与“实践笔记”两类内容，没有任何一篇能拿去当“观点”的东西；一篇文章页是从“作品集”往“有主张的人”迈的一步
-- 这篇文章不是摆拍：它直接接上了 `shihai-harness` 那个真实存在的仓，把“改 harness 比换模型便宜”变成可讨论的论点
-- gallery 落后 5 张已经两轮了，再不追就变成长期谎言
+- 只有一篇文章时，目录页看着空；但目录页的价值不在“现在有几篇”，而是把**接下来要写什么**摊开——
+  等于给这个账号定一条内容路线，而不是等灵感
+- Queue 里那 6 条全部落在已有仓（shihai-harness、one-more、data-science-competitions、cad2bim、oj-solutions、onemore-privacy），
+  不靠虚构；写一条就能挂链，可预期
+- 首页那句“18 covers”已经与事实差 15 张，属于“可验证的谎”，优先修
 
-**commit**：`6210e37f`（essay page + sitemap）、`3b95392c`（gallery 33）
+**commit**：`32639d05`（essays.html）、`adba6e17`（index 重写 + sitemap）
+
+**本轮生图 2 张**：`9HJOe734Z8`（折页光核，首页 Essay 卡）、`ypcIrUoDYu`（索引书架，essays.html 横幅）
 
 ---
 
-## 图片底库（短链尾号）
+## 图片底库（短链尾号，共 35 张）
 
-共 **33** 张。已落地位置见 gallery.html 与各仓 README。
-
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb`
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 
@@ -84,13 +95,13 @@
 
 ## 待办池（从高到低）
 
-1. `index.html` 的 Gallery 卡片仍写 “18 covers”，实际已 33 张；该文件 10.4KB 且无局部 patch 能力，重推风险高，需整页重写 + 脚本比对链接与数字后再提交
-2. `data-science-competitions` README 第二张图（候选 `SredCHoAyA` 已入 gallery，不能重复用，需另生一张）
-3. `shihai-harness` README 第二张图（同上，候选 `tBtrpKuUpb` 已入 gallery）
-4. 文章系列第二篇：为什么“改 harness 比换模型便宜”在工程与认知上都成立（接 issue #1）
-5. 新建 `essays.html` 文章索引页，与 writing.html 并列
+1. 写 Essay 002（“改 harness 比换模型便宜”），并同时挂进 `essays.html` Published 与首页 Essay 卡
+2. `data-science-competitions` README 第二张图（需新图，不能复用已入页的 `SredCHoAyA`）
+3. `shihai-harness` README 第二张图（需新图，不能复用 `tBtrpKuUpb`）
+4. `projects.html` 导航补 `Essay` / `Essays`，与首页保持一致
+5. `writing.html` 页头加一行指向 `essays.html`，把“工程笔记”与“文章”分开
 6. 各仓 README 徽章风格不统一（有的有徽章有的没）
-7. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 5 轮 blocked）
+7. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 6 轮 blocked）
 8. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
 
 ## 约束
@@ -100,4 +111,4 @@
 - 不引入第三方统计卡、访客计数器；徽章只用 shields.io
 - 图片无法用 API 上传二进制，只能用 CDN 短链热链（30 天签名票据，到期需替换）
 - 每轮至少 1 个 commit；无需顾虑提交噪音与页面重量
-- 大文件（如 writing.html / index.html）重写后必须用脚本比对条目标题与链接，防止手滑改字
+- 大文件（如 writing.html / index.html）重写后必须用脚本比对链接与数字，防止手滑改字
