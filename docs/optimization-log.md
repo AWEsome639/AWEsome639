@@ -263,9 +263,40 @@
 
 ---
 
-## 图片底库（短链尾号，共 56 张）
+## Round 23
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7`
+**做了什么**
+
+1. `AWEsome639/README.md`（12112 → 13309，`9988462e`）：徽章行在 Gallery 后插入 `Map · 4 entries`（`12D6C4`，shields.io flat-square）；在仓库表与「正在做」之间新开一节「🗺 四个入口，随便挑一个」，配图 `sPJG9b6oEH`（一条电蓝主线分出几条岔路、末端收成薄荷绿光点），下面一张四行表把首页 / Map / Gallery / Stack 各自负责什么写清；顺手把 Essay 节末尾那句「（47 张）」改成「（53 张，按轮次分组）」。
+2. `AWEsome639.github.io/404.html`（4172 → 4346，`34750cd0`）：导航补 `Map`；小标题「六个页面，都在」→「七个页面，都在」，页面清单补一行 Map（一句话：十二页一句话一页，另附一节它是怎么一轮轮长出来的）。
+3. `projects.html`（11786 → 11845，`c61ef5ca`）：页头导航与页脚 Pages 行各补一个 `Map`。
+4. `essays.html`（7845 → 7906，`d3c27f09`）：页头导航与页脚 Pages 行各补一个 `Map`。
+5. `index.html`（12720 → 13147，`1de5e47c`）：导航（原本 11 链、确实没有 Map）补进 `Map`；`.latest` 整段改写成本轮这三件事；`.latest` 之后新增 `figure.strip` 放新图 `Eyt6UVKUTq`（七片薄片立在一条细线上、其中一片立起透薄荷绿），图注「十二个页面像这样排成一列：现在每一片的页头都带着 Map」。
+
+**为什么**
+
+待办池第 2 条（README 接入 map 与图库入口）是本轮主线：README 是账号真正的门面，它不指路，Map 页就永远只有从站点进来的人才看得到。第 1 条顺手做了 404 / projects / essays / 首页四个；`stack.html` 与 `writing.html` 还差一步，留给下一轮，避免同一轮把 25KB 的写作索引页反复重推。图数 47 → 53 不是改事实，是那句括注本来就过期两轮了——当时写的是生成时的数字，而图库现在是运行时自己数的。
+
+**commit**
+
+`9988462e`（README）· `34750cd0`（404）· `c61ef5ca`（projects）· `d3c27f09`（essays）· `1de5e47c`（index）
+
+**复核**
+
+- 四个 HTML 推前跑 `HTMLParser` 查标签配平：全部 `err=0 / unclosed=0`；README 与线上旧版 `diff`，只多出徽章一行、新节 17 行，改了一句括注。
+- 推后按 commit sha 钉住 raw 逐个拉回 `diff`：README / 404 / essays / index 四份**零差异**；projects 只有一处 `<style>` 里 `.chip` 续行缩进被压平（11849 → 11845，少 4 个空格，CSS 语义无变化）。
+- 本轮工具侧两个新坑：① `create_or_update_file` 的 `sha` 必须是 **40 位完整 SHA**，传 12 位前缀会被判 stale（报错里会回吐完整值，可直接用）；② `push_files` 与 `create_or_update_file` 都出现「外部供应商服务暂不可用」的间歇失败（README 1 次、projects 2 次），等 20–30 秒原样重推即成功，未换渠道、未伪造。
+
+**本轮生图 2 张**
+
+- `sPJG9b6oEH` — 一条细电蓝主线分出几条岔路，每条末端收成一个小巧薄荷绿光点（2048×1152）→ README「四个入口」节
+- `Eyt6UVKUTq` — 七片极薄透明薄片等距立在一条细水平线上，其中一片立起、边缘向内透薄荷绿（2048×1152）→ index.html `.latest` 下方 `figure.strip`
+
+---
+
+## 图片底库（短链尾号，共 58 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -274,8 +305,8 @@
 
 ## 待办池（从高到低）
 
-1. 其余五个页面导航补 `Map`（projects / writing / essays / stack / 404；首页与图库已补）
-2. 主页 `README.md` 接入 `map.html` 与图库入口（现 12112 bytes，仍不认识这两页，需整篇重推）
+1. `stack.html`、`writing.html` 两页导航补 `Map`（404 / projects / essays / 首页已于 Round 23 补完）
+2. 图库补「Round 23」分组（`sPJG9b6oEH` / `Eyt6UVKUTq`），53 → 55 张；同时把群组说明里「图库是唯一允许重复的页」那句再写细一点
 3. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
 4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 19 轮 blocked）
 5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
