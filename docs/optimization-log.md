@@ -45,58 +45,38 @@
 
 ## Round 7 · 2026-12-28
 
+- **再生 2 张**：写字长卷（2428×971）、索引星图（2428×971）
+- `writing.html` 整页重写（22531 → 24883 bytes）：hero 长卷图、尾部星图、导航补 Projects/Gallery、`og:image` + `twitter:summary_large_image` + `theme-color`、`CollectionPage` JSON-LD
+- 66 条笔记逐条保留（脚本比对 `<li>` 文本，66/66）；修正 #5 “五个候选”误写
+- **commit**：`faf1272f`、`f03bdef8`、`db13482c`
+
+## Round 8 · 2026-12-28
+
 **做了什么**
 
-- **再生 2 张**：写字长卷（2428×971）、索引星图（2428×971）
-- **把 `writing.html` 整页重写**（22531 → 24883 bytes）：首屏加 hero 长卷图、尾部加星图收尾带、导航补 `Projects`与 `Gallery`、`og:image` + `twitter:summary_large_image` + `theme-color`、新增 `CollectionPage` JSON-LD（作者与 8 个系列的条目数）
-- 66 条笔记逐条原样保留（已用脚本比对 `<li>` 文本，66/66 对得上，2 处修正见下）
-- 修正：初稿把笔记 #5 的「五个候选只活一个」误写成「四个候选」，第二个 commit 立即改回
+- **第一篇独立文章页上线**：`essay-harness.html`（《意识是 Agent，脑结构是 Harness》）
+  - 命题 + 一句话 + 方法论手感：8 行映射表（工作记忆↔上下文、海马↔检索与轨迹、感觉运动↔工具调用、前额叶↔权限门控、基底节↔固定工具链、神经调质↔温度预算、可塑性↔微调、内感受↔空缺）
+  - 三处类比塌陷（脑里没有“核”、脑没有可读配置、缺身体与情绪回路、尺度差）、三层版本（权重/结构/自我模型）、对 harness 设计的三条推论、三个可验证实验
+  - 元信息齐全：`og:image`、`twitter:summary_large_image`、`theme-color`、canonical、`BlogPosting` JSON-LD；首屏长图 + 回链 issue #1
+- `sitemap.xml` 登记新页（priority 0.8）
+- `gallery.html` 追上进度：26 → **33 张**，新增 Round 6–8 分组（局域网、螺旋、点云、长卷、星图、赛道、闸门），导航补 `Essay 001`
+- issue #1 已发布，作为这篇文章的“原文与后续修订位”
 
 **为什么**
 
-- `writing.html` 是全站唯一一张图都没有的页面，也是待办池排第一的东西；22000 字的正文配一片纯色背景，读感很差
-- 它有 8 个系列、66 条笔记，是“内容最多、视觉最弱”的一页——纯 CSS 信息密度先生，加一张开阔的 long-form hero 把阅读节奏切开
-- 另外三个页（index / projects / gallery）的导航都已包含 Gallery，只有写作页没有，是站内链闭环里缺的一环
+- 此前站点只有“仓库封面”与“实践笔记”两类内容，没有任何一篇能拿去当“观点”的东西；一篇文章页是从“作品集”往“有主张的人”迈的一步
+- 这篇文章不是摆拍：它直接接上了 `shihai-harness` 那个真实存在的仓，把“改 harness 比换模型便宜”变成可讨论的论点
+- gallery 落后 5 张已经两轮了，再不追就变成长期谎言
 
-**commit**：`faf1272f`（writing 首图 + 元信息 + 导航 + JSON-LD）、`f03bdef8`（修正 #5 措辞）
+**commit**：`6210e37f`（essay page + sitemap）、`3b95392c`（gallery 33）
 
 ---
 
 ## 图片底库（短链尾号）
 
-| 尾号 | 内容 | 已落地 |
-|---|---|---|
-| `zyWWJFkLji` | 磁贴网格 | README / 站点 / gallery |
-| `JT3U2Ed3Bg` | 发光二叉树 | oj-solutions / gallery |
-| `4rO2XyjXKV` | 工具环 | shihai-harness / gallery |
-| `JuZ9UkJ5Hr` | 图纸立体 | README / 站点 / gallery |
-| `ZjuOrI2wKL` | 球场轨迹 | 站点 NFL 卡 / gallery |
-| `z8X42HNy7g` | 曲线与阶梯 | README / 站点 / gallery |
-| `wUiolFZis6` | 坐标系玻璃 | 站点 hero / gallery |
-| `C1esD1A2tU` | 分享卡 | og:image / gallery |
-| `LZt0WXjYko` | 扇开纸页 | 站点写作卡 / gallery |
-| `xYYdE8pdOI` | 成就环 | 站点数字条 / gallery |
-| `n0mDD2uclM` | 画框墙 | gallery / gallery og |
-| `m0pDgGEAIY` | 晶格路径 | gallery |
-| `Bifnt82Lpm` | 数据面板 | gallery |
-| `N8V2ox3JPF` | 天际线 | gallery |
-| `XmdnY1gD9s` | 粒子长河 | gallery |
-| `PWK3Y1HMBZ` | 等轴测方块 | gallery |
-| `duTqhcYADo` | 节点网络 | gallery |
-| `G1xUUb2byt` | 竖版磁贴 | gallery |
-| `a9kAVzuZ0M` | 纸页堆叠 | 首页 gallery 卡 / gallery |
-| `mwTO903sML` | 排名台阶 | dsc README / gallery |
-| `wTuX2XeD63` | 竖版棋盘 | one-more README / gallery |
-| `bOjJHRM4od` | 表格光带 | tianchi-sql-camp-notes / gallery |
-| `kMVnUauTYR` | 水下光波 | underwater-writeup / gallery |
-| `3cudxCqHi9` | 球场方格 | nfl-bdb-2027-university-track / gallery |
-| `bqPZnV0tvH` | 玻璃图表 | shihai-nfl-figs / gallery |
-| `2IbPEfJKUu` | 图层剖面 | cad2bim-work / gallery |
-| `MavLqkuol7` | 双机对弈 | one-more README / 待入 gallery |
-| `SrzoVPv8Oz` | 螺旋网格 | oj-solutions README / 待入 gallery |
-| `p6CyM8mGBB` | 点云剖面 | cad2bim-task002 README / 待入 gallery |
-| `CK7S3KonNp` | 写字长卷 | writing.html hero + og:image |
-| `t5TIJfuCx7` | 索引星图 | writing.html 尾部 / 待入 gallery |
+共 **33** 张。已落地位置见 gallery.html 与各仓 README。
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 
@@ -104,13 +84,14 @@
 
 ## 待办池（从高到低）
 
-1. `index.html` 的 Gallery 卡片还写着 “18 covers”，实际库里已 31 张（下轮一次改完并加数字）
-2. `gallery.html` 需追上 Round 6–7 的 5 张新图（26 → 31 张）
-3. `data-science-competitions` README 可加第二张图（目前仅一张封面）
-4. `shihai-harness` 可补第二张图（目前仅一张封面）
-5. 各仓 README 徽章风格不统一（有的有徽章有的没）
-6. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 4 轮 blocked）
-7. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
+1. `index.html` 的 Gallery 卡片仍写 “18 covers”，实际已 33 张；该文件 10.4KB 且无局部 patch 能力，重推风险高，需整页重写 + 脚本比对链接与数字后再提交
+2. `data-science-competitions` README 第二张图（候选 `SredCHoAyA` 已入 gallery，不能重复用，需另生一张）
+3. `shihai-harness` README 第二张图（同上，候选 `tBtrpKuUpb` 已入 gallery）
+4. 文章系列第二篇：为什么“改 harness 比换模型便宜”在工程与认知上都成立（接 issue #1）
+5. 新建 `essays.html` 文章索引页，与 writing.html 并列
+6. 各仓 README 徽章风格不统一（有的有徽章有的没）
+7. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 5 轮 blocked）
+8. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
 
 ## 约束
 
@@ -119,4 +100,4 @@
 - 不引入第三方统计卡、访客计数器；徽章只用 shields.io
 - 图片无法用 API 上传二进制，只能用 CDN 短链热链（30 天签名票据，到期需替换）
 - 每轮至少 1 个 commit；无需顾虑提交噪音与页面重量
-- 大文件（如 writing.html）重写后必须用脚本比对条目标题，防止手滑改字
+- 大文件（如 writing.html / index.html）重写后必须用脚本比对条目标题与链接，防止手滑改字
