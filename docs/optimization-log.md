@@ -294,9 +294,42 @@
 
 ---
 
-## 图片底库（短链尾号，共 58 张）
+## Round 24 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq`
+**做了什么**
+
+1. `stack.html`（10155 → 10618，`404c74e4`）：页头导航与页脚各补一个 `Map`；末节「05 证照 · 只是旁证」之后新增一张 `figure.inline`，落新图 `xdPvhr3XUt`（一具极细线框天平，左盘叠着三片薄片、盘沿透薄荷绿光，右盘空着），图注「旁证也上秤：一边是厚厚的纸质证明，一边是空盘——只有一边沉下去，说明不了什么」。
+2. `gallery.html`（15200 → 15835，`066134b0`）：新增「Round 23」分组，把 Round 23 生成、已落在 README 与首页的两张（`sPJG9b6oEH` / `Eyt6UVKUTq`）收进存档，`<figure>` 53 → **55**；副标题静态回退值 53 → 55（运行时仍由 JS 数）。
+3. `AWEsome639/README.md`（13309 → 14036，`d11a57aa`）：在 Essay 系列与「找我」之间新开一节「🕒 每一小时，都在动」，把这条每小时跑一次的循环本身写出来（至少一个 commit、推完按 commit 短链拉回 `diff`、每轮记台账），配新图 `pf3ho43IlH`（一条封闭细环路悬浮，环上一枚小方块正走、方块所在一小段泛薄荷绿）；Essay 节末尾那句「（53 张）」改成「（55 张）」。
+4. 台账本条。
+
+**为什么**
+
+待办池第 1 条只剩 `writing.html`（25KB，单独一轮做更稳），所以本轮先把 `stack.html` 补完——它是「四条流水线」那一页，读的人在页面之间横跳时最需要一张地图。第 2 条（图库补 Round 23）本可以更早做，但提前做会让 README 里刚写的「55 张」对不上，这一轮三个文件一起改，数字才对得上。README 那一节是这轮真正的新东西：这个账号的进度一直只写在台账里，门面上从来没交代过「它每隔一小时会自己动一下」——把循环写出来，比再堆一条数字更能解释这些页面为什么一直在变。
+
+**commit**
+
+`404c74e4`（stack）· `066134b0`（gallery）· `d11a57aa`（README）
+
+**复核**
+
+- 三个文件推前跑 `HTMLParser`：`err=0 / unclosed=0`；图库推后 `figure` 55、`<h2>` 14。
+- 推后按 **commit sha** 钉住 raw 逐个拉回 `diff`：stack / gallery / README 三份**零差异**（10618 / 15835 / 14036 bytes）。
+- 本轮摸到一个新坑并已验证：`raw.githubusercontent.com/<owner>/<repo>/<sha>/<path>` 里的 `<sha>` 必须是 **commit SHA**，拿 `git/trees` 返回的 **blob sha** 去拼会直接 404（三份文件同时返回 14 字节的 `404: Not Found`）。正确顺序是：先用 trees 接口拿 blob sha 供 `create_or_update_file` 用，推完再用返回的 commit sha 拉 raw 复核。
+- 图片侧还试了三版「卡尺」构图（`Zr1EVzyVrb` / `xYUkU3A9FK` / `5EjoPHoaBt`），横置卡尺的轮廓太像枪械，全部弃用，改用天平——同一件事（「证明」能不能当证据）说得更准确，也不越过安全线。三张弃用的图没有落地、不进底库。
+
+**本轮生图 2 张（落地）+ 3 张弃用**
+
+- `xdPvhr3XUt` — 极细线框天平，左盘叠薄片、盘沿透薄荷绿，右盘空（2048×1152）→ `stack.html` 末节
+- `pf3ho43IlH` — 一条封闭细环路悬浮，环上一枚小方块在走、方块处泛薄荷绿（2048×1152）→ README「每一小时，都在动」
+
+两张均已备份到本地 `covers/`
+
+---
+
+## 图片底库（短链尾号，共 60 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -305,10 +338,10 @@
 
 ## 待办池（从高到低）
 
-1. `stack.html`、`writing.html` 两页导航补 `Map`（404 / projects / essays / 首页已于 Round 23 补完）
-2. 图库补「Round 23」分组（`sPJG9b6oEH` / `Eyt6UVKUTq`），53 → 55 张；同时把群组说明里「图库是唯一允许重复的页」那句再写细一点
+1. `writing.html` 导航与页脚补 `Map`（其余四页已于 Round 23/24 补完，这一页 25KB，单独一轮推）
+2. 图库补「Round 24」分组（`xdPvhr3XUt` / `pf3ho43IlH`），55 → 57 张
 3. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 19 轮 blocked）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 20 轮 blocked）
 5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
@@ -321,6 +354,6 @@
 - **图片按页面需要决定**（用户 2026-12-29 明确「图片你定，想要多少要多少」）：可以多生，但一张图只出现在一个位置；新页默认一张首屏 + （可选）一张内嵌
 - 大文件（如 writing.html / index.html）重写后必须用脚本比对链接与数字，防止手滑改字
 - 能在页面里算出来的数字（如图数）就用计算值或不写数字，不写死
-- 写完就复核：`</h3>`、`**` 这类残留格式标记也要检查；新页/大页先本地跑 HTMLParser，再推
+- 写完就复核：`<h3>`、`**` 这类残留格式标记也要检查；新页/大页先本地跑 HTMLParser，再推
 - **定型**：push 完后用 commit sha 钉住的文件（raw 带 sha）拉下来与本地副本 `diff`，零差异（或差异全是故意新增）才算写完
 - **断线预案**：连接器不可用时先在本地备好文件并校验，恢复后原样推；不换渠道、不伪造 commit
