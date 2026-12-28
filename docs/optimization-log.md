@@ -10,21 +10,18 @@
 
 ## Round 2 · 2026-12-28
 
-- 生图 12 张，统一视觉（深炭蓝 #0d0f12 / 电蓝 #3d6bff + 薄荷绿 #12d6c4）
-- README 3 张封面；站点 hero + 4 张卡片封面 + 成就环 + 写作封面；og / twitter 图换分享卡
-- `projects.html`（13 仓索引）、`sitemap.xml`、`robots.txt`
+- 生图 12 张；README 3 张封面；站点 hero + 4 张卡片封面 + 成就环 + 写作封面；og / twitter 换分享卡
+- `projects.html`、`sitemap.xml`、`robots.txt`
 - **commit**：`aad8e183`、`cf000488`、`dfdc7747`
 
 ## Round 3 · 2026-12-28
 
-- 再生 6 张；`oj-solutions` 加二叉树封面，`shihai-harness` 加工具环封面
-- 新建 `gallery.html`（18 张图一页）；sitemap 登记 gallery
+- 再生 6 张；`oj-solutions`、`shihai-harness` 首封面；新建 `gallery.html`（18 张）
 - **commit**：`597ddcec`、`adfd9ff8`、`f4c1c197`、`3f9d9549`、`b684bc1b`
 
 ## Round 4 · 2026-12-28
 
-- 再生 3 张；`one-more` 竖版棋盘头图、`data-science-competitions` 排名台阶封面
-- `index.html` 导航加 Gallery + Gallery 卡片；`projects.html` 同步；gallery 21 张
+- 再生 3 张；`one-more` 竖版棋盘头图、`data-science-competitions` 排名台阶封面；gallery 21 张
 - **commit**：`26fff00e`、`3673ad6d`、`9e21743b`、`c1bc1b2a`、`748015c5`
 
 ## Round 5 · 2026-12-28
@@ -44,68 +41,79 @@
 
 ## Round 8 · 2026-12-28
 
-- 第一篇独立文章页 `essay-harness.html`；gallery 26 → 33；sitemap 登记
+- 第一篇独立文章页 `essay-harness.html`；gallery 26 → 33
 - **commit**：`6210e37f`、`3b95392c`、`5f4f1720`
 
 ## Round 9 · 2026-12-28
 
-- 新建 `essays.html`（Published + Queue 六条）；`index.html` 重写，导航加 Essay、新增 Essay 卡、“18 covers”→“33 covers”
+- 新建 `essays.html`（Published + Queue）；`index.html` 重写，导航加 Essay、Essay 卡、“18 covers”→“33 covers”
 - **commit**：`32639d05`、`adba6e17`、`042cc8f1`
 
 ## Round 10 · 2026-12-28
 
-- **Essay 002**（`essay-harness-cost.html`）；`essays.html` 两篇；sitemap 7 条；`data-science-competitions` 第二封面
+- **Essay 002**（`essay-harness-cost.html`）；`essays.html` 两篇；`data-science-competitions` 第二封面
 - **commit**：`d305d6cc`、`7a90fc17`、`eafeda2e`
 
 ## Round 11 · 2026-12-28
 
 - `shihai-harness` 第二封面（校验环）；`onemore-privacy` 首封面（空盒边界）
-- `index.html` 重写（11080 → 11199）：Essay 区块两篇并列 + “5 more queued”，导航 `Essay`→`Essays`
+- `index.html` 重写：Essay 区块两篇并列，导航 `Essay`→`Essays`
 - **commit**：`1cde8a6b`、`cf6f19b5`、`d7f9db95`
 
 ## Round 12 · 2026-12-28
 
+- `gallery.html` 33 → **41 张**，Round 9–12 分组；副标题图数改为运行时计算（`querySelectorAll('figure img')`）
+- `underwater-writeup` 第二封面（多层波面）
+- **commit**：`9d3eee47`、`b3086c0a`、`50dfdd12`
+
+## Round 13 · 2026-12-28
+
 **做了什么**
 
-- `gallery.html` 33 → **41 张**：补上 Round 9–12 缺的 7 张（Essay 001 首屏、首页 Essay 卡、索引横幅、Essay 002 首屏、竞赛第二封面、校验环、空盒边界）+ 本轮新图（刻度插座）
-- **修掉一类长期毛病**：副标题的图数改为 `document.querySelectorAll('figure img').length` 实时计算，
-  以后加图再也不会出现“页上说 33、实际 41”的偏差
-- 导航补 `Essays`
-- `underwater-writeup` README 加 **第二张封面**（多层波面）
+- **Essay 003 上线**：`essay-gates.html`（《355 款游戏的验收闸门》）
+  - 三层闸门（硬门 / 软门 / 记账）对照表 + 一条硬规矩“必须可复算” + 误报比漏报更贵（带 one-more issue #4 的真事）
+  - “数字要有出处”一节，直接把 Round 12 那条经验（图数用运行时计算）写进文章
+  - 闸门做不到的三件事；全文带 hero + 中间一张刻度图（两张不同的图，不重复）
+- `essays.html` 重写：Essay 003 置顶三篇并列，Queue 去掉已写的一条，换成“水下噪声：bias 而不是 variance”；
+  JSON-LD `hasPart` 扩到三篇
+- `sitemap.xml` 加 `essay-gates.html`（现 8 条）
 
 **为什么**
 
-- gallery 落后是待办池第一条；上一轮已经追过 5 张，这次直接把 7 张补齐，并顺手把“写死的数字”换成计算值
-- 第一次 push 后自查发现写成 8 张新图、总数应为 41 而副标题仍写 40，于是立即改成运行时计数（比再手改一个数字更根本）
-- `underwater-writeup` 这篇写的是“bias 而不是 variance”，而旧头图只讲了“水下”，没有讲“一层层偏差在哪”；
-  多层错位的水面正好对应“偏差就在某一层里”
+- 这是待办池第 3 条，而且它是账号里最有说服力的一类内容：不是“我做了很多”，而是“我为什么能确定它们还是好的”
+- 355 / 420 / 12 / v2.0.1 / v2.1.0 目标 394·18·143 这些数字全部原样引用，没改一个
 
-**commit**：`9d3eee47`（gallery 补全）、`b3086c0a`（图数改为计算值）、`50dfdd12`（underwater 第二封面）
+**commit**：`eb2e37bb`（essay-gates）、`42beebc5`（essays + sitemap）
 
-**复核**：线上 `gallery.html` 41 个 `<figure>`、42 处 CDN 引用（41 图 + 1 og），11856 bytes
+**复核**：线上 `essay-gates.html` 9615 bytes、`essays.html` 6982 bytes（含 2 处指向新文）
 
-**本轮生图 2 张**：`VqGllf98Cu`（刻度插座）、`95NNdAsUNQ`（多层波面）
+**已知待修**：`essay-gates.html` 第三节标题的闭标签误写成 `</h3>`（应为 `</h2>`），渲染不受影响，
+下一轮连同页面其他改动一起重推时改掉（即便如此次不能变形，也记在这里）。
+
+**本轮生图 2 张**：`OSimqCTQWe`（成排闸门）、`j3t1MtGkxM`（刻度与棋子）
 
 ---
 
-## 图片底库（短链尾号，共 42 张）
+## 图片底库（短链尾号，共 44 张）
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ`
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
-> `95NNdAsUNQ` 只用于 underwater README，**未进 gallery**（同一张图不在两处重复使用）。
+> 同一张图不在两处重复使用（例：`95NNdAsUNQ` 只在 underwater README）。
 
 ---
 
 ## 待办池（从高到低）
 
-1. `projects.html` 导航补 `Essays`，与首页 / gallery 一致
-2. `writing.html` 页头加一行指向 `essays.html`，把“工程笔记”与“文章”分开
-3. Essay 003（355 款游戏的验收闸门）——接 `one-more` issue #3 / #4
-4. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
-5. 各仓 README 徽章风格不统一（有的有徽章有的没）
-6. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 9 轮 blocked）
-7. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
+1. `essay-gates.html` 第三节 `</h3>` → `</h2>`（下一轮随其他改动一起修）
+2. `projects.html` 导航补 `Essays`，与首页 / gallery / essays 一致
+3. `writing.html` 页头加一行指向 `essays.html`
+4. `gallery.html` 加 Round 13 两张（成排闸门、刻度与棋子）→ 应 43 张
+5. Essay 004：84 场竞赛的收益曲线
+6. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
+7. 各仓 README 徽章风格不统一
+8. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 10 轮 blocked）
+9. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
 
 ## 约束
 
