@@ -11,6 +11,7 @@
   <a href="https://awesome639.github.io/essays.html"><img src="https://img.shields.io/badge/Essays-4%20published-12D6C4?style=flat-square" alt="Essays"></a>
   <a href="https://awesome639.github.io/stack.html"><img src="https://img.shields.io/badge/Stack-4%20pipelines-3D6BFF?style=flat-square" alt="Stack"></a>
   <a href="https://awesome639.github.io/gallery.html"><img src="https://img.shields.io/badge/Gallery-visual%20archive-3D6BFF?style=flat-square" alt="Gallery"></a>
+  <a href="https://awesome639.github.io/map.html"><img src="https://img.shields.io/badge/Map-4%20entries-12D6C4?style=flat-square" alt="Map"></a>
   <a href="https://www.linkedin.com/in/%E5%AD%90%E4%B9%90-%E7%8E%8B-576886451/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://www.kaggle.com/andrewoscar"><img src="https://img.shields.io/badge/Kaggle-andrewoscar-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle"></a>
   <a href="https://zindi.world/user/andrewoscar"><img src="https://img.shields.io/badge/Zindi-andrewoscar-FF6B00?style=flat-square" alt="Zindi"></a>
@@ -47,6 +48,23 @@
 | [**shihai-harness**](https://github.com/AWEsome639/shihai-harness) | Google PLE 自主 agent harness | Python |
 | [**AWEsome639.github.io**](https://github.com/AWEsome639/AWEsome639.github.io) | 个人站点、写作索引、文章系列、图库与「四条流水线」 | HTML |
 | [**onemore-privacy**](https://github.com/AWEsome639/onemore-privacy) | One More 的隐私政策 | HTML |
+
+---
+
+## 🗺 四个入口，随便挑一个
+
+页面不少，不想一页页翻，就先走这四个入口里的任意一个：
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/sPJG9b6oEH" width="100%" alt="一条细的电蓝主线分出几条岔路，每条末端收成一个小小的薄荷绿光点">
+</p>
+
+| 你现在想做的事 | 该去哪一页 |
+|---|---|
+| 第一次来，先看个大概 | **[首页](https://awesome639.github.io/)** —— 一句话定位、四件正在做的事、六个数、最近一篇 |
+| 把全站一次看全 | **[Map · 全站地图](https://awesome639.github.io/map.html)** —— 十二页排成一张清单，一页一句话；另附一节「这十二页是怎么一轮轮长出来的」 |
+| 只想看配图 | **[Gallery · 视觉存档](https://awesome639.github.io/gallery.html)** —— 每一轮生成的封面，按轮次存档 |
+| 想看做事的方法 | **[Stack · 工具与技术栈](https://awesome639.github.io/stack.html)** —— 四条流水线，每条一个验收点 |
 
 ---
 
@@ -170,7 +188,7 @@
 | 003 | [355 款游戏的验收闸门](https://awesome639.github.io/essay-gates.html) | 一个人怎么知道自己那三百多款游戏还是好的 |
 | 004 | [84 场报名，18 个名次](https://awesome639.github.io/essay-payoff.html) | 报名是投入，名次是产出：中间那段该怎么读 |
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（47 张）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（53 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
 ---
 
