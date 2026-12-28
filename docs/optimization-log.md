@@ -87,33 +87,48 @@
 
 **复核**：线上 `essay-gates.html` 9615 bytes、`essays.html` 6982 bytes（含 2 处指向新文）
 
-**已知待修**：`essay-gates.html` 第三节标题的闭标签误写成 `</h3>`（应为 `</h2>`），渲染不受影响，
-下一轮连同页面其他改动一起重推时改掉（即便如此次不能变形，也记在这里）。
-
 **本轮生图 2 张**：`OSimqCTQWe`（成排闸门）、`j3t1MtGkxM`（刻度与棋子）
+
+## Round 14 · 2026-12-28
+
+**做了什么**
+
+- `essay-gates.html` 修两处遗留：第三节标题的 `</h3>` 改回 `</h2>`；正文里漏成 markdown 的 `**闸门**` 改成 `<b>闸门</b>`
+  （线上复核：`</h3>` 0 处、`**` 0 处、`<h2>` 5 处）。**commit** `e97de5db`
+- `gallery.html` 新增 Round 13–14 分组 3 张（Essay 003 两张 + 新图校准尺带），图库 41 → **44 张**；
+  副标题图数仍为运行时计算，无需改字。**commit** `f3b16528`
+- `projects.html` 重写：头部加一张“叠层抽展”宽度图（新图）、导航补 `Essays` 与 `Gallery`、
+  站点仓描述改成“首页 / 仓库索引 / 写作存档 / 文章系列 / 图库”。**commit** `fb9e3c56`
+
+**为什么**
+
+- 上一轮自己记下的待修项先清掉，不留“知道有问题但拖著”的债
+- 仓索引页是全站唯一一张“地图”，导航缺 Essays 会让新读者找不到文章；顺带给它一张头图，让它看起来与其他页同一套语言
+
+**复核**：线上 `gallery.html` 12633 bytes（旧 11856）、`projects.html` 10643 bytes（旧 9723，含 essays 链接与 3 处新图引用）
+
+**本轮生图 2 张**：`UqCacxRvqP`（校准尺带）、`DducTCU4Yb`（叠层抽展）
 
 ---
 
-## 图片底库（短链尾号，共 44 张）
+## 图片底库（短链尾号，共 46 张）
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM`
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
-> 同一张图不在两处重复使用（例：`95NNdAsUNQ` 只在 underwater README）。
+> 同一张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
 
 ---
 
 ## 待办池（从高到低）
 
-1. `essay-gates.html` 第三节 `</h3>` → `</h2>`（下一轮随其他改动一起修）
-2. `projects.html` 导航补 `Essays`，与首页 / gallery / essays 一致
-3. `writing.html` 页头加一行指向 `essays.html`
-4. `gallery.html` 加 Round 13 两张（成排闸门、刻度与棋子）→ 应 43 张
-5. Essay 004：84 场竞赛的收益曲线
-6. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
-7. 各仓 README 徽章风格不统一
-8. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 10 轮 blocked）
-9. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
+1. `index.html` 的 Gallery 卡还写“33 covers”，实际已 44（下一轮顺手改，并考虑改成计算值）
+2. `writing.html` 页头加一行指向 `essays.html`
+3. Essay 004：84 场竞赛的收益曲线
+4. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
+5. 各仓 README 徽章风格不统一
+6. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 11 轮 blocked）
+7. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
 
 ## 约束
 
@@ -124,3 +139,4 @@
 - 每轮至少 1 个 commit；无需顾虑提交噪音与页面重量
 - 大文件（如 writing.html / index.html）重写后必须用脚本比对链接与数字，防止手滑改字
 - 能在页面里算出来的数字（如图数）就用计算值，不写死
+- 写完就复核：`</h3>`、`**` 这类残留格式标记也要检查，不只是看字数对不对
