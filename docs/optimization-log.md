@@ -24,52 +24,41 @@
 
 ## Round 4 · 2026-12-28
 
-**做了什么**
-
-- **再生 3 张**：纸页堆叠（写作）、三级台阶（竞赛排名）、竖版棋盘 9:16（手机端）
-- `one-more` README 首屏加竖版棋盘头图（原来只有截图，没有任何单人英雄图）
-- `data-science-competitions` README 加排名台阶封面
-- `index.html` 导航加 Gallery，并新增一个 Gallery 卡片（纸页堆叠图）；`projects.html` 导航同步加 Gallery
+- **再生 3 张**：纸页堆叠（写作）、三级台阶（竞赛排名）、竖版棋盘 9:16
+- `one-more` 首屏竖版棋盘头图；`data-science-competitions` 排名台阶封面
+- `index.html` 导航加 Gallery + 首页 Gallery 卡片；`projects.html` 导航同步
 - `gallery.html` 新增 Round 4 分组，累计 21 张
-
-**为什么**
-
-- 三个流量最大的页面（profile、one-more、dsc）之前只有两个有图；one-more 是账号里最重的项目，反而没有任何视觉入口
-- gallery 建好后没有导航入口，只能从 sitemap 或直接改 URL 进入，相当于藏起来了
-
-**commit**：`26fff00e`（one-more）、`3673ad6d`（dsc）、`9e21743b`（站点导航 + 首页 gallery 卡）、`c1bc1b2a`（gallery 分组）、`748015c5`（台账）
+- **commit**：`26fff00e`、`3673ad6d`、`9e21743b`、`c1bc1b2a`、`748015c5`
 
 ## Round 5 · 2026-12-28
 
-**做了什么**
-
-- **再生 5 张**：表格光带（天池 SQL）、水下光波（underwater）、球场方格（NFL）、玻璃图表（figures）、建筑图层剖面（cad2bim-work）
-- 把四个一直“裸奔”的小仓 README 全部加上首屏封面：`nfl-bdb-2027-university-track`、`underwater-writeup`、`tianchi-sql-camp-notes`、`shihai-nfl-figs`
-- `cad2bim-work` README 加剖面图（该仓是唯一有完整方法描述、却一张图都没有的技术仓）
-- `gallery.html` 新增 Round 5 分组，累计 26 张；副标题由“20 张”改为准确的 26 张
-
-**为什么**
-
-- 四个小仓是“写了但没人看”的典型：内容完整、安装步骤清楚，但从仓首页进入没有任何视觉锚点，一不小心就被当成草稿
-- 之前每轮只往“大仓”加图，小仓一直是 0 图，仓库网格看起来厚度不均；这轮先把它们拉到同一水平线
-
-**commit**：`284ae0e4`（nfl-bdb）、`ebbffe41`（underwater）、`8a137c63`（tianchi）、`9ca0bd3a`（shihai-nfl-figs）、`c937af57`（cad2bim-work）、`9ed26d78`（gallery 分组 + 26 张计数）
+- **再生 5 张**：表格光带、水下光波、球场方格、玻璃图表、建筑图层剖面
+- 四个一直无图的小仓全部加首屏封面：`nfl-bdb-2027-university-track`、`underwater-writeup`、`tianchi-sql-camp-notes`、`shihai-nfl-figs`；`cad2bim-work` 也补上
+- `gallery.html` 新增 Round 5 分组，26 张
+- **commit**：`284ae0e4`、`ebbffe41`、`8a137c63`、`9ca0bd3a`、`c937af57`、`9ed26d78`
 
 ## Round 6 · 2026-12-28
 
+- **再生 3 张**：双机对弈（局域网）、螺旋网格（刷题）、点云剖面
+- `one-more` 截图带下方加局域网对战宽图；`oj-solutions` 第二图；`cad2bim-task002` 首图
+- **commit**：`0f436f67`、`0ce5555e`、`cacb995b`、`0cd3418b`
+
+## Round 7 · 2026-12-28
+
 **做了什么**
 
-- **再生 3 张**：双机对弈（局域网，两块相对面板）、螺旋网格（刷题的长跑曲线）、点云剖面（八类语义点云分层）
-- `one-more` README 在截图带下面加一条局域网对战宽图，正好压在“局域网对战 22 款”这个卖点上
-- `oj-solutions` README 加第二张图（螺旋线爬到终点），对应“三站 3070 题”那条主线
-- `cad2bim-task002` README 加首图——它是 cad2bim 三仓里唯一连一张图都没有的
+- **再生 2 张**：写字长卷（2428×971）、索引星图（2428×971）
+- **把 `writing.html` 整页重写**（22531 → 24883 bytes）：首屏加 hero 长卷图、尾部加星图收尾带、导航补 `Projects`与 `Gallery`、`og:image` + `twitter:summary_large_image` + `theme-color`、新增 `CollectionPage` JSON-LD（作者与 8 个系列的条目数）
+- 66 条笔记逐条原样保留（已用脚本比对 `<li>` 文本，66/66 对得上，2 处修正见下）
+- 修正：初稿把笔记 #5 的「五个候选只活一个」误写成「四个候选」，第二个 commit 立即改回
 
 **为什么**
 
-- one-more 的卖点里“局域网对战”在 README 上一行字带过，没有任何视觉；而它恰好是“完全离线”之外最不好解释的能力
-- task002 与 task001 内容同源、命名相似，人一眼分不清；给 task002 一张“点云分层”的封面，比加一段解释有效
+- `writing.html` 是全站唯一一张图都没有的页面，也是待办池排第一的东西；22000 字的正文配一片纯色背景，读感很差
+- 它有 8 个系列、66 条笔记，是“内容最多、视觉最弱”的一页——纯 CSS 信息密度先生，加一张开阔的 long-form hero 把阅读节奏切开
+- 另外三个页（index / projects / gallery）的导航都已包含 Gallery，只有写作页没有，是站内链闭环里缺的一环
 
-**commit**：`0f436f67`（oj-solutions 第二图）、`0ce5555e`（cad2bim-task002 首图）、`cacb995b`（one-more 局域网图）
+**commit**：`faf1272f`（writing 首图 + 元信息 + 导航 + JSON-LD）、`f03bdef8`（修正 #5 措辞）
 
 ---
 
@@ -106,6 +95,8 @@
 | `MavLqkuol7` | 双机对弈 | one-more README / 待入 gallery |
 | `SrzoVPv8Oz` | 螺旋网格 | oj-solutions README / 待入 gallery |
 | `p6CyM8mGBB` | 点云剖面 | cad2bim-task002 README / 待入 gallery |
+| `CK7S3KonNp` | 写字长卷 | writing.html hero + og:image |
+| `t5TIJfuCx7` | 索引星图 | writing.html 尾部 / 待入 gallery |
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 
@@ -113,18 +104,19 @@
 
 ## 待办池（从高到低）
 
-1. `writing.html`（22KB）通篇无图，首屏需要 hero（纸页堆叠已生成但未落地）——连续 4 轮延后，下轮优先单独做
-2. `index.html` 的 Gallery 卡片还写着 “18 covers”，实际已是 26 张（再等齐 29 张一次改完）
-3. `gallery.html` 需追上 Round 6 的 3 张新图（累计 29 张）
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 4 轮 blocked）
-5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档
-6. `data-science-competitions` README 可加第二张图（目前仅一张封面）
-7. 各仓 README 徽章风格不统一
+1. `index.html` 的 Gallery 卡片还写着 “18 covers”，实际库里已 31 张（下轮一次改完并加数字）
+2. `gallery.html` 需追上 Round 6–7 的 5 张新图（26 → 31 张）
+3. `data-science-competitions` README 可加第二张图（目前仅一张封面）
+4. `shihai-harness` 可补第二张图（目前仅一张封面）
+5. 各仓 README 徽章风格不统一（有的有徽章有的没）
+6. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**：无改 description/topics 接口，已连续 4 轮 blocked）
+7. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认）
 
 ## 约束
 
 - 不改已发布的事实、数字、外链；只动结构、排版、视觉与新增内容
 - 不删仓库、不改私有仓代码、不动业务代码逻辑
 - 不引入第三方统计卡、访客计数器；徽章只用 shields.io
-- 图片无法用 API 上传二进制，只能用 CDN 短链热链
+- 图片无法用 API 上传二进制，只能用 CDN 短链热链（30 天签名票据，到期需替换）
 - 每轮至少 1 个 commit；无需顾虑提交噪音与页面重量
+- 大文件（如 writing.html）重写后必须用脚本比对条目标题，防止手滑改字
