@@ -212,9 +212,37 @@
 
 ---
 
-## 图片底库（短链尾号，共 52 张）
+## Round 21 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj`
+**做了什么**
+
+- `map.html`（新建 10118 bytes）：全站地图。十二页排成一张清单，先给第一次来的人三条入口（Home / Projects / Writing），再给长文、流水线与图库的位置，末尾一张文件用途表；结构化数据用 CollectionPage + hasPart 六页；导航里 Map 自标 `aria-current`
+- `gallery.html`（13493 → 14541 bytes）：补「Round 20」分组（`R7KprIbJxZ` / `DDpi75bOYj`）与「Round 21」分组（`BAWFhuzVU8` / `ANxJAVwBLj`），`<figure>` 47 → **51 张**；副标题静态回退值同步为 51（运行时仍由 JS 覆盖）
+- `sitemap.xml`：加 `map.html`（10 → **11 条**），ElementTree 解析通过
+- `index.html`（12575 → 12720 bytes）：Latest 条换成“新开一页 Map”；Elsewhere 卡首项加 `Map · 全站地图`
+
+**为什么**
+
+- 页面到十二张以后，导航条自己已经装不下（每页 6–11 个链），缺的是一条“从哪页开始读”的线；404 只能救撞墙的人，救不了站在门口的人
+- 图库落后两轮：Round 20 的两张、Round 21 的两张都没进存档，存档页一旦落后就不再是存档
+- 新页必须有入站链接，否则等于没上；首页 Latest 与 Elsewhere 是最短路径
+
+**commit**：`7cadad81`（map）、`913b4fc3`（gallery）、`f2fb287a`（sitemap）、`7716e41b`（index）
+
+**复核**：四个文件都用 commit sha 钉住的 raw 拉回与本地稿 `diff` —— map 0 差异（10118 bytes）、gallery 0 差异（14541 bytes）、index 0 差异（12720 bytes）；sitemap 用 ElementTree 数 `loc` = 11。map.html 推前跑过 `HTMLParser`：`err=[]`、`unclosed=[]`；图库推前同样 0 错，`<figure>` 51、`<h2>` 12
+
+**本轮生图 2 张**
+
+- `BAWFhuzVU8`：一面薄半透明卡阵墙、几格透薄荷绿 → `map.html` 首屏
+- `ANxJAVwBLj`：几层薄片向右收束成一条亮线 → 图库「Round 21」组（下一轮落到 `tianchi-sql-camp-notes` 第二封面）
+
+两张均已备份到本地 `covers/`（2048×1152）
+
+---
+
+## 图片底库（短链尾号，共 54 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -223,10 +251,10 @@
 
 ## 待办池（从高到低）
 
-1. `gallery.html` 补“Round 20”分组（+2 图，47 → 49），保持存档页一轮不落
-2. `tianchi-sql-camp-notes` 第二张图（README 8301 bytes，需整篇重推）
+1. `tianchi-sql-camp-notes` 第二张封面（用 `ANxJAVwBLj`，README 8301 bytes 需整篇重推）
+2. 各页导航补 `Map`（目前只有首页 Latest/Elsewhere 与 sitemap 认识这一页，其余页面的导航仍是旧矩阵）
 3. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 17 轮 blocked）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 18 轮 blocked）
 5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
