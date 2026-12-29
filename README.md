@@ -51,9 +51,9 @@
 
 ---
 
-## 🗺 四个入口，随便挑一个
+## 🗺 五个入口，随便挑一个
 
-页面不少，不想一页页翻，就先走这四个入口里的任意一个：
+页面不少，不想一页页翻，就先走这五个入口里的任意一个：
 
 <p align="center">
   <img src="https://aka.doubaocdn.com/s/sPJG9b6oEH" width="100%" alt="一条细的电蓝主线分出几条岔路，每条末端收成一个小小的薄荷绿光点">
@@ -62,11 +62,14 @@
 | 你现在想做的事 | 该去哪一页 |
 |---|---|
 | 第一次来，先看个大概 | **[首页](https://awesome639.github.io/)** —— 一句话定位、四件正在做的事、六个数、最近一篇 |
-| 把全站一次看全 | **[Map · 全站地图](https://awesome639.github.io/map.html)** —— 十二页排成一张清单，一页一句话；另附一节「这十二页是怎么一轮轮长出来的」 |
+| 想先弄清有哪些仓、哪个是主线 | **[Repos · 仓库地图](https://awesome639.github.io/repos.html)** —— 十三个公开仓一仓一行，按「最先想让人点哪个」排，另附四类读法与三条只读约定 |
+| 把全站一次看全 | **[Map · 全站地图](https://awesome639.github.io/map.html)** —— 十三页排成一张清单，一页一句话；另附一节「这十三页是怎么一轮轮长出来的」 |
 | 只想看配图 | **[Gallery · 视觉存档](https://awesome639.github.io/gallery.html)** —— 每一轮生成的封面，按轮次存档 |
 | 想看做事的方法 | **[Stack · 工具与技术栈](https://awesome639.github.io/stack.html)** —— 四条流水线，每条一个验收点 |
 
----
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/R5t5Vx1xxW" width="100%" alt="一块薄托盘上开着五道平行的窄口，其中一道的内壁透出薄荷绿的光">
+</p>
 
 ## 🔨 正在做
 
