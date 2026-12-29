@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 75，共四十份。
+Round 36 到 Round 77，共四十二份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -60,6 +60,8 @@ Round 36 到 Round 75，共四十份。
 | 73 | 2026-12-29 | [round-73.md](round-73.md) | `essays.html` 接出 Colophon、队列后落 `lbSit80svP`（10458 → 10918） |
 | 74 | 2026-12-29 | [round-74.md](round-74.md) | `gallery.html` 接出 Colophon，含一次 2440 字节残页事故与复原；本索引补 70–73 四行、立约定 20（12811 → 14084） |
 | 75 | 2026-12-30 | [round-75.md](round-75.md) | 四篇 essay 内页的 nav 接上 Colophon，payoff 与 harness-cost 各落一张新图；gates 因把原文「把」写成「将」连推三次才逐字节对齐 |
+| 76 | 2026-12-30 | [round-76.md](round-76.md) | 最后一篇 `essay-harness.html` 接上 Colophon 并落 `9pDZfPz3AY`；`colophon.html` §04 计数收到三十九份、落 `kmMQTI0NF8`；本索引补第 75 行（14277 → 14488） |
+| 77 | 2026-12-30 | [round-77.md](round-77.md) | `map.html` 轮次表补 69–76 八行、footer 补 Colophon、落 `Erw37U4wVG`（26624 → 28266）；主页 README 收平「一刻钟」与十四页、落 `glnVDRwzkl`（17400 → 17571）；sitemap 补两张配图（5683 → 6111） |
 
 ## 每份文件固定写五段
 
@@ -101,7 +103,7 @@ Round 36 到 Round 75，共四十份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-75.md`（三十九份）并进主台账
+3. 再将 `round-36.md` 至 `round-77.md`（四十一份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
