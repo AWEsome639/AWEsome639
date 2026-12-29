@@ -310,21 +310,43 @@
 
 三张均已备份到本地 `covers/`（现共 79 张）
 
-## 图片底库（短链尾号，共 79 张）
+## Round 34 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr` `R5t5Vx1xxW` `7ySqgfuT6S` `U8LH9powUe` `I90gdcvDjz` `I8tY2lCGrF` `MhuLvdzyXa` `TQUcrzVJt9` `OYdGLvwUi6` `VoqsTAGmyR` `KVwhtNDXdR` `1OZB8S6Oc0`
+**改了什么**
+
+- `gallery.html`（`0984f9e7`，21892 → 23904 bytes）：一次补进第 32 轮 2 张（README 认证与课程、一些数字）、第 33 轮 3 张（Essay 002 四个旋钮、Essay 004 长尾、Essay 003 闸门），`<figure>` 74 → 79；页首首次加了一张封面（`9cqLWYAr0c`），`<figure>` 79 → 80。静态计数（`<span id="cnt">` 与 `.sub` 里的数字）同步改成 80——原来写死 74，只靠脚本覆盖。
+- `index.html`（`7e99f604`，13871 → 13889 bytes）：`.latest` 从「收完第 31 轮、74 张」改成「第 32、33 两轮一次收完、80 张、页首也有了封面」，并把四篇长文页头互链写进去；`figure.strip` 图注从「都带着 Map」改成「都带着 Map 与 Repos」——R31 把 Repos 铺进各页之后，这句就落后了。
+
+**为什么**
+
+待办池第 1 条欠了两轮：图库从 R31 之后没再收新图，首页却一直说 74 张，两处口径对不上。这一轮把欠账一次收干净，同时让图库自己也有封面，不再是从第一个 `<h2>` 直接开始——一个存档页连自己的封面都欠着，说不过去。
+
+**本轮生图**
+
+- `9cqLWYAr0c` — 一整面极薄玻璃方片按列排成档案墙，一列末段几片边缘与接缝透薄荷绿（→ `gallery.html` 页首封面）
+- `HE2mJnK4k0` — 一条极细电蓝横轴上数十枚刻线，右端三枚明显更高、顶端透光（→ 已生成待用，下轮随 `map.html` §06 落地）
+
+**踩到的坑**
+
+`gallery.html` 的图数一直是两套数：脚本按 `figure img` 实时计数，静态那处却停在 74。这类「改了但页面不显示」的位置，改图数时必须连静态值一起改，否则无脚本时看到的是旧数。
+
+## 图片底库（短链尾号，共 80 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr` `R5t5Vx1xxW` `7ySqgfuT6S` `U8LH9powUe` `I90gdcvDjz` `I8tY2lCGrF` `MhuLvdzyXa` `TQUcrzVJt9` `OYdGLvwUi6` `VoqsTAGmyR` `KVwhtNDXdR` `1OZB8S6Oc0` `9cqLWYAr0c`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
 
 ---
 
+> 另：`HE2mJnK4k0`（横轴右端三枚更高刻线）本轮已生成、未入页，下轮随 `map.html` §06 落地
+
 ## 待办池（从高到低）
 
-1. `gallery.html` 欠 Round 32 / Round 33 两组共 **5 张**（`<figure>` 74 → 79），必须与 `index.html` 的 `.latest` 同轮改，否则首页那句「74 张」当场过期
-2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
+1. `map.html` §06 轮次表补第 32、33 两行，并把已生成的 `HE2mJnK4k0` 落到 §06 末尾——图已生成，别让它悬着
+2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`），连续多轮未动
 3. `map.html` §05 页面清单 11 行里，四篇 Essay 只由 `essays.html` 一行代表；是否拆成逐页 15 行，待定
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 29 轮 blocked）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 30 轮 blocked）
 5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
@@ -345,3 +367,4 @@
 - **台账拆分（2026-12-29 R31）**：Round 1–23 在 `docs/optimization-log-archive.md`，主台账只追加新轮次；两边都要能互相跳转
 - **新入口要数清页面（2026-12-29 R32）**：把新页接进导航时，按「正文页清单」逐个 grep `repos.html` 计数，别靠印象；R31 就漏了四篇 essay 页
 - **一组页面的导航要按组对表（2026-12-29 R33）**：四篇 Essay 是同一组，改 nav 时把四篇一起看，并把 001–004 之间的互链铺平；只改其中一篇，读的人在文章之间照样走不动
+- **图数两套值要一起改（2026-12-29 R34）**：`gallery.html` 的计数是「脚本实时算 + 静态写死」两套，加图时静态值不同步，无脚本环境就停在旧数
