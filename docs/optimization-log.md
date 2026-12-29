@@ -437,9 +437,39 @@
 
 两张均已备份到本地 `covers/`（现共 68 张）
 
-## 图片底库（短链尾号，共 68 张）
+## Round 29 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr`
+**2026-12-29 · 3 个 commit · 生图 2 张**
+
+**做了什么**
+
+1. `README.md`（14463 → 14882 bytes，`f48c181e`）：`🗺 四个入口，随便挑一个` → `五个入口`，表里在首页与 Map 之间插入 `Repos · 仓库地图` 一行；Map 那行口径从「十二页」改「十三页」；节末落新图 `R5t5Vx1xxW`（薄托盘上五道平行窄口、一道内壁透光），与原图 `sPJG9b6oEH`（主线分出岔路）分工——一张讲「有岔路」，一张讲「五个口子」。
+2. `404.html`（4346 → 5419 bytes，`60470602`）：nav 在 Map 与 GitHub 之间补 `Repos`；小标题「七个页面，都在」→「每一页，都在」（把会过期的页数从标题里拿掉）；清单 7 → 12 行（补 `Repos` 与四篇 Essay，各一句）；Map 行口径改十三页；新增图 `7ySqgfuT6S`（断口上方绕一个弧、再接回同一条主线）+ 图注；CSS 补 `figure.banner figcaption`。
+
+**为什么**
+
+待办池第 2 条：README 的「四个入口」是 Round 23 定的口径，Round 28 新开 `repos.html` 之后它已经不完整——门面不指路，新页就只有从站点里绕进来的人才找得到。404 更直接：它自称「七个页面，都在」，而站点实际已是十二个正文页再加这一页兜底，兜底页最不该说谎。改成「每一页，都在」而不写数字，是把这类必然过期的口径从页面里拿掉，而不是每轮再追一次。
+
+**复核**
+
+- `README.md` 推前与线上旧版 `difflib` 逐行核对，差异只在这一节的替换与新增；推后按 **commit sha**（`f48c181e`）拉回 raw 与本地副本 `diff`：正文零差异，唯一差别是服务端吞掉了文件末尾那一个换行（14883 → 14882 bytes），已把本地副本对齐成 14882 再验，`diff` 为空。
+- `404.html` 推前跑 `HTMLParser`：`err=[]`、`unclosed=[]`；`<li>` **12** 条、`<img>` 2、nav 9 链；推后按 sha（`60470602`）拉回 `diff` 零差异（5419 bytes）。
+- 两张新图各只出现一处（README / 404），未与旧图复用；均 2048×1152，PNG 头校验通过。
+
+**未完成（如实记）**
+
+`gallery.html` 仍未补档。本轮前统计：底库 68 个尾号里有 **5 个不在图库**（`95NNdAsUNQ` / `DducTCU4Yb` / `kYh1F22DZ4` 三张早先漏收，`PyBTV3Z6yL` / `gTLsNt8lYr` 两张 Round 28 新增），加上本轮两张共 7 张待补，`<figure>` 63 → 70。另 `stack` / `writing` / `projects` / `essays` 四页导航仍无 `Repos`（`404` 本轮已补）。两件都留到下一轮：`gallery.html` 是 20KB 级整篇重推，与四个页面挤同一轮会超出单轮预算。
+
+**生图 2 张**
+
+- `R5t5Vx1xxW` — 俯视等轴测一只极薄托盘，盘面开五道彼此平行的细窄长口，左数第二道整条内壁透薄荷绿柔光、光沿口缘溢出并在盘面投下极淡体积光晕（2048×1152）→ `README.md`「五个入口」节
+- `7ySqgfuT6S` — 一条极细电蓝水平线在中段干净断开，断口上方一道弧线绕过去再接回主线、右端一块极薄竖片内壁透薄荷绿（2048×1152）→ `404.html`
+
+两张均已备份到本地 `covers/`（现共 70 张）
+
+## 图片底库（短链尾号，共 70 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr` `R5t5Vx1xxW` `7ySqgfuT6S`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -448,11 +478,12 @@
 
 ## 待办池（从高到低）
 
-1. `gallery.html` 补「Round 28」分组（`PyBTV3Z6yL` / `gTLsNt8lYr`），`<figure>` 63 → 65——存档页落后一轮就不再是存档
-2. `Repos` 接进剩下五页导航（`stack` / `writing` / `projects` / `essays` / `404` 的 nav 与页脚）；README 的「四个入口」是否扩成五个，一并定
+1. `gallery.html` 补档：`<figure>` 63 → **70**，一次补七张——`95NNdAsUNQ` / `DducTCU4Yb` / `kYh1F22DZ4` 三张早先漏收的、`PyBTV3Z6yL` / `gTLsNt8lYr` 两张 Round 28 的、`R5t5Vx1xxW` / `7ySqgfuT6S` 两张 Round 29 的；组名用「补档 · 早先漏收的三张」+「Round 28」+「Round 29」
+2. `Repos` 接进剩余四页（`stack` / `writing` / `projects` / `essays` 的 nav 与页脚）；`404` 已在 Round 29 补完
 3. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 24 轮 blocked）
-5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
+4. 台账越写越长（现 40KB 级），每轮整篇重推已经吃掉单轮预算的大半；可考虑把 Round 1–17 拆到 `docs/optimization-log-archive.md`，主台账只留最近十轮 + 底库 + 待办池 + 约束
+5. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 25 轮 blocked）
+6. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
 
