@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 81，共四十六份。
+Round 36 到 Round 88，共五十三份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -66,11 +66,17 @@ Round 36 到 Round 81，共四十六份。
 | 79 | 2026-12-30 | [round-79.md](round-79.md) | `essay-harness.html` 补 twitter 三项、加厚描述，第三节后落 `pWsZ4ZBFkb`（12989 → 13909）；一处「倉」等长漂字连发两个 commit 修回 |
 | 80 | 2026-12-30 | [round-80.md](round-80.md) | `essay-gates.html` 补三项并落 `UIbVzW2ewj`（10290 → 11233）、`essay-harness-cost.html` 补三项并落 `VDkKAETLaS`（10963 → 11853） |
 | 81 | 2026-12-30 | [round-81.md](round-81.md) | `essay-payoff.html` 收口（11193 → 12670），四篇 essay 的 head 至此全齐；sitemap 收进 R80/R81 四张新图（6563 → 7530）；首推九处漂字，四次推才逐字节对齐 |
-| 82 | 2026-12-30 | [round-82.md](round-82.md) | 本索引补 79–82 四行、份数改四十六，表后落 `jjbeN5VBzH`；`round-81.md` 页首补 `6b2AaBsbkb`（15238 → 见本轮）；合并第三步推到 `round-81.md` |
+| 82 | 2026-12-30 | [round-82.md](round-82.md) | 本索引补 79–82 四行、份数改四十六，表后落 `jjbeN5VBzH`；`round-81.md` 页首补 `6b2AaBsbkb`（15238 → 16448）；合并第三步推到 `round-81.md` |
+| 83 | 2026-12-30 | [round-83.md](round-83.md) | 新建 `now.html`（0 → 7778）：四件在动的事、最近三轮、还欠着的三条；sitemap 插 now 条目并挂图（7530 → 7871）；页首落 `ivw1UqvP5Z` |
+| 84 | 2026-12-30 | [round-84.md](round-84.md) | `index.html` 六处与 `404.html` 四处收平十五页（15652 → 15797、6755 → 6956），首页 Latest 换成 Now 主题；页首落 `uUrf5jzMAT` |
+| 85 | 2026-12-30 | [round-85.md](round-85.md) | `map.html` 清单与轮次表收到十五页、footer 补 Now、轴图落 `I2r85hMoF2`（28266 → 30016）；首推一次 23 字节占位稿事故，当场整篇复原 |
+| 86 | 2026-12-30 | [round-86.md](round-86.md) | 主页 README 徽章 14 → 15 并新插一枚 Now 徽章（17571 → 17907）、`now.html` 计数与最近三轮更新（7778 → 7807）；主页首推只发首屏 2397 字节，当场以该 blob 整篇重推复原 |
+| 87 | 2026-12-30 | [round-87.md](round-87.md) | `projects.html` 补 Now 导航与十五页全量叙述、head 补 `twitter:image:alt`、Site 节末落 `b3qnCnjMlj`（17080 → 17662）；站点最后一处旧口径至此收平 |
+| 88 | 2026-12-30 | [round-88.md](round-88.md) | 本索引补 83–88 六行、份数改五十三、合并第三步推到 `round-86.md`；sitemap 的 index 与 projects lastmod 收到 12-30 并补新图 |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
-<p align="center"><i>四十六根竖线，最右三根是这三轮刚补上的三行；右边还留着空位。</i></p>
+<p align="center"><i>五十三根竖线，最右六根是这几轮刚补上的六行；右边还留着空位。</i></p>
 
 ## 每份文件固定写五段
 
@@ -112,7 +118,7 @@ Round 36 到 Round 81，共四十六份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-81.md`（四十六份）并进主台账
+3. 再将 `round-36.md` 至 `round-86.md`（五十三份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
