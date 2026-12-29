@@ -232,7 +232,7 @@
 
 四篇是同一件事的四个切面：轴只有一根，转一下只换个角度；亮起来的那一片，是这一轮真正想通的那一面。
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（97 张，按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（104 张，按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
 ---
 
@@ -254,6 +254,10 @@
 - 学校：南方科技大学（SUSTech），学苑大道 1088 号
 
 ---
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/TltPIFTyxh" width="100%" alt="一条极细的电蓝水平线从左侧笔直伸入，停在一个极小的大节点旁，节点右侧拖出一小段极淡的薄荷绿尾迹">
+</p>
 
 <p align="center">
   <i>「碎片时间，来一局。」</i>
