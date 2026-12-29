@@ -69,7 +69,7 @@
 |---|---|
 | 第一次来，先看个大概 | **[首页](https://awesome639.github.io/)** —— 一句话定位、四件正在做的事、六个数、最近一篇 |
 | 想先弄清有哪些仓、哪个是主线 | **[Repos · 仓库地图](https://awesome639.github.io/repos.html)** —— 十三个公开仓一仓一行，按「最先想让人点哪个」排，另附四类读法与三条只读约定 |
-| 把全站一次看全 | **[Map · 全站地图](https://awesome639.github.io/map.html)** —— 十三页排成一张清单，一页一句话；另附一节「这十三页是怎么一轮轮长出来的」 |
+| 将全站一次看全 | **[Map · 全站地图](https://awesome639.github.io/map.html)** —— 十三页排成一张清单，一页一句话；另附一节「这十三页是怎么一轮轮长出来的」 |
 | 只想看配图 | **[Gallery · 视觉存档](https://awesome639.github.io/gallery.html)** —— 每一轮生成的封面，按轮次存档 |
 | 想看做事的方法 | **[Stack · 工具与技术栈](https://awesome639.github.io/stack.html)** —— 四条流水线，每条一个验收点 |
 
@@ -98,7 +98,7 @@
 - 12 种语言 · 深色模式 · 成长系统 · 355 款通关进度
 - **v2.1.0 开发中**：扩展到 394 款、18 种语言、143 个成就，每天推进
 
-> 已经把「想法 → 代码 → 上架」这条路完整走了一遍：v1.0 走邀请测试上过架；v2.0.1 已发布；v2.1.0 正在持续迭代。
+> 已经将「想法 → 代码 → 上架」这条路完整走了一遍：v1.0 走邀请测试上过架；v2.0.1 已发布；v2.1.0 正在持续迭代。
 
 ### CAD2BIM（实验中）
 
@@ -106,7 +106,7 @@
   <img src="https://aka.doubaocdn.com/s/JuZ9UkJ5Hr" width="100%" alt="CAD2BIM · drawing to building">
 </p>
 
-把 DXF 图纸转成 IFC4 建筑模型的实验管线：图层语义识别（柱/墙/梁/门窗洞）为主路线，无图层语义时用渲染提取 + 几何启发式回退，并用八类语义占用点云的对称覆盖 F1 评分。代码与任务数据在 [cad2bim-work](https://github.com/AWEsome639/cad2bim-work) 和 [cad2bim-task002](https://github.com/AWEsome639/cad2bim-task002)。
+将 DXF 图纸转成 IFC4 建筑模型的实验管线：图层语义识别（柱/墙/梁/门窗洞）为主路线，无图层语义时用渲染提取 + 几何启发式回退，并用八类语义占用点云的对称覆盖 F1 评分。代码与任务数据在 [cad2bim-work](https://github.com/AWEsome639/cad2bim-work) 和 [cad2bim-task002](https://github.com/AWEsome639/cad2bim-task002)。
 
 ---
 
@@ -161,7 +161,7 @@
 
 比起刷榜，我更在意**「这套东西真能跑起来吗」**。
 
-截至目前：**84 项赛事报名**（Kaggle 72 · DrivenData 6 · 天池 1 · 和鲸 3 · 百度 AI Studio 1 · 云赛 1），**18 项拿到平台正式名次**，最好进入**前 3.7%**。下面是几个自己觉得有意思的：
+截至目前：**84 项赛事报名**（Kaggle 72 · DrivenData 6 · 天池 1 · 和鲍 3 · 百度 AI Studio 1 · 云赛 1），**18 项拿到平台正式名次**，最好进入**前 3.7%**。下面是几个自己觉得有意思的：
 
 | 赛事 | 主办 | 做了什么 | 结果 |
 |---|---|---|---|
@@ -199,7 +199,7 @@
 
 ## ✍️ 写过的一些东西
 
-喜欢把踩过的坑写成能复算的记录，不写鸡汤：
+喜欢将踩过的坑写成能复算的记录，不写鸡汤：
 
 - [用「可复算门禁」维护 394 款游戏](https://github.com/AWEsome639/one-more/issues/3) —— 一个人的大项目怎么不靠肉眼验收
 - [门禁自己骗了人：一次 DevEco 密文误报与 allowlist 的静默失效](https://github.com/AWEsome639/one-more/issues/4) —— 降级路径不可观测时会发生什么
@@ -222,7 +222,7 @@
 | | 篇目 | 一句话 |
 |---|---|---|
 | 001 | [意识是 Agent，脑结构是 Harness](https://awesome639.github.io/essay-harness.html) | 拿人脑当设计图：哪些层该改写、哪些必须换掉 |
-| 002 | [改 harness 比换模型便宜](https://awesome639.github.io/essay-harness-cost.html) | 把成本说清楚：贵的三个地方与四个旋钮 |
+| 002 | [改 harness 比换模型便宜](https://awesome639.github.io/essay-harness-cost.html) | 将成本说清楚：贵的三个地方与四个旋钮 |
 | 003 | [355 款游戏的验收闸门](https://awesome639.github.io/essay-gates.html) | 一个人怎么知道自己那三百多款游戏还是好的 |
 | 004 | [84 场报名，18 个名次](https://awesome639.github.io/essay-payoff.html) | 报名是投入，名次是产出：中间那段该怎么读 |
 
@@ -232,18 +232,18 @@
 
 四篇是同一件事的四个切面：轴只有一根，转一下只换个角度；亮起来的那一片，是这一轮真正想通的那一面。
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（93 张，按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（95 张，按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
 ---
 
 ## 🕒 每一小时，都在动
 
-这个账号不是做完一次就放着的东西。它身上挂着一条每小时跑一次的循环：看一眼线上和本地的差，挑一两件真能落地的事，写、推，再把推上去的东西原样拉回来对一遍。
+这个账号不是做完一次就放着的东西。它身上挂着一条每小时跑一次的循环：看一眼线上与本地的差，挑一两件真能落地的事，写、推，再将在推上去的东西原样拉回来对一遍。
 
 <img src="https://aka.doubaocdn.com/s/pf3ho43IlH" alt="A thin closed loop floating in a dark field with one small lit block travelling along it" width="100%">
 
 - 每次至少一个 commit，不写「巡检通过」这类空话
-- 推完按 commit 短链把原文拉回来 `diff`，零差异才算写完
+- 推完按 commit 短链将原文拉回来 `diff`，零差异才算写完
 - 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)；第 36 轮起另有一份 [分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)
 
 ---
