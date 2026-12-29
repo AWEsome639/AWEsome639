@@ -2,6 +2,10 @@
 
 日期：2026-12-30
 
+<p align="center"><img src="https://aka.doubaocdn.com/s/6b2AaBsbkb" alt="Dozens of thin blue strands converging from the left into a single beam that levels off to the right, a small mint spark at its end" width="880"></p>
+
+<p align="center"><i>几十条线收成一束之后走平——这一篇最后要说的大概就是这个形状。</i></p>
+
 ## 改了什么
 
 | 文件 | 推前 | 推后 | 改了什么 |
@@ -16,7 +20,7 @@
 
 payoff 原本只有三张图（页首 hero、长尾节、第四节坡道）。新增两张都放在论证刚收口处：
 
-- 第一节（「把 84 看成一条曲线」）的三段表与「后半段平得不像话」这段之后：几十条细线从左侧一点扇形散开，绝大多数中途就淡掉，只有三条走到远端，末端各带一枚薄荷绿光点。图注写「同一起点发散出去的几十条线，绝大多数中途就淡掉了」。
+- 第一节（「把 84 看成一条曲线」）的三段表与「后半段平得不像话」这段之后：几十条细线从左侧一点扇形散开，绡大多数中途就淡掉，只有三条走到远端，末端各带一枚薄荷绿光点。图注写「同一起点发散出去的几十条线，绡大多数中途就淡掉了」。
 - 第三节（「什么时候值得再报一场」）的三条判据之后：半透明竖板开三道水平窄槽，最下一道薄片推入一半、槽底泛薄荷绿。图注直说「三道槽，三道都得嵌进去」。
 
 两张都是深炭蓝近黑底、细几何线稿、大片留白，图内无文字字母数字。
@@ -61,7 +65,7 @@ payoff 原本只有三张图（页首 hero、长尾节、第四节坡道）。�
 - ✅ 四篇 essay 的 head 全部对齐（payoff 收口）
 - ✅ sitemap 已收录 R80 / R81 四张新图
 - ⬜ `docs/rounds/README.md` 第 79、80、81 行未补，仍写「共四十三份」
-- ⬜ `writing.html`（脚本生成）nav 无 Colophon、缺 twitter 三项：blocked（第六轮）
+- ⬜ `writing.html`（脚本生成）nav 无 Colophon、缺 twitter 三项：blocked（第七轮）
 - ⬜ 主台账 R36–R81 未写入；归档仅到 R23
-- ⬜ 私有仓 `cad2bim-final` 缺 description：blocked（连续 61 轮）
+- ⬜ 私有仓 `cad2bim-final` 缺 description：blocked（连续 62 轮）
 - ⬜ 项目目录早期中间稿约一百个待整理
