@@ -65,7 +65,7 @@ payoff 原本只有三张图（页首 hero、长尾节、第四节坡道）。�
 - ✅ 四篇 essay 的 head 全部对齐（payoff 收口）
 - ✅ sitemap 已收录 R80 / R81 四张新图
 - ⬜ `docs/rounds/README.md` 第 79、80、81 行未补，仍写「共四十三份」
-- ⬜ `writing.html`（脚本生成）nav 无 Colophon、缺 twitter 三项：blocked（第七轮）
+- ⬜ `writing.html`（脚本生成）nav 无 Colophon、缺 twitter 三项：blocked（第六轮）
 - ⬜ 主台账 R36–R81 未写入；归档仅到 R23
-- ⬜ 私有仓 `cad2bim-final` 缺 description：blocked（连续 62 轮）
+- ⬜ 私有仓 `cad2bim-final` 缺 description：blocked（连续 61 轮）
 - ⬜ 项目目录早期中间稿约一百个待整理
