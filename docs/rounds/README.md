@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 78，共四十三份。
+Round 36 到 Round 81，共四十六份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -63,6 +63,14 @@ Round 36 到 Round 78，共四十三份。
 | 76 | 2026-12-30 | [round-76.md](round-76.md) | 最后一篇 `essay-harness.html` 接上 Colophon 并落 `9pDZfPz3AY`；`colophon.html` §04 计数收到三十九份、落 `kmMQTI0NF8`；本索引补第 75 行（14277 → 14488） |
 | 77 | 2026-12-30 | [round-77.md](round-77.md) | `map.html` 轮次表补 69–76 八行、footer 补 Colophon、落 `Erw37U4wVG`（26624 → 28266）；主页 README 收平「一刻钟」与十四页、落 `glnVDRwzkl`（17400 → 17571）；sitemap 补两张配图（5683 → 6111） |
 | 78 | 2026-12-30 | [round-78.md](round-78.md) | `essays.html` 补 `twitter:image:alt`，读法四条后落「四杆共线」图（10918 → 11455）；一次 22 字节残页当场整页复原；本轮另补本文第 78 行 |
+| 79 | 2026-12-30 | [round-79.md](round-79.md) | `essay-harness.html` 补 twitter 三项、加厚描述，第三节后落 `pWsZ4ZBFkb`（12989 → 13909）；一处「倉」等长漂字连发两个 commit 修回 |
+| 80 | 2026-12-30 | [round-80.md](round-80.md) | `essay-gates.html` 补三项并落 `UIbVzW2ewj`（10290 → 11233）、`essay-harness-cost.html` 补三项并落 `VDkKAETLaS`（10963 → 11853） |
+| 81 | 2026-12-30 | [round-81.md](round-81.md) | `essay-payoff.html` 收口（11193 → 12670），四篇 essay 的 head 至此全齐；sitemap 收进 R80/R81 四张新图（6563 → 7530）；首推九处漂字，四次推才逐字节对齐 |
+| 82 | 2026-12-30 | [round-82.md](round-82.md) | 本索引补 79–82 四行、份数改四十六，表后落 `jjbeN5VBzH`；`round-81.md` 页首补 `6b2AaBsbkb`（15238 → 见本轮）；合并第三步推到 `round-81.md` |
+
+<p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
+
+<p align="center"><i>四十六根竖线，最右三根是这三轮刚补上的三行；右边还留着空位。</i></p>
 
 ## 每份文件固定写五段
 
@@ -104,7 +112,7 @@ Round 36 到 Round 78，共四十三份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-78.md`（四十二份）并进主台账
+3. 再将 `round-36.md` 至 `round-81.md`（四十六份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
