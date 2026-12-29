@@ -246,9 +246,41 @@
 
 两张均已备份到本地 `covers/`（现共 74 张）
 
-## 图片底库（短链尾号，共 74 张）
+## Round 32 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr` `R5t5Vx1xxW` `7ySqgfuT6S` `U8LH9powUe` `I90gdcvDjz` `I8tY2lCGrF` `MhuLvdzyXa`
+**2026-12-29 · 3 个 commit · 生图 2 张 · 图库与 README 两处旧口径一起收尾**
+
+**做了什么**
+
+1. `gallery.html`（21180 → 21892 bytes，`4cedd009`）：新增「Round 31」组两张（`I8tY2lCGrF` / `MhuLvdzyXa`），`<figure>` 72 → **74**，静态回退 `<span id="cnt">74</span>`，`<h2>` 22 → 23。
+2. `index.html`（13809 → 13871 bytes，`7f07e6e4`）：`.latest` 整段改写——图库收完第 31 轮、74 张；Map 轮次表到第 31 行；Repos 入口铺满全站；并点出「认证与数字两节第一次有配图」。
+3. `README.md`（14882 → 15749 bytes，`f9143fc8`）：徽章行 `Map-4%20entries` → `Map-13%20pages`（口径从「4 个条目」换成「十三页」，与 `map.html` 的 h1 一致）；Essay 段图库括注「63 张」→「74 张」；🎓 认证与课程 节补图 `TQUcrzVJt9`（一座细线收纳架、几十片薄片，三四片下缘透光）+ 一句「架子上亮着的几片，就是今年确实动手练过的那几门」；📊 一些数字 表补一行「每小时在跑的东西」，表后补图 `OYdGLvwUi6`（一整片细格阵里十来格亮着）与一句「上面这些数就是这么来的」。
+
+**为什么**
+
+待办池第 1、2 条一起收口。图库的职责是「一张不落」，而首页 `.latest` 一旦与图库数字打架，就是自证失职，所以两个文件必须同轮改。README 那两处旧口径都是同一类毛病：一句话里嵌了个会过期的数——徽章写 `4 entries`，Map 页却早就是十三页清单；Essay 段写 63 张，图库已经 74。改成结构性表述（十三页 / 74 张）之后，下一次新页上线时不会再出现第三个版本的数字。两张新图补的是 README 里最后两个纯文字大节：认证与数字都是光秃秃的表，读者要往下滚很久才看见第一张图。
+
+**复核**
+
+- 三个文件推前都过一遍：gallery `<figure>` 74 / `<img>` 74 / `<h2>` 23；index 与 README 的关键串计数各 1（`Map-13%20pages`、`（74 张，按轮次分组）`、两个新图尾号各 1 处）。
+- 推后按**各自 commit sha** 拉回 raw `diff`：gallery、index **零差异**；README 只有两处空白差异（服务端吞掉一行空行、又在文件末尾补一个换行，字节数都是 15749），已把本地副本对齐成服务端版本。
+- 两张新图 GET + 浏览器 UA 可 302 到签名 CDN，PNG 头校验通过（2663294 / 2848101 bytes）。
+
+**未完成（如实记）**
+
+- 四篇 `essay-*.html` 的 nav 里没有 `Repos`：`essays.html` 有，点进具体一篇就断了——这是 Round 31「Repos 铺满全站」留下的最后一处缺口，已进待办池第 1 条
+- `map.html` §05 页面清单仍是 11 行（四篇 essay 由 `essays.html` 一行代表），是否拆成 15 行待定
+
+**生图 2 张**
+
+- `TQUcrzVJt9` — 一面极简细线收纳架，几十片半透明方形薄片等距插在架上，每片只有一道极细电蓝边线，其中三四片的下缘与接缝透薄荷绿柔光，左上斜落一道柔和体积光（2048×1152）→ README「🎓 认证与课程」
+- `OYdGLvwUi6` — 一块极薄水平透明基板，板面是密密麻麻的细小方格阵，其中十来格点亮成薄荷绿、亮度不一，右上掠过一道柔和体积光（2048×1152）→ README「📊 一些数字」
+
+两张均已备份到本地 `covers/`（现共 76 张）
+
+## 图片底库（短链尾号，共 76 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr` `R5t5Vx1xxW` `7ySqgfuT6S` `U8LH9powUe` `I90gdcvDjz` `I8tY2lCGrF` `MhuLvdzyXa` `TQUcrzVJt9` `OYdGLvwUi6`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -257,12 +289,11 @@
 
 ## 待办池（从高到低）
 
-1. `gallery.html` 补「Round 31」组（`I8tY2lCGrF` / `MhuLvdzyXa`），63 → 72 已到位，现 72 → **74**；同时要把 `index.html` `.latest` 里那句「现在 72 张」改成 74——两处必须同一轮改，否则图库与首页又对不上
-2. README 两处旧口径收尾：徽章行 `Map-4 entries`、Essay 段括注「63 张」（图库现 74）
-3. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-4. `map.html` §05 页面清单 11 行里，四篇 Essay 只由 `essays.html` 一行代表；是否拆成逐页 15 行，待定
-5. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 27 轮 blocked）
-6. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
+1. 四篇 `essay-*.html` 的 nav 与页脚没有 `Repos`（`essays.html` 已补）：`Repos 铺满全站` 的最后一块，四页一起改一轮做完
+2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
+3. `map.html` §05 页面清单 11 行里，四篇 Essay 只由 `essays.html` 一行代表；是否拆成逐页 15 行，待定
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 28 轮 blocked）
+5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
 
@@ -280,3 +311,4 @@
 - **占位符禁令**：`create_or_update_file` 的 `content` 里绝不能出现 `@PLACEHOLDER` 之类占位串；R25、R27 两次坏提交都出在这里
 - **新页先定口径**：新增一页时，同一轮必须把散在各处的「N 页」口径（`map.html` h1 / description、`404.html` 页面数、README 入口表）一次对齐，否则页面自己互相打脸
 - **台账拆分（2026-12-29 R31）**：Round 1–23 在 `docs/optimization-log-archive.md`，主台账只追加新轮次；两边都要能互相跳转
+- **新入口要数清页面（2026-12-29 R32）**：把新页接进导航时，按「正文页清单」逐个 grep `repos.html` 计数，别靠印象；R31 就漏了四篇 essay 页
