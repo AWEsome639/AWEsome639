@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 88，共五十三份。
+Round 36 到 Round 91，共五十六份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -73,10 +73,13 @@ Round 36 到 Round 88，共五十三份。
 | 86 | 2026-12-30 | [round-86.md](round-86.md) | 主页 README 徽章 14 → 15 并新插一枚 Now 徽章（17571 → 17907）、`now.html` 计数与最近三轮更新（7778 → 7807）；主页首推只发首屏 2397 字节，当场以该 blob 整篇重推复原 |
 | 87 | 2026-12-30 | [round-87.md](round-87.md) | `projects.html` 补 Now 导航与十五页全量叙述、head 补 `twitter:image:alt`、Site 节末落 `b3qnCnjMlj`（17080 → 17662）；站点最后一处旧口径至此收平 |
 | 88 | 2026-12-30 | [round-88.md](round-88.md) | 本索引补 83–88 六行、份数改五十三、合并第三步推到 `round-86.md`；sitemap 的 index 与 projects lastmod 收到 12-30 并补新图 |
+| 89 | 2026-12-30 | [round-89.md](round-89.md) | `map.html` 轮次表补 85–88 四行、轴图图注改「最新四行」并落 `1fyLJBUyJO`（30016 → 31143）；首试一次锚点取自新句的空转，改整块替换后一次成 |
+| 90 | 2026-12-30 | [round-90.md](round-90.md) | `now.html`「最近四轮」换 86–89、台账份数改五十四、两条 blocked 计数后推，落 `I7HFWZtTuZ`（7807 → 8451）；首推夹进两枚乱码字符，同篇重推收正 |
+| 91 | 2026-12-30 | [round-91.md](round-91.md) | `sitemap.xml` 的 now 块补 `I7HFWZtTuZ`、map 块补 `1fyLJBUyJO`（8084 → 8548）；首推一处「右/石」等长漂字，整篇重推收正 |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
-<p align="center"><i>五十三根竖线，最右六根是这几轮刚补上的六行；右边还留着空位。</i></p>
+<p align="center"><i>五十六根竖线，最右三根是这一轮刚补上的三行；右边还留着空位。</i></p>
 
 ## 每份文件固定写五段
 
@@ -118,7 +121,7 @@ Round 36 到 Round 88，共五十三份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-86.md`（五十三份）并进主台账
+3. 再将 `round-36.md` 至 `round-89.md`（五十六份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
