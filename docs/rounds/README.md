@@ -42,6 +42,11 @@
 | 59 | 2026-12-29 | [round-59.md](round-59.md) | 站点仓 README 补三枚入口徽章（3987 → 4466）；主页 README 首排补一枚 `Repos` 徽章（17248 → 17400） |
 | 60 | 2026-12-29 | [round-60.md](round-60.md) | essays 新建「How to read them」一节并给 JSON-LD 四篇补 description（8523 → 10458）；本索引一次补到 60 |
 | 61 | 2026-12-29 | [round-61.md](round-61.md) | projects 补 `CollectionPage` JSON-LD（13 个 `SoftwareSourceCode` 节点）与 head 三项（12635 → 16649）；全站元信息普查表记入 round-61 |
+| 62 | 2026-12-29 | [round-62.md](round-62.md) | gallery 补 `og:image:alt` 与 twitter 五项、页尾插 `@graph`（`ImageGallery` + `BreadcrumbList`）（32852 → 34822）；首页 `.latest` 换新（14307 → 14530） |
+| 63 | 2026-12-29 | [round-63.md](round-63.md) | repos 与 stack 各补 twitter 三项（12009 → 12338、11987 → 12306）；repos 一处把→将已在台账记明 |
+| 64 | 2026-12-29 | [round-64.md](round-64.md) | 新建 `colophon.html`（0 → 11374）：这一站怎么长出来的五节；本轮两张新图 |
+| 65 | 2026-12-29 | [round-65.md](round-65.md) | sitemap 插 colophon 条目（4915 → 5286）；404 的入口与页面清单补到十四行（5583 → 5777） |
+| 66 | 2026-12-29 | [round-66.md](round-66.md) | 首页四处接出 colophon，含新卡片与新图 `3sUAUFtF0v`（14530 → 15463）；站点仓 README 改十四页（4466 → 4685） |
 
 ## 每份文件固定写五段
 
@@ -79,7 +84,7 @@
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-61.md`（二十六份）并进主台账
+3. 再将 `round-36.md` 至 `round-66.md`（三十一份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
