@@ -1,0 +1,298 @@
+# GitHub 优化台账 · 存档（Round 1–23）
+
+> 这里是从主台账拆出来的一段：Round 1–23 的记录原文未动。
+> Round 24 起的记录在 [`docs/optimization-log.md`](optimization-log.md)，底库、待办池与约束也一并留在那边。
+
+每一轮都真实动一下，做完记一笔：改了什么、为什么、commit、消耗了多少图。
+
+## Round 1 · 2026-12-28
+
+- `assets/header-dark.svg` + `assets/header-light.svg`（1280×300 主题自适应头图）
+- README 重排：头图 → 徽章 → 定位 → 仓库地图 → 原有内容，事实零改动
+- **commit**：`c925dd5a`、`16f05811`、`58d7123b`
+
+## Round 2 · 2026-12-28
+
+- 生图 12 张；README 3 张封面；站点 hero + 4 张卡片封面 + 成就环 + 写作封面；og / twitter 换分享卡
+- `projects.html`、`sitemap.xml`、`robots.txt`
+- **commit**：`aad8e183`、`cf000488`、`dfdc7747`
+
+## Round 3 · 2026-12-28
+
+- 再生 6 张；`oj-solutions`、`shihai-harness` 首封面；新建 `gallery.html`（18 张）
+- **commit**：`597ddcec`、`adfd9ff8`、`f4c1c197`、`3f9d9549`、`b684bc1b`
+
+## Round 4 · 2026-12-28
+
+- 再生 3 张；`one-more` 竖版棋盘头图、`data-science-competitions` 排名台阶封面；gallery 21 张
+- **commit**：`26fff00e`、`3673ad6d`、`9e21743b`、`c1bc1b2a`、`748015c5`
+
+## Round 5 · 2026-12-28
+
+- 再生 5 张；四个无图小仓全部加首屏封面；gallery 26 张
+- **commit**：`284ae0e4`、`ebbffe41`、`8a137c63`、`9ca0bd3a`、`c937af57`、`9ed26d78`
+
+## Round 6 · 2026-12-28
+
+- 再生 3 张；`one-more` 局域网宽图、`oj-solutions` 第二图、`cad2bim-task002` 首图
+- **commit**：`0f436f67`、`0ce5555e`、`cacb995b`、`0cd3418b`
+
+## Round 7 · 2026-12-28
+
+- 再生 2 张；`writing.html` 整页重写（22531 → 24883 bytes）；66 条笔记脚本比对 66/66
+- **commit**：`faf1272f`、`f03bdef8`、`db13482c`
+
+## Round 8 · 2026-12-28
+
+- 第一篇独立文章页 `essay-harness.html`；gallery 26 → 33
+- **commit**：`6210e37f`、`3b95392c`、`5f4f1720`
+
+## Round 9 · 2026-12-28
+
+- 新建 `essays.html`（Published + Queue）；`index.html` 重写，导航加 Essay、Essay 卡、“18 covers”→“33 covers”
+- **commit**：`32639d05`、`adba6e17`、`042cc8f1`
+
+## Round 10 · 2026-12-28
+
+- **Essay 002**（`essay-harness-cost.html`）；`essays.html` 两篇；`data-science-competitions` 第二封面
+- **commit**：`d305d6cc`、`7a90fc17`、`eafeda2e`
+
+## Round 11 · 2026-12-28
+
+- `shihai-harness` 第二封面（校验环）；`onemore-privacy` 首封面（空盒边界）
+- `index.html` 重写：Essay 区块两篇并列，导航 `Essay`→`Essays`
+- **commit**：`1cde8a6b`、`cf6f19b5`、`d7f9db95`
+
+## Round 12 · 2026-12-28
+
+- `gallery.html` 33 → **41 张**，Round 9–12 分组；副标题图数改为运行时计算（`querySelectorAll('figure img')`）
+- `underwater-writeup` 第二封面（多层波面）
+- **commit**：`9d3eee47`、`b3086c0a`、`50dfdd12`
+
+## Round 13 · 2026-12-28
+
+- **Essay 003 上线**：`essay-gates.html`（《355 款游戏的验收闸门》）：三层闸门表、必须可复算、误报代价更高（带 one-more issue #4 的真事）、“数字要有出处”、闸门做不到的三件事
+- `essays.html` 重写为三篇并列 + Queue 五条；`sitemap.xml` 加 `essay-gates.html`（8 条）
+- **commit**：`eb2e37bb`、`42beebc5`
+
+## Round 14 · 2026-12-28
+
+- `essay-gates.html` 修两处洿留：`</h3>` → `</h2>`、`**闸门**` → `<b>闸门</b>`（线上复核残留格式标记 0）
+- `gallery.html` 新增 Round 13–14 分组 3 张，图库 41 → **44 张**
+- `projects.html` 重写：头部加“叠层抽展”宽图、导航补 `Essays` 与 `Gallery`、站点仓描术更新
+- **commit**：`e97de5db`、`f3b16528`、`fb9e3c56`（台账 `dc47aebd`）
+- **本轮生图 2 张**：`UqCacxRvqP`、`DducTCU4Yb`
+
+## Round 15 · 2026-12-28
+
+- `index.html` 重写：顶部加“Latest”条（Essay 003）、Essay 卡改成三篇并列、Gallery 卡不再写死“33 covers”（改成不依赖人的说法）
+- `README.md`：新增 🧠 Essay 系列 一节（三篇表格 + 待写队列 + gallery 入口），顶部徽章补 `Essays` 与 `Gallery`
+- **commit**：`7c92069a`、`fce1ae23`（台账 `49bcdd86`）
+- **本轮生图 0 张**（按用户“图片适量”要求）
+
+## Round 16 · 2026-12-28
+
+**做了什么**
+
+- **Essay 004 上线**：`essay-payoff.html`（《84 场报名，18 个名次》）（把 84 看成三段曲线、18 个名次是长尾、三个报名判据、与 003 互链）
+- `essays.html`：004 置顶为已发布（共四篇），Queue 去掉已写的这一条（5 → 4 条），JSON-LD `hasPart` 扩到四篇
+- `sitemap.xml`：加 `essay-payoff.html`（现 9 条，今天改过的页加 `lastmod`，已用 ElementTree 解析验证通过）
+
+**为什么**
+
+- 这是待办池第 5 条，也是账号里唯一一条能把“报名多、名次少”这件看似弱的事讲成方法论的题
+- 全文只用了已发布事实：84 项拆分（Kaggle 72 / DrivenData 6 / 天池 1 / 和鲸 3 / 百度 1 / 云赛 1）、18 个名次、前 3.7%、Zindi 两项名次
+
+**commit**：`6657f48a`（essay-payoff）、`9c673491`（essays）、`2b89cada`（sitemap）
+
+**复核**：线上 `essay-payoff.html` 10022 bytes、`essays.html` 7442 bytes、sitemap 9 个 `<loc>` 且含 payoff
+
+**本轮生图 1 张**：`RBWs9omT8i`（收益曲线）—— 按“图片适量”，只给新文章配了一张
+
+## Round 17 · 2026-12-28
+
+**开场遇到的事**
+
+- 本轮开头 GitHub 连接器在运行时不可用：`tool_search` 连查五次都拿不到任何 GitHub 工具，直接调 `mcp__github_oauth__*` 与 `mcp__github__*` 均返回 not found。按约定没换渠道、没伪造 commit，先把两处改动在本地做好、逐项校验，等连接器恢复后一次推上。
+- 恢复后逐条推：本轮的 commit 都来自“先在本地备好、再原样推入”的文件，不靠记忆重写。
+
+**做了什么**
+
+- `sitemap.xml`：给 `writing.html`、`gallery.html`、`essay-harness.html`、`essay-harness-cost.html` 补上 `2026-12-28` 的 `lastmod`（条目数仍为 9，未新增/未删除）
+- `gallery.html`：新增「Round 16」分组，收入 Essay 004 首屏图 `RBWs9omT8i`，`<figure>` 44 → **45 张**；副标题图数仍由 `querySelectorAll('figure img')` 运行时计算，不写死
+- `docs/optimization-log.md`：本条（Round 17）
+
+**为什么**
+
+- 图库落后于文章：Essay 004 已上线一周（同一轮内），图却不在图库里，图库就不成“视觉存档”
+- sitemap 的 `lastmod` 是唯一能让爬虫知道“这页真的改过”的字段，比反复提交 changefreq 有用
+
+**commit**：`e7088497`（sitemap）、`e265acaa`（gallery）、`736f5a1a`（台账）
+
+**复核**：把 commit sha 钉住的文件（`raw.githubusercontent.com/.../<sha>/gallery.html`）拉下来与本地副本 `diff`，**0 差异 / 12943 bytes**——这比“看字数对不对”可靠，以后大文件都这么验
+
+**本轮生图 0 张**：用户已明确“图片适量、别疯狂放”，图库已有 47 张，这轮没有新页需要头图，就不生
+
+## Round 18 · 2026-12-29
+
+**做了什么**
+
+- **新页 `stack.html` 上线**（工具与技术栈，10155 bytes）：写作 / 交付 / 竞赛 / 视觉四条流水线，每条配一个验收点；末尾单开一节把 121 张认证归位到“旁证”
+  - 数字全用已发布口径：66 篇 × 8 系列、355 款 / 420 个 .ets / 12 语言 / v2.0.1、v2.1.0 目标 394 / 18 / 143、84 项报名拆分、18 个名次 / 前 3.7%、Zindi 第 7/190 与前 10/469、121 张认证
+  - 三个内部互链：Essay 003（门禁误报）、Essay 004（三条报名判据）
+- `writing.html`（首页写的“待办第 1 条”）终于补上：导航从 Home / Projects / Gallery 变成 **Home / Projects / Essays / Stack / Gallery**，页脚再补 `stack` 与 `gallery` 两行——66 条笔记 66→66、66 个 issue 链接 66→66，零改动
+- `sitemap.xml`：加 `stack.html`（9 → **10 条**），全量 `lastmod` 推到 2026-12-29，ElementTree 解析通过
+
+**为什么要这一页**
+
+- 账号里一直缺一块“我是怎么做的”而不是“我做了什么”：projects 讲结果，essays 讲单点，写作页讲笔记
+- 这页把四条线摆在一起后，一个陌生人能在三分钟内看出“这人的东西都有一个可回查的验收点”
+
+**踩的坑（如实记）**
+
+- 首次 `stack.html` 推送时手滑写了 3 个多余的 `</span>`（交付段三条 `li`），HTMLParser 报 3 处 mismatch，当即修正重推（`0192d044` → `75dd3b84`）。以后新页先本地 parser 跑一遍再推。
+- `writing.html` 全量重推后与本地稿 `diff`，**唯一差异是故意新增的一行页脚 stack 链接**，其余字节完全一致（25223 bytes）——说明“先本地改、再照推”这条路对 25KB 大文件是可重复的。
+
+**commit**：`0192d044`（stack 初版）、`75dd3b84`（stack 修正）、`cff56659`（writing 导航/页脚）、`cce31e28`（sitemap）、本轮台账
+
+**本轮生图 2 张**（用户本轮明确“图片你定，想要多少要多少”）：
+
+- `9bxIvAkZsE`：五个细线方框沿一条细线排开、最末一团薄荷绿光 → `stack.html` 首屏
+- `wKkC2Ccyb1`：一条细线穿过四道细环、最后一环内壁亮着 → `stack.html` “四道关卡”内嵌
+
+两张均已备份到本地 `covers/`（2047×1152）
+
+## Round 19 · 2026-12-29
+
+**做了什么**
+
+- `index.html`（11891 → 12575 bytes）：导航补 `Stack`；首屏下方 Latest 条从 Essay 003 换成 **Essay 004**（并顺带提一句 stack 页）；Essays 卡从“Three essays so far / 5 more queued”改成“Four / 4”并补上 004 一行；末尾新增 `Stack` 一节（一张卡 + `kYh1F22DZ4`）
+- `gallery.html`：导航补 `Stack`；新增「Round 18」分组，收入 `9bxIvAkZsE`、`wKkC2Ccyb1`，`<figure>` 45 → **47 张**
+- `README.md`（11286 → 12112 bytes）：徽章行 `Essays-3 published` → `4 published`、新增 `Stack-4 pipelines`；仓库地图里站点仓描述改为“个人站点、写作索引、文章系列、图库与「四条流水线」”；新增 🧱 四条流水线 一节；Essay 系列标题“一个类比，三篇文章”→“四篇”并补 004 行
+
+**为什么**
+
+- 上一轮新页 `stack.html` 上线后，首页与 README 都还不知道它存在：一个页面没人指路等于没上；gallery 也落后一版
+- 首页 Essays 卡还写着“三篇 / 还差五篇”，而 `essays.html` 已是四篇 / 差四篇——页内自相矛盾比少一张封面更伤可信度
+
+**commit**：`72d0efec`（index）、`171be423`（gallery）、`1a702540`（README）
+
+**复核**：三个文件都用 commit sha 钉住的 raw 拉回与本地稿 `diff` —— index 与 README 0 差异（12575 / 12112 bytes），gallery 唯一差异是副标题静态回退值 44 → 47（运行时仍由 JS 覆盖）
+
+**本轮生图 1 张**：`kYh1F22DZ4`（三条细轨汇成一条亮线）→ 首页 `Stack` 卡；已备份到 `covers/`（2047×1152）
+
+---
+
+## Round 20 · 2026-12-29
+
+**做了什么**
+
+- `projects.html`（10643 → 11786 bytes）：导航补 `Stack`；新增 `Stack` 一节（一张宽图 + 一张卡片链回 `stack.html`）；站点仓描述补上 stack 页；页脚加一行页内链接
+- `essays.html`（7442 → 7845 bytes）：导航补齐到 Home·Projects·Writing·Essays·Stack·Gallery·GitHub，并把 `aria-current` 标在 Essays 自己身上；页脚加页内链接行
+- `404.html`（新建 4172 bytes）：不存在路径的兜底页，一张断线图 + 六个页面各一句用途，导航与主站一致，带 `robots: noindex`
+- 两张新图各只落一处，没有复用旧图
+
+**为什么**
+
+- Round 19 把 stack 页接进了首页、图库、README，唯独 `projects.html` 这个“全部公开仓的索引”还看不见它——目录缺一页，等于这套流水线没有出处
+- `essays.html` 的导航停在上一代五链（缺 Stack、也没有 aria-current）：在六个页面之间来回跳时，读者看不出自己站在哪
+- 站点此前没有 404：错一个字符就落到 GitHub 默认的白底页，和全站暗色语言完全断裂
+
+**commit**：`40466a69`（projects）、`3ec41009`（essays）、`0454f597`（404）
+
+**复核**：三个文件都用 commit sha 钉住的 raw 拉回与本地稿 `diff` —— projects 0 差异（11786 bytes）；essays 唯一差异是一处 CSS 换行；404 唯一差异是一句中“练习 / 站点”改成“练习 / 栈与站点”（故意）。推前三个文件都跑过 `HTMLParser`，全部 `stack_left=[]`、`err=[]`
+
+**本轮生图 2 张**
+
+- `R7KprIbJxZ`：四根细电蓝管汇入一块薄板、板内透薄荷绿 → `projects.html` Stack 节
+- `DDpi75bOYj`：一条电蓝细线半途断开、断口一小片薄荷绿光 → `404.html`
+
+两张均已备份到本地 `covers/`（2048×1152）
+
+---
+
+## Round 21 · 2026-12-29
+
+**做了什么**
+
+- `map.html`（新建 10118 bytes）：全站地图。十二页排成一张清单，先给第一次来的人三条入口（Home / Projects / Writing），再给长文、流水线与图库的位置，末尾一张文件用途表；结构化数据用 CollectionPage + hasPart 六页；导航里 Map 自标 `aria-current`
+- `gallery.html`（13493 → 14541 bytes）：补「Round 20」分组（`R7KprIbJxZ` / `DDpi75bOYj`）与「Round 21」分组（`BAWFhuzVU8` / `ANxJAVwBLj`），`<figure>` 47 → **51 张**；副标题静态回退值同步为 51（运行时仍由 JS 覆盖）
+- `sitemap.xml`：加 `map.html`（10 → **11 条**），ElementTree 解析通过
+- `index.html`（12575 → 12720 bytes）：Latest 条换成“新开一页 Map”；Elsewhere 卡首项加 `Map · 全站地图`
+
+**为什么**
+
+- 页面到十二张以后，导航条自己已经装不下（每页 6–11 个链），缺的是一条“从哪页开始读”的线；404 只能救撞墙的人，救不了站在门口的人
+- 图库落后两轮：Round 20 的两张、Round 21 的两张都没进存档，存档页一旦落后就不再是存档
+- 新页必须有入站链接，否则等于没上；首页 Latest 与 Elsewhere 是最短路径
+
+**commit**：`7cadad81`（map）、`913b4fc3`（gallery）、`f2fb287a`（sitemap）、`7716e41b`（index）
+
+**复核**：四个文件都用 commit sha 钉住的 raw 拉回与本地稿 `diff` —— map 0 差异（10118 bytes）、gallery 0 差异（14541 bytes）、index 0 差异（12720 bytes）；sitemap 用 ElementTree 数 `loc` = 11。map.html 推前跑过 `HTMLParser`：`err=[]`、`unclosed=[]`；图库推前同样 0 错，`<figure>` 51、`<h2>` 12
+
+**本轮生图 2 张**
+
+- `BAWFhuzVU8`：一面薄半透明卡阵墙、几格透薄荷绿 → `map.html` 首屏
+- `ANxJAVwBLj`：几层薄片向右收束成一条亮线 → 图库「Round 21」组（下一轮落到 `tianchi-sql-camp-notes` 第二封面）
+
+两张均已备份到本地 `covers/`（2048×1152）
+
+---
+
+## Round 22 · 2026-12-29
+
+**做了什么**
+
+- `tianchi-sql-camp-notes/README.md`（8301 → 8781 bytes）：末尾新增「十二天，收成一份笔记」一节，落 `ANxJAVwBLj` 作为第二封面；首封面、Task 01–06 全部原文与代码示例一字未动
+- `map.html`（10118 → 12719 bytes）：新增「06 这十二页是怎么长出来的」——按轮次列九段落点（01–02 / 03–05 / 06–08 / 09–13 / 14–16 / 17–19 / 20 / 21 / 22），配一张时间线图 `5V6rHTroVS`，末尾指回台账；`description` 与 `og:description` 同步，多一条 `figure.inline` 样式
+- `gallery.html`（14541 → 15200 bytes）：导航补 `Map`；新增「Round 22」分组（`5V6rHTroVS` / `RDpEFLXbj7`），`<figure>` 51 → **53 张**；Round 21 组 `ANxJAVwBLj` 的说明补上“现用作天池 SQL 笔记第二封面”
+
+**为什么**
+
+- 待办池第 1 条（天池第二封面）挂了整整两轮：图上一轮就生成了却没落，等于白生；一个仓只有一张头图，下面七千字正文全靠文字扛
+- `map.html` 只讲“现在有什么”，不讲“怎么来的”。这十二页本身就是一轮一轮堆出来的，把落点按轮次写下来，新读者能看出这不是一次成型的站点，而是每次加一块的台账式施工
+- 图库又落后一轮：Round 22 两张不在存档里；顺手把 `Map` 补进图库导航（图库是十二页里横跳最频繁的一页）
+
+**commit**：`d668fc90`（tianchi）、`2edb6bb9`（map）、`3d7314a7`（gallery）
+
+**复核**：三个文件都以 commit sha 钉住的 raw 拉回，与本地“在线上旧版上只做预期改动”构造的期望版 `diff` —— 天池 0 差异（8781 bytes，两张封面 CDN 链接各一处）；map 与推送前线上版 `diff` 只有故意新增的 06 节、一条样式与两处 description，`HTMLParser` `err=[]`、`unclosed=[]`、`<h2>` 6、`5V6rHTroVS` 1 处；gallery 差异只有 cnt 51→53、导航多一行 `Map`、一句说明补注与 Round 22 两条，`<figure>` 53、`<h2>` 13、0 错
+
+**本轮生图 2 张**
+
+- `5V6rHTroVS`：一条细横线、几十枚极细刻度、三四枚被薄荷绿点亮 → `map.html` 06 节
+- `RDpEFLXbj7`：一段悬浮环带、内壁一段亮着，外面几道细弧作参照 → 图库「Round 22」组
+
+两张均已备份到本地 `covers/`（2048×1152）
+
+---
+
+## Round 23
+
+**做了什么**
+
+1. `AWEsome639/README.md`（12112 → 13309，`9988462e`）：徽章行在 Gallery 后插入 `Map · 4 entries`（`12D6C4`，shields.io flat-square）；在仓库表与「正在做」之间新开一节「🗺 四个入口，随便挑一个」，配图 `sPJG9b6oEH`（一条电蓝主线分出几条岔路、末端收成薄荷绿光点），下面一张四行表把首页 / Map / Gallery / Stack 各自负责什么写清；顺手把 Essay 节末尾那句「（47 张）」改成「（53 张，按轮次分组）」。
+2. `AWEsome639.github.io/404.html`（4172 → 4346，`34750cd0`）：导航补 `Map`；小标题「六个页面，都在」→「七个页面，都在」，页面清单补一行 Map（一句话：十二页一句话一页，另附一节它是怎么一轮轮长出来的）。
+3. `projects.html`（11786 → 11845，`c61ef5ca`）：页头导航与页脚 Pages 行各补一个 `Map`。
+4. `essays.html`（7845 → 7906，`d3c27f09`）：页头导航与页脚 Pages 行各补一个 `Map`。
+5. `index.html`（12720 → 13147，`1de5e47c`）：导航（原本 11 链、确实没有 Map）补进 `Map`；`.latest` 整段改写成本轮这三件事；`.latest` 之后新增 `figure.strip` 放新图 `Eyt6UVKUTq`（七片薄片立在一条细线上、其中一片立起透薄荷绿），图注「十二个页面像这样排成一列：现在每一片的页头都带着 Map」。
+
+**为什么**
+
+待办池第 2 条（README 接入 map 与图库入口）是本轮主线：README 是账号真正的门面，它不指路，Map 页就永远只有从站点进来的人才看得到。第 1 条顺手做了 404 / projects / essays / 首页四个；`stack.html` 与 `writing.html` 还差一步，留给下一轮，避免同一轮把 25KB 的写作索引页反复重推。图数 47 → 53 不是改事实，是那句括注本来就过期两轮了——当时写的是生成时的数字，而图库现在是运行时自己数的。
+
+**commit**
+
+`9988462e`（README）· `34750cd0`（404）· `c61ef5ca`（projects）· `d3c27f09`（essays）· `1de5e47c`（index）
+
+**复核**
+
+- 四个 HTML 推前跑 `HTMLParser` 查标签配平：全部 `err=0 / unclosed=0`；README 与线上旧版 `diff`，只多出徽章一行、新节 17 行，改了一句括注。
+- 推后按 commit sha 钉住 raw 逐个拉回 `diff`：README / 404 / essays / index 四份**零差异**；projects 只有一处 `<style>` 里 `.chip` 续行缩进被压平（11849 → 11845，少 4 个空格，CSS 语义无变化）。
+- 本轮工具侧两个新坑：① `create_or_update_file` 的 `sha` 必须是 **40 位完整 SHA**，传 12 位前缀会被判 stale（报错里会回吐完整值，可直接用）；② `push_files` 与 `create_or_update_file` 都出现「外部供应商服务暂不可用」的间歇失败（README 1 次、projects 2 次），等 20–30 秒原样重推即成功，未换渠道、未伪造。
+
+**本轮生图 2 张**
+
+- `sPJG9b6oEH` — 一条细电蓝主线分出几条岔路，每条末端收成一个小巧薄荷绿光点（2048×1152）→ README「四个入口」节
+- `Eyt6UVKUTq` — 七片极薄透明薄片等距立在一条细水平线上，其中一片立起、边缘向内透薄荷绿（2048×1152）→ index.html `.latest` 下方 `figure.strip`
+
+---
