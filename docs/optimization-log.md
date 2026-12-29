@@ -330,23 +330,51 @@
 
 `gallery.html` 的图数一直是两套数：脚本按 `figure img` 实时计数，静态那处却停在 74。这类「改了但页面不显示」的位置，改图数时必须连静态值一起改，否则无脚本时看到的是旧数。
 
-## 图片底库（短链尾号，共 80 张）
+## Round 35 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr` `R5t5Vx1xxW` `7ySqgfuT6S` `U8LH9powUe` `I90gdcvDjz` `I8tY2lCGrF` `MhuLvdzyXa` `TQUcrzVJt9` `OYdGLvwUi6` `VoqsTAGmyR` `KVwhtNDXdR` `1OZB8S6Oc0` `9cqLWYAr0c`
+**改了什么**
+
+- `map.html`（`671f1f86`，15399 → 16439 bytes）：§06 轮次表 18 → 22 行，补上第 32、33、34、35 四行；顺手修一处口径错字——第 32 行原写「到七十六张」，实际那一轮到 74 张；`I8tY2lCGrF` 的图注从「最右三片是第 29、30、31 轮」改成「最右三片，是最近三片」，不再随轮次过期；§06 末尾落进 `HE2mJnK4k0`（横轴右端三枚更高刻线），图注写「轴还在往右长——最近四行刚刻上去」。
+- `README.md`（`00c92638`，15749 → 16468 bytes）：`🧭 这个账号的地图` 表后补图 `ghrePwfg8X`（俯视几条细支线汇向一个小节点，一条末端薄片内壁透薄荷绿），配一句「八行不是平铺的清单，是几条收拢的线」；`✍️ 写过的一些东西` 段后补图 `p1GUavUchL`（一叠极薄横向纸页层层压起，一列页缘透薄荷绿），配一句「六十六篇就是这摞纸」；Essay 段图库括注 74 → 80。
+
+**为什么**
+
+上轮生成的两张图各悬着一半：`HE2mJnK4k0` 挂在台账注记里没有落页，`9cqLWYAr0c` 只进了图库。README 这轮补的，是它正文里最后两个「只有字没有图」的地方——账号地图那节是一张八行表，写过的东西那节是一串链接，读完都还不知道它们长什么形状。图数括注 74 落后于 80，是同一类过期口径，顺手收掉。
+
+**复核**
+
+- 两份都按 commit sha 钉住 raw 拉回与本地副本 `diff`：README **零差异**（16468 bytes）；`map.html` 差在四行手打表格的缩进（服务器版与我本地版的行首空格数不同，渲染无差）与文件末尾换行，已把本地副本对齐成服务器版（16439）。
+- `map.html` 推前 `HTMLParser`：`err=[]`、`unclosed=[]`；`<tr>` 44（4 表头 + 22 轮次 + 其余清单）、`<figure>` 5。
+- README 关键串计数：`355 款` 5、`420 个 .ets` 2、`121 张` 1、`66 篇` 1、`84 项赛事报名` 1、`前 3.7%` 2、`第 7 / 190` 1、两张新图尾号各 1。
+
+**踩到的坑**
+
+整篇重推大表时，手打的行很容易丢掉行首缩进——这一轮 `map.html` 新增的两行就没有前导空格，和同表其它行不齐。这类差异不影响渲染，但源码里一眼能看出是手打的，下次改这张表时顺手对齐。
+
+**本轮生图 2 张**
+
+- `ghrePwfg8X` — 俯视细线舆图：几条电蓝细线从左下、中下、右下方汇向中上方一个小节点，一条支线末端立着薄片、内壁透薄荷绿（2048×1152）→ README「账号地图」
+- `p1GUavUchL` — 一叠极薄横向纸页层层压起，中偏右一列页缘与接缝透薄荷绿柔光（2048×1152）→ README「写过的一些东西」
+
+两张均已备份到本地 `covers/`（现共 83 张）
+
+## 图片底库（短链尾号，共 83 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr` `R5t5Vx1xxW` `7ySqgfuT6S` `U8LH9powUe` `I90gdcvDjz` `I8tY2lCGrF` `MhuLvdzyXa` `TQUcrzVJt9` `OYdGLvwUi6` `VoqsTAGmyR` `KVwhtNDXdR` `1OZB8S6Oc0` `9cqLWYAr0c` `HE2mJnK4k0` `p1GUavUchL` `ghrePwfg8X`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
 
 ---
 
-> 另：`HE2mJnK4k0`（横轴右端三枚更高刻线）本轮已生成、未入页，下轮随 `map.html` §06 落地
+> 另：`HE2mJnK4k0` 已在 Round 35 落进 `map.html` §06，本轮起计入底库。
 
 ## 待办池（从高到低）
 
-1. `map.html` §06 轮次表补第 32、33 两行，并把已生成的 `HE2mJnK4k0` 落到 §06 末尾——图已生成，别让它悬着
+1. `gallery.html` 欠一个「Round 35」组：`p1GUavUchL` / `ghrePwfg8X` 已落在 README，但还没进存档（80 → 82）
 2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`），连续多轮未动
 3. `map.html` §05 页面清单 11 行里，四篇 Essay 只由 `essays.html` 一行代表；是否拆成逐页 15 行，待定
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 30 轮 blocked）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 31 轮 blocked）
 5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
@@ -368,3 +396,4 @@
 - **新入口要数清页面（2026-12-29 R32）**：把新页接进导航时，按「正文页清单」逐个 grep `repos.html` 计数，别靠印象；R31 就漏了四篇 essay 页
 - **一组页面的导航要按组对表（2026-12-29 R33）**：四篇 Essay 是同一组，改 nav 时把四篇一起看，并把 001–004 之间的互链铺平；只改其中一篇，读的人在文章之间照样走不动
 - **图数两套值要一起改（2026-12-29 R34）**：`gallery.html` 的计数是「脚本实时算 + 静态写死」两套，加图时静态值不同步，无脚本环境就停在旧数
+- **整篇重推的大表要按同表缩进（2026-12-29 R35）**：手打新增行容易丢行首空格，渲染看不出、源码看得出来；下次动同一张表时顺手对齐
