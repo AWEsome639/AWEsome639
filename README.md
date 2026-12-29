@@ -11,7 +11,7 @@
   <a href="https://awesome639.github.io/essays.html"><img src="https://img.shields.io/badge/Essays-4%20published-12D6C4?style=flat-square" alt="Essays"></a>
   <a href="https://awesome639.github.io/stack.html"><img src="https://img.shields.io/badge/Stack-4%20pipelines-3D6BFF?style=flat-square" alt="Stack"></a>
   <a href="https://awesome639.github.io/gallery.html"><img src="https://img.shields.io/badge/Gallery-visual%20archive-3D6BFF?style=flat-square" alt="Gallery"></a>
-  <a href="https://awesome639.github.io/map.html"><img src="https://img.shields.io/badge/Map-13%20pages-12D6C4?style=flat-square" alt="Map"></a>
+  <a href="https://awesome639.github.io/map.html"><img src="https://img.shields.io/badge/Map-14%20pages-12D6C4?style=flat-square" alt="Map"></a>
   <a href="https://awesome639.github.io/repos.html"><img src="https://img.shields.io/badge/Repos-13%20public-3D6BFF?style=flat-square" alt="Repos"></a>
   <a href="https://www.linkedin.com/in/%E5%AD%90%E4%B9%90-%E7%8E%8B-576886451/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://www.kaggle.com/andrewoscar"><img src="https://img.shields.io/badge/Kaggle-andrewoscar-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle"></a>
@@ -70,7 +70,7 @@
 |---|---|
 | 第一次来，先看个大概 | **[首页](https://awesome639.github.io/)** —— 一句话定位、四件正在做的事、六个数、最近一篇 |
 | 想先弄清有哪些仓、哪个是主线 | **[Repos · 仓库地图](https://awesome639.github.io/repos.html)** —— 十三个公开仓一仓一行，按「最先想让人点哪个」排，另附四类读法与三条只读约定 |
-| 将全站一次看全 | **[Map · 全站地图](https://awesome639.github.io/map.html)** —— 十三页排成一张清单，一页一句话；另附一节「这十三页是怎么一轮轮长出来的」 |
+| 将全站一次看全 | **[Map · 全站地图](https://awesome639.github.io/map.html)** —— 十四页排成一张清单，一页一句话；另附一节「这十四页是怎么长出来的」 |
 | 只想看配图 | **[Gallery · 视觉存档](https://awesome639.github.io/gallery.html)** —— 每一轮生成的封面，按轮次存档 |
 | 想看做事的方法 | **[Stack · 工具与技术栈](https://awesome639.github.io/stack.html)** —— 四条流水线，每条一个验收点 |
 
@@ -186,7 +186,7 @@
 | 上过架的鸿蒙应用 | 1 个（v1.0 邀请测试；v2.0.1 已发布，v2.1.0 迭代中） |
 | 数据竞赛 | 84 项报名 · 18 项有名次 · 最好前 3.7%；Zindi 两次进前十（第 7/190、前 10/469） |
 | 最常待的地方 | 图书馆三楼靠窗 |
-| 每小时在跑的东西 | 这套主页与站点本身，一轮至少一个 commit |
+| 每十五分钟在跑的东西 | 这套主页与站点本身，一轮至少一个 commit |
 
 ---
 
@@ -237,15 +237,17 @@
 
 ---
 
-## 🕒 每一小时，都在动
+## 🕒 每一刻钟，都在动
 
-这个账号不是做完一次就放着的东西。它身上挂着一条每小时跑一次的循环：看一眼线上与本地的差，挑一两件真能落地的事，写、推，再将在推上去的东西原样拉回来对一遍。
+这个账号不是做完一次就放着的东西。它身上挂着一条每十五分钟跑一次的循环：看一眼线上与本地的差，挑一两件真能落地的事，写、推，再将推上去的东西原样拉回来对一遍。
 
 <img src="https://aka.doubaocdn.com/s/pf3ho43IlH" alt="A thin closed loop floating in a dark field with one small lit block travelling along it" width="100%">
 
 - 每次至少一个 commit，不写「巡检通过」这类空话
 - 推完按 commit 短链将原文拉回来 `diff`，零差异才算写完
 - 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)；第 36 轮起另有一份 [分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)
+
+<img src="https://aka.doubaocdn.com/s/glnVDRwzkl" alt="A hairline ring split into four equal arcs by short ticks, one arc glowing mint from its inner wall" width="100%">
 
 ---
 
