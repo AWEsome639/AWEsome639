@@ -12,6 +12,7 @@
   <a href="https://awesome639.github.io/stack.html"><img src="https://img.shields.io/badge/Stack-4%20pipelines-3D6BFF?style=flat-square" alt="Stack"></a>
   <a href="https://awesome639.github.io/gallery.html"><img src="https://img.shields.io/badge/Gallery-visual%20archive-3D6BFF?style=flat-square" alt="Gallery"></a>
   <a href="https://awesome639.github.io/map.html"><img src="https://img.shields.io/badge/Map-13%20pages-12D6C4?style=flat-square" alt="Map"></a>
+  <a href="https://awesome639.github.io/repos.html"><img src="https://img.shields.io/badge/Repos-13%20public-3D6BFF?style=flat-square" alt="Repos"></a>
   <a href="https://www.linkedin.com/in/%E5%AD%90%E4%B9%90-%E7%8E%8B-576886451/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://www.kaggle.com/andrewoscar"><img src="https://img.shields.io/badge/Kaggle-andrewoscar-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle"></a>
   <a href="https://zindi.world/user/andrewoscar"><img src="https://img.shields.io/badge/Zindi-andrewoscar-FF6B00?style=flat-square" alt="Zindi"></a>
