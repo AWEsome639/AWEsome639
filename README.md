@@ -49,6 +49,12 @@
 | [**AWEsome639.github.io**](https://github.com/AWEsome639/AWEsome639.github.io) | 个人站点、写作索引、文章系列、图库与「四条流水线」 | HTML |
 | [**onemore-privacy**](https://github.com/AWEsome639/onemore-privacy) | One More 的隐私政策 | HTML |
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/ghrePwfg8X" width="100%" alt="俯视视角：几条极细的电蓝支线从画面下方汇向中上方一个薄薄的小节点，其中一条末端立着一块薄片，内壁透薄荷绿">
+</p>
+
+八行不是平铺的清单，是几条收拢的线：ArkTS 一条、Python 三条、HTML 两条，各自从不同入口汇回来。
+
 ---
 
 ## 🗺 五个入口，随便挑一个
@@ -201,6 +207,12 @@
 
 一共 **66 篇**，按 8 个系列整理在 👉 **[写作索引页](https://awesome639.github.io/writing.html)**：可复算门禁逐条、交付总览逐项、治理文件逐条、README 逐节、竞赛代码逐目录、证据边界、writeup 配图逐张，外加 10 篇长文。每篇都带复算命令或证据路径；网关重试产生的一篇重复已关闭，索引里只收唯一的那份。
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/p1GUavUchL" width="100%" alt="一叠极薄的横向纸页层层压起，中偏右一列的页缘与接缝透出薄荷绿柔光">
+</p>
+
+六十六篇就是这摞纸：一层压一层，边缘薄到几乎看不见；亮起来的那一列，是这一年真写透的几篇。
+
 ---
 
 ## 🧠 Essay 系列（四篇）
@@ -214,7 +226,7 @@
 | 003 | [355 款游戏的验收闸门](https://awesome639.github.io/essay-gates.html) | 一个人怎么知道自己那三百多款游戏还是好的 |
 | 004 | [84 场报名，18 个名次](https://awesome639.github.io/essay-payoff.html) | 报名是投入，名次是产出：中间那段该怎么读 |
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（74 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（80 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
 ---
 
