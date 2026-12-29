@@ -25,7 +25,7 @@
 
 - 两份基准先拉回核 blobs：`essays.html` `c8bd0de9`（10918）、`docs/rounds/README.md` `486c8dfc`（15012），与台账一致。
 - `essays.html` 推后按 commit `739693f9` 拉回：11455 字节，`diff` 退出码 0（逐字节相同），blob `4cc8a577` 与回执一致。
-- `docs/rounds/README.md` 推后按 commit `e2f9b48a` 拉回：15238 字节，blob `ea1f3816` 与回执一致。
+- `docs/rounds/README.md` 推后按 commit `e2f9b48a` 拉回：15238 字节，blob `ea1f3816` 与回执一致（`raw/.../main` 当时仍回 15012，属 CDN 缓存滞后）。
 - 计数点：`essays.html` 的 twitter 项由四项变五项；该页 `UiEVL94LMM` 只出现 1 次；索引表体共四十三行。
 
 ## 生图清单
@@ -35,7 +35,7 @@
 | `UiEVL94LMM` | 一条细基线上立四根薄杆，倾角各不相同，四条细线交在同一个泛薄荷绿的刻度点 | `essays.html` 读法四条之后，图注写「顺序不是唯一的路，轴只有一根」 |
 | `RduyTkNjyT` | 同上构图的初版，线下方带四个字母 | 未落地：违「图内无字母」，仅存 `covers/` 备查 |
 
-本地 `covers/` 现 122 个文件（新增 `UiEVL94LMM.png` 1114166 字节、`RduyTkNjyT.png`）。短链是 30 天左右的签名票据，到期要替换。
+本地 `covers/` 现 123 个文件（新增 `UiEVL94LMM.png` 1114166 字节、`RduyTkNjyT.png` 1404734 字节）。短链是 30 天左右的签名票据，到期要替换。
 
 ## commit 表
 
