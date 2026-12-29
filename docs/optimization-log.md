@@ -404,9 +404,42 @@
 
 两张均已备份到本地 `covers/`
 
-## 图片底库（短链尾号，共 66 张）
+## Round 28 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W`
+**2026-12-29 · 4 个 commit · 生图 2 张 · 新开一页**
+
+**做了什么**
+
+1. **新页 `repos.html` 上线**（0 → 11659 bytes，`8aed5650`）：仓库地图。首屏一句「十三个公开仓，一仓一行」，导航九链（Repos 自标 `aria-current`），首屏图 `PyBTV3Z6yL`（十三片薄板立在一根细线上，一片透薄荷绿）；§01 一张十三行表（十三个公开仓，每行「仓库名 + 一句话」，按「最先想让人点哪个」排序）；§02「这张表怎么读」把十三行归成四类（交付 / 研究 / 写作与图件 / 站点与声明），内嵌图 `gTLsNt8lYr`（等轴测十三格档案格，一格透光）+ 图注；§03「三条只读约定」（业务代码不动 / 数字只从公开记录抄 / 图只热链不入库）。带 OG、canonical、favicon 与 `CollectionPage` JSON-LD。
+2. `sitemap.xml`（2021 → 2192 bytes，`40cbba15`）：加 `repos.html`，11 → **12 个 loc**，`lastmod` 2026-12-29。
+3. `index.html`（13657 → 13770 bytes，`b112f1cb`）：导航在 Map 后插入 `Repos`；`.latest` 整段改写为「新页上线」（顺手把轮次表数字从 25 更新到 28）；Elsewhere 首位放 `Repos · 仓库地图`。
+4. `map.html`（14064 → 14412 bytes，`8c475a84`）：h1「十二页，一句话一页」→「十三页，一句话一页」，`description` / `og:description` / §03 那句「页面到十二页之后」同步改成十三；§05 页面清单补 `repos.html` 一行；导航补 `Repos`；§06 标题与轮次表补第 28 行；顺手把第 26 行那句「首页十二页里最后一页」改成「首页页面卡里最后一页」（十二页口径已过时）。
+
+**为什么**
+
+待办池第 1 条挂了整整十轮。站点十三个页面讲的全是「我做了什么」，没有一页回答「这些仓在哪、哪一个是主线」；README 里那张仓库地图是给进了 GitHub 首页的人看的，站点上却没有对应的一页。这一轮把它补齐，同时把「十二页」这个口径一次性对齐——只加页不改口径，`map.html` 的 h1 会当场说谎。
+
+**复核**
+
+- 四份文件都按 **commit sha** 钉住 raw 拉回与本地副本 `diff`：repos / sitemap / index / map 全部**零差异**（11659 / 2192 / 13770 / 14412 bytes）。
+- `repos.html` 推前跑 `HTMLParser`：`err=[]`、`unclosed=[]`；`github.com/AWEsome639/` 出现 **13 处**、`<tr>` 14（1 表头 + 13 行）、`<img>` 2。
+- `map.html` 推前与线上旧版逐行 `difflib` 核对，差异只有预期的 8 处（三处「十三页」、导航一行、清单一行、轮次表一行、h2 一处、一处历史描述）。
+- 两张图的短链用 GET + 浏览器 UA 验证仍可 302 到签名 CDN；两张各只出现一处（均在新页）。
+
+**未完成（如实记）**
+
+`gallery.html` 的「Round 28」分组本轮没做：这一页 18KB 级、整篇重推成本高，留到下一轮与 `Repos` 导航补齐一起做。`stack` / `writing` / `projects` / `essays` / `404` 五页的导航也还没有 `Repos`。
+
+**生图 2 张**
+
+- `PyBTV3Z6yL` — 十三片极薄半透明竖板等距立在一根细水平线上，板面只留电蓝边线，从左数第九片边缘与底部透薄荷绿柔光（2048×1152）→ `repos.html` 首屏
+- `gTLsNt8lYr` — 俯视等轴测的十三格细线档案格沿斜线排开，其中一格内部透薄荷绿、有细光线从格口斜射而出（2048×1152）→ `repos.html` §02 内嵌图
+
+两张均已备份到本地 `covers/`（现共 68 张）
+
+## 图片底库（短链尾号，共 68 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -415,10 +448,11 @@
 
 ## 待办池（从高到低）
 
-1. 新建 `repos.html`：十三个公开仓一仓一行（封面 + 一句职责 + 链接），接进各页导航与 `sitemap.xml`——站点现在有「页面地图」，还没有「仓库地图」
-2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-3. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 23 轮 blocked）
-4. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
+1. `gallery.html` 补「Round 28」分组（`PyBTV3Z6yL` / `gTLsNt8lYr`），`<figure>` 63 → 65——存档页落后一轮就不再是存档
+2. `Repos` 接进剩下五页导航（`stack` / `writing` / `projects` / `essays` / `404` 的 nav 与页脚）；README 的「四个入口」是否扩成五个，一并定
+3. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 24 轮 blocked）
+5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
 
@@ -434,3 +468,4 @@
 - **定型**：push 完后用 commit sha 钉住的文件（raw 带 sha）拉下来与本地副本 `diff`，零差异（或差异全是故意新增）才算写完
 - **断线预案**：连接器不可用时先在本地备好文件并校验，恢复后原样推；不换渠道、不伪造 commit
 - **占位符禁令**：`create_or_update_file` 的 `content` 里绝不能出现 `@PLACEHOLDER` 之类占位串；R25、R27 两次坏提交都出在这里
+- **新页先定口径**：新增一页时，同一轮必须把散在各处的「N 页」口径（`map.html` h1 / description、`404.html` 页面数、README 入口表）一次对齐，否则页面自己互相打脸
