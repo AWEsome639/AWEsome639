@@ -232,7 +232,7 @@
 
 四篇是同一件事的四个切面：轴只有一根，转一下只换个角度；亮起来的那一片，是这一轮真正想通的那一面。
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（89 张，按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（91 张，按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
 ---
 
