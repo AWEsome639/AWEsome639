@@ -11,7 +11,7 @@
   <a href="https://awesome639.github.io/essays.html"><img src="https://img.shields.io/badge/Essays-4%20published-12D6C4?style=flat-square" alt="Essays"></a>
   <a href="https://awesome639.github.io/stack.html"><img src="https://img.shields.io/badge/Stack-4%20pipelines-3D6BFF?style=flat-square" alt="Stack"></a>
   <a href="https://awesome639.github.io/gallery.html"><img src="https://img.shields.io/badge/Gallery-visual%20archive-3D6BFF?style=flat-square" alt="Gallery"></a>
-  <a href="https://awesome639.github.io/map.html"><img src="https://img.shields.io/badge/Map-4%20entries-12D6C4?style=flat-square" alt="Map"></a>
+  <a href="https://awesome639.github.io/map.html"><img src="https://img.shields.io/badge/Map-13%20pages-12D6C4?style=flat-square" alt="Map"></a>
   <a href="https://www.linkedin.com/in/%E5%AD%90%E4%B9%90-%E7%8E%8B-576886451/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://www.kaggle.com/andrewoscar"><img src="https://img.shields.io/badge/Kaggle-andrewoscar-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle"></a>
   <a href="https://zindi.world/user/andrewoscar"><img src="https://img.shields.io/badge/Zindi-andrewoscar-FF6B00?style=flat-square" alt="Zindi"></a>
@@ -139,6 +139,12 @@
 - **Kaggle Learn**：**17 / 17 全部完成**
 - 技能认证合计 **121 张**（不含 Kaggle Learn）
 
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/TQUcrzVJt9" width="100%" alt="一面细线收纳架，几十片半透明薄片等距插在架上，其中三四片的下缘透出薄荷绿柔光">
+</p>
+
+一百多张证里，真正每天都在用的是最上面那三行；架子上亮着的几片，就是今年确实动手练过的那几门。
+
 ---
 
 ## 🔬 数据竞赛
@@ -173,8 +179,17 @@
 | 上过架的鸿蒙应用 | 1 个（v1.0 邀请测试；v2.0.1 已发布，v2.1.0 迭代中） |
 | 数据竞赛 | 84 项报名 · 18 项有名次 · 最好前 3.7%；Zindi 两次进前十（第 7/190、前 10/469） |
 | 最常待的地方 | 图书馆三楼靠窗 |
+| 每小时在跑的东西 | 这套主页与站点本身，一轮至少一个 commit |
 
 ---
+
+> 最后一行是真的：这条循环就挂在账号上，每轮都留痕。
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/OYdGLvwUi6" width="100%" alt="一块极薄的水平基板，板面是密密麻麻的细方格阵，其中十来格透出薄荷绿微光，亮度不一">
+</p>
+
+上面这些数其实就是这么来的：一整片格子里只有十来格亮着，亮的那些才是真的做过一遍的。
 
 ## ✍️ 写过的一些东西
 
@@ -199,7 +214,7 @@
 | 003 | [355 款游戏的验收闸门](https://awesome639.github.io/essay-gates.html) | 一个人怎么知道自己那三百多款游戏还是好的 |
 | 004 | [84 场报名，18 个名次](https://awesome639.github.io/essay-payoff.html) | 报名是投入，名次是产出：中间那段该怎么读 |
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（63 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（74 张，按轮次分组）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
 ---
 
