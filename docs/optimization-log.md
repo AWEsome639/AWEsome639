@@ -278,21 +278,53 @@
 
 两张均已备份到本地 `covers/`（现共 76 张）
 
-## 图片底库（短链尾号，共 76 张）
+## Round 33 · 2026-12-29
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr` `R5t5Vx1xxW` `7ySqgfuT6S` `U8LH9powUe` `I90gdcvDjz` `I8tY2lCGrF` `MhuLvdzyXa` `TQUcrzVJt9` `OYdGLvwUi6`
+**2026-12-29 · 3 个 commit · 生图 3 张 · 四篇 Essay 的导航一次接通**
+
+**做了什么**
+
+1. `essay-harness-cost.html` + `essay-gates.html`（9893 → 10536 / 9618 → 10250 bytes，`b5e43c89`）：两页 nav 从 5 链扩到 10 / 11 链（Home / Projects / Writing / Essays / Essay 001–004 互链 / Stack / Gallery / Map / Repos / GitHub），页脚补「十三个公开仓，一仓一行」；Essay 002 第「二、四个旋钮」节末补图 `VoqsTAGmyR`，Essay 003 第「四、数字要有出处」节末补图 `1OZB8S6Oc0`；顺手修两处写坏的标签——`<b>对评测过拟合。</h3>` 改回 `</b>`、表头 `<th>成本</td>` 改回 `</th>`（这两处从 Round 18 就挂着，`HTMLParser` 一直报一个多余的 `</h3>`，之前几轮都没人管）。
+2. `essay-payoff.html`（10022 → 10771 bytes，`d52e1408`）：nav 从 4 链扩到 12 链，「二、18 个名次是长尾」节末补图 `KVwhtNDXdR`，页脚补仓库入口。
+3. `essay-harness.html`（12181 → 12591 bytes，`57cdf470`）：nav 从 5 链扩到 13 链（保留原有的 `Issue #1` 与 `shihai-harness` 页脚行，没有拆掉旧入口），页脚补仓库入口。
+
+**为什么**
+
+待办池第 1 条就是它：`essays.html` 有 `Repos`，四篇正文里却是 0 处——从索引点进任何一篇，仓库地图、全站地图、Stack 三个入口同时消失，这是全站最后一块「只有一半路能走进去」的地方。四篇一起改，还顺手把四篇之间的互链铺平：以前每篇只链前一篇，读 Essay 001 的人找不到 002 之后的任何一篇。三张新图都落在正文节末而不是页首：这两页的页首已经有图，再堆一张会变成画廊；而「四个旋钮」「三层闸门」「长尾」这三个说法，本来就是一眼能看懂的图形。修那两处坏标签是同一个道理——页面里明明有个 `</h3>` 无处安放，之前的轮次都当没看见，这类小疮会一直在 `HTMLParser` 里闪。
+
+**复核**
+
+- 四份文件推后按**各自 commit sha** 拉回 raw 逐项数：`repos.html` 各 2 处；nav 链接数 harness 13 / cost 10 / gates 11 / payoff 12；`<figure>` harness 1 / cost 2 / gates 3 / payoff 2；`HTMLParser` 在四页均 `err=[]`、`unclosed=[]`（gates 页里那两条 `code` 报错是我自己检查脚本把 `<code>` 排除了行内标签造成的假阳性，页面本身正常）；`</h3>` 与 `<th>…</td>` 两处坏标签已为 0。
+- 线上 Pages 在重建窗口后逐个 GET：`essay-gates.html` 10250、`essay-payoff.html` 10771 直接 200；`essay-harness.html` / `essay-harness-cost.html` 首次命中 503（91 字节错误页），重试后 200。
+- 三张新图均 2048×1152，PNG 头校验通过（待本轮末尾统一备份进 `covers/`）。
+
+**未完成（如实记）**
+
+`gallery.html` 欠两轮：Round 32 的两张（`TQUcrzVJt9` / `OYdGLvwUi6`）与 Round 33 的三张（`VoqsTAGmyR` / `KVwhtNDXdR` / `1OZB8S6Oc0`），共 **5 张**待归档，`<figure>` 74 → 79。图库是 21KB 级整篇重推，和四篇 Essay 挤同一轮会超出单轮预算，下一轮单独做，并与 `index.html` 的 `.latest` 同轮改——不然首页又会写「74 张」。
+
+**生图 3 张**
+
+- `VoqsTAGmyR` — 一块极薄半透明水平面板悬在暗场，板面沿一条直线立着四枚极简细线旋钮（薄圆盘 + 一道极细刻度弧），从左数第四枚内部透薄荷绿柔光（2048×1152）→ `essay-harness-cost.html` §二
+- `KVwhtNDXdR` — 一条极细水平基准线横贯画面，线上密布上百枚极淡短刻线，右侧十来枚明显更高、顶端与边缘透薄荷绿、亮度不一（2048×1152）→ `essay-payoff.html` §二
+- `1OZB8S6Oc0` — 三层极薄半透明矩形框由外向内等距嵌套，每层只留一道极细电蓝框线，最内一层内壁透薄荷绿柔光（2048×1152）→ `essay-gates.html` §四
+
+三张均已备份到本地 `covers/`（现共 79 张）
+
+## 图片底库（短链尾号，共 79 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W` `PyBTV3Z6yL` `gTLsNt8lYr` `R5t5Vx1xxW` `7ySqgfuT6S` `U8LH9powUe` `I90gdcvDjz` `I8tY2lCGrF` `MhuLvdzyXa` `TQUcrzVJt9` `OYdGLvwUi6` `VoqsTAGmyR` `KVwhtNDXdR` `1OZB8S6Oc0`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
-> 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
+> 同图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
 
 ---
 
 ## 待办池（从高到低）
 
-1. 四篇 `essay-*.html` 的 nav 与页脚没有 `Repos`（`essays.html` 已补）：`Repos 铺满全站` 的最后一块，四页一起改一轮做完
+1. `gallery.html` 欠 Round 32 / Round 33 两组共 **5 张**（`<figure>` 74 → 79），必须与 `index.html` 的 `.latest` 同轮改，否则首页那句「74 张」当场过期
 2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
 3. `map.html` §05 页面清单 11 行里，四篇 Essay 只由 `essays.html` 一行代表；是否拆成逐页 15 行，待定
-4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 28 轮 blocked）
+4. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 29 轮 blocked）
 5. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
@@ -312,3 +344,4 @@
 - **新页先定口径**：新增一页时，同一轮必须把散在各处的「N 页」口径（`map.html` h1 / description、`404.html` 页面数、README 入口表）一次对齐，否则页面自己互相打脸
 - **台账拆分（2026-12-29 R31）**：Round 1–23 在 `docs/optimization-log-archive.md`，主台账只追加新轮次；两边都要能互相跳转
 - **新入口要数清页面（2026-12-29 R32）**：把新页接进导航时，按「正文页清单」逐个 grep `repos.html` 计数，别靠印象；R31 就漏了四篇 essay 页
+- **一组页面的导航要按组对表（2026-12-29 R33）**：四篇 Essay 是同一组，改 nav 时把四篇一起看，并把 001–004 之间的互链铺平；只改其中一篇，读的人在文章之间照样走不动
