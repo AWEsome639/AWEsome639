@@ -372,9 +372,41 @@
 
 两张均已备份到本地 `covers/`
 
-## 图片底库（短链尾号，共 64 张）
+## Round 27
 
-`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR`
+**2026-12-29 · 4 个有效 commit + 1 个误推提交 · 生图 2 张**
+
+**做了什么**
+
+1. `README.md`（14236 → 14463，`c965dcc7`）：🧰 会用 一节补一张工具槽位图 `5uw3J5k2pd`——此前这是 README 正文里最后一块没有配图的地方；顺手把 Essay 段的图库括注 61 改到 63。
+2. `stack.html`（10618 → 10977，`481d7e73`）：02 交付 一节后补门禁通道图 `oECSlVU40W`（二十来道细栏杆，只有一小段亮着），并把 `figure.inline figcaption` 的样式规则补齐——这一页此前只有通配的 `figcaption{}`，内嵌图注没有专属字号与内距，和 `writing.html` / `map.html` 不同构。
+3. `gallery.html`（17715 → 18346，`3b9c7033`）：新增 Round 27 组两张，`<figure>` 61 → **63**，`cnt` 同步 63。
+4. `map.html`（13632 → 14064，`4dc202b1`）：第 06 节轮次表补 26、27 两行——这张表是站内唯一按轮次记账的地方，落后就等于索引失修。
+
+**为什么**
+
+前两条补的是同一类缺口：正文写得清楚，但边上没有一张图让人三秒看出「这一节在讲什么形状的东西」。README 的「会用」是全篇最后一块空白；stack 的「交付」是四条流水线里唯一没配图的一条。第 3 条是存档跟上本轮。第 4 条让轮次表不再落后。
+
+**复核**
+
+- 四个文件都按 **commit sha** 钉住 raw 拉回，与本地副本 `diff` 全部**零差异**（14463 / 10977 / 18346 / 14064 bytes）。
+- 三个页面推前都跑了 `HTMLParser`：`err=[]`、`unclosed=[]`；`gallery.html` 推后 `<figure>` 63、`<img>` 63、`<figcaption>` 63、`<h2>` 18 四数一致。
+- 本轮未动任何已发布数字与外链；只新增图片、图注与样式。
+
+**手误（与 R25 同一类，再记一次）**
+
+第一次推 README 时 `content` 传成了占位符 `@PLACEHOLDER`，多出一个 12 字节的坏提交 `eb3504df`；紧接着用新 blob sha 重推真内容补上（`c965dcc7`）。GitHub 侧删不掉历史提交，只能留在台账里记账。规矩补一条：**`content` 必须是逐字正文，点提交前先自查一眼有没有占位符**。
+
+**生图 2 张**
+
+- `5uw3J5k2pd` — 等轴测薄基板上开一排工具槽位，槽里插着极简几何线稿工具（细直尺、圆规、圆环、方板、线团），其中一格透薄荷绿柔光（2048×1152）→ README「🧰 会用」
+- `oECSlVU40W` — 一条极长的门禁通道向纵深延伸，二十余道等距细栏杆，靠右一小段透薄荷绿（2048×1152）→ stack「02 交付」
+
+两张均已备份到本地 `covers/`
+
+## 图片底库（短链尾号，共 66 张）
+
+`zyWWJFkLji` `z8X42HNy7g` `JuZ9UkJ5Hr` `ZjuOrI2wKL` `JT3U2Ed3Bg` `duTqhcYADo` `wUiolFZis6` `C1esD1A2tU` `LZt0WXjYko` `xYYdE8pdOI` `XmdnY1gD9s` `PWK3Y1HMBZ` `n0mDD2uclM` `m0pDgGEAIY` `4rO2XyjXKV` `Bifnt82Lpm` `N8V2ox3JPF` `G1xUUb2byt` `a9kAVzuZ0M` `mwTO903sML` `wTuX2XeD63` `bOjJHRM4od` `kMVnUauTYR` `3cudxCqHi9` `bqPZnV0tvH` `2IbPEfJKUu` `MavLqkuol7` `SrzoVPv8Oz` `p6CyM8mGBB` `CK7S3KonNp` `t5TIJfuCx7` `WoW3RpWSap` `SredCHoAyA` `tBtrpKuUpb` `9HJOe734Z8` `ypcIrUoDYu` `ZlHqk2R0nA` `wDy05oN9De` `v0HWjkDTVc` `G9RlvyIN62` `VqGllf98Cu` `95NNdAsUNQ` `OSimqCTQWe` `j3t1MtGkxM` `UqCacxRvqP` `DducTCU4Yb` `RBWs9omT8i` `9bxIvAkZsE` `wKkC2Ccyb1` `kYh1F22DZ4` `R7KprIbJxZ` `DDpi75bOYj` `BAWFhuzVU8` `ANxJAVwBLj` `5V6rHTroVS` `RDpEFLXbj7` `sPJG9b6oEH` `Eyt6UVKUTq` `xdPvhr3XUt` `pf3ho43IlH` `HFddI65lom` `ejjJHxwAHc` `YIMkGKcRXC` `zywN9L4vuR` `5uw3J5k2pd` `oECSlVU40W`
 
 > 短链为短期签名票据，到期需替换；本地 `covers/<尾号>.png` 有全套备份。
 > 同张图不在两处重复使用（图库是存档页，收录已经用过的图，属于例外且只存在这一处）。
@@ -383,9 +415,9 @@
 
 ## 待办池（从高到低）
 
-1. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
-2. `stack.html` 的 `figure.inline` 缺 `figcaption` 规则，两张内嵌图都没有图注（可补样式，并把图注按 `writing.html` 同一口径写上）
-3. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 22 轮 blocked）
+1. 新建 `repos.html`：十三个公开仓一仓一行（封面 + 一句职责 + 链接），接进各页导航与 `sitemap.xml`——站点现在有「页面地图」，还没有「仓库地图」
+2. 各仓 README 徽章风格不统一（统一成 shields.io flat-square 同一套色板：`2C5BFF` / `12D6C4`）
+3. 私有仓 `cad2bim-final` 缺 description（**工具链做不到**，已连续 23 轮 blocked）
 4. 三个 `cad2bim-best*` / `-final` 私有仓内容重复，可合并归档（需仓库主人确认，用户未表态）
 
 ## 约束
@@ -401,3 +433,4 @@
 - 写完就复核：`</h3>`、`**` 这类残留格式标记也要检查；新页/大页先本地跑 HTMLParser，再推
 - **定型**：push 完后用 commit sha 钉住的文件（raw 带 sha）拉下来与本地副本 `diff`，零差异（或差异全是故意新增）才算写完
 - **断线预案**：连接器不可用时先在本地备好文件并校验，恢复后原样推；不换渠道、不伪造 commit
+- **占位符禁令**：`create_or_update_file` 的 `content` 里绝不能出现 `@PLACEHOLDER` 之类占位串；R25、R27 两次坏提交都出在这里
