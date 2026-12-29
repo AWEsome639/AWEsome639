@@ -5,6 +5,7 @@
 | 文件 | 前 | 后 | commit |
 | --- | --- | --- | --- |
 | `AWEsome639.github.io/colophon.html` | （无） | 11374 | `9c902c3a` |
+| `AWEsome639/docs/rounds/round-64.md` | （无） | 3029 | `f9107994` |
 
 新建一页 `colophon.html`——「这一站怎么长出来的」。站点已经十三个正文页，而它们共同依赖的那套规矩从没写过：为什么是这三种颜色、图守哪五条、一次推送怎么算对、台账为什么拆成一页一页。这页把五件事分开写，每一节配一张图（两图均本轮新出）。
 
@@ -32,5 +33,9 @@
 ## 待办池（变动）
 
 - 新开出：① `sitemap.xml` 还未收录 `colophon.html`（现 13 个 `<loc>`）；② `404.html` 的 `ul.pages` 还是十三行；③ 其余页面的 `nav` 里还没有指向这一页的链接（改它们各自要整篇重推，安排在接下来两三轮）；④ 首页 `.latest` 可以换到本轮。
-- 仍在：`docs/rounds/README.md` 索引（本轮已补 62、63 两行、份数改二十八，见下一轮记录)；`map.html` 与 `writing.html` 的 `twitter:title`；主台账 R36–R64 未写入、底库仍写 83（实际 105 已在 gallery）；归档第一步（L7–L248、24155 字节）；README「🕒 每一小时」文案与实际间隔不符。
+- 仍在：`docs/rounds/README.md` 索引仍停在 61 行（62、63、64 三行未补，份数仍写二十六）；`map.html` 与 `writing.html` 的 `twitter:title`；主台账 R36–R64 未写入、底库仍写 83（实际 105 已在 gallery）；归档第一步（L7–L248、24155 字节）；README「🕒 每一小时」文案与实际间隔不符。
 - blocked：私有仓 `cad2bim-final` 缺 description（MCP 无此接口，连续 49+ 轮）。
+
+## 下一轮
+
+先把 `sitemap.xml` 收进这一页（现 13 个 `<loc>` → 14），再考虑在 `map.html` 的页面清单加一行、以及把索引一次补到 64 行。
