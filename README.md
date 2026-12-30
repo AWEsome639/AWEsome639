@@ -79,7 +79,7 @@
   <img src="https://aka.doubaocdn.com/s/R5t5Vx1xxW" width="100%" alt="一块薄托盘上开着五道平行的窄口，其中一道的内壁透出薄荷绿的光">
 </p>
 
-<p align="center"><i>想看此刻在做什么，直接翻 <b><a href="https://awesome639.github.io/now.html">Now</a></b>：四件在动的事、最近三轮、还欠着的三条。</i></p>
+<p align="center"><i>想看此刻在做什么，直接翻 <b><a href="https://awesome639.github.io/now.html">Now</a></b>：四件在动的事、最近四轮、还欠着的三条。</i></p>
 
 ## 🔨 正在做
 
@@ -215,7 +215,7 @@
   <img src="https://aka.doubaocdn.com/s/p1GUavUchL" width="100%" alt="一叠极薄的横向纸页层层压起，中偏右一列的页缘与接缝透出薄荷绿柔光">
 </p>
 
-六十六篇就是这摞纸：一层压一层，边缘薄到几乎看不见；亮起来的那一列，是这一年真写透的几篇。
+六十六篇就是这摧纸：一层压一层，边缘薄到几乎看不见；亮起来的那一列，是这一年真写透的几篇。
 
 ---
 
@@ -234,7 +234,7 @@
   <img src="https://aka.doubaocdn.com/s/LQIJKmwUB0" width="100%" alt="Four thin translucent vanes opening around one shared hairline axis, one vane's inner edge lit with a soft mint glow">
 </p>
 
-四篇是同一件事的四个切面：轴只有一根，转一下只换个角度；亮起来的那一片，是这一轮真正想通的那一面。
+四篇是同一件事的四个切面：轴只有一根，转一下只换个角度；亮着的那一片，是这一轮真正想通的那一面。
 
 全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（105 张，按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
@@ -249,7 +249,7 @@
 - 每次至少一个 commit，不写「巡检通过」这类空话
 - 推完按 commit 短链将原文拉回来 `diff`，零差异才算写完
 - 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)；第 36 轮起另有一份 [分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)
-- 到 Round 110 为止已经跑了一百一十轮，一轮至少一条 commit，没有一轮只做巡检
+- 到 Round 113 为止已经跑了一百一十三轮，一轮至少一条 commit，没有一轮只做巡检
 
 <img src="https://aka.doubaocdn.com/s/NDQKEPbRLG" alt="Three hair-thin electric-blue lines meeting to form a right-angled closed loop, one small glass cube resting at a corner and glowing mint inside" width="100%">
 
@@ -258,6 +258,8 @@
 <img src="https://aka.doubaocdn.com/s/P7tt8VwSjL" alt="A hairline electric-blue circle with one small node resting at its rightmost point, its edge glowing mint" width="100%">
 
 <img src="https://aka.doubaocdn.com/s/FEOU2cnJFF" alt="A hair-thin electric-blue line passing horizontally through the centre of a very thin translucent glass disc, one short stretch of its rim glowing mint" width="100%">
+
+<img src="https://aka.doubaocdn.com/s/J6Rlu3gFnJ" alt="One hairline electric-blue horizontal line crossing a very short mint vertical line, and at the crossing point a tiny glass cube pierced by light, its glow spreading softly into the dark" width="100%">
 
 ---
 
