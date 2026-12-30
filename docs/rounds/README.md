@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 98，共六十三份。
+Round 36 到 Round 100，共六十五份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -83,10 +83,12 @@ Round 36 到 Round 98，共六十三份。
 | 96 | 2026-12-30 | [round-96.md](round-96.md) | `now.html` 换 92–95、两条 blocked 再后推、欠账段与新节各落一图（8871 → 9804）；`sitemap.xml` 补三图并清掉 map 块上一轮尾账（9049 → 9795） |
 | 97 | 2026-12-30 | [round-97.md](round-97.md) | 这一页自己补自己：表体一次补 92–96 五行、份数写六十一、图注与合并计划同步（18467 → 19942），构造时踩到 `<p>` 嵌套，推送前重构；页首落一图 `jUAK2FN8zO` |
 | 98 | 2026-12-30 | [round-98.md](round-98.md) | `now.html` 最近四轮换 94–97、份数六十一、两条 blocked 各后推一格、段后落一图（9804 → 10166）；`sitemap.xml` now 块补图（9795 → 10031），首推一处等长漂字同轮收正 |
+| 99 | 2026-12-30 | [round-99.md](round-99.md) | 本索引一次补 97、98 两行、份数改六十三、表区末尾落 `AGPC2jS2sc`；主页 README 每一刻钟段换到 `NDQKEPbRLG`（17907 → 18224），首推三处旧行漂字同篇重推收正 |
+| 100 | 2026-12-30 | [round-100.md](round-100.md) | `now.html` 最近四轮换 95–98、份数六十三、两条 blocked 各后推一格、段末落 `2ErcPU3v5X`（10166 → 10641）；`sitemap.xml` now 块补该图（10031 → 10289） |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
-<p align="center"><i>六十三根竖线，最右七根是最近几轮补上的七行；右边还留着空位。</i></p>
+<p align="center"><i>六十五根竖线，最右九根是最近几轮补上的九行；右边还留着空位。</i></p>
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jUAK2FN8zO" alt="Dozens of thin upright glass slats on a hair-thin baseline, the rightmost five noticeably taller with mint-tinted tips" width="880"></p>
 
@@ -95,6 +97,10 @@ Round 36 到 Round 98，共六十三份。
 <p align="center"><img src="https://aka.doubaocdn.com/s/AGPC2jS2sc" alt="Two thin parallel baselines, the upper densely lined with hair-thin translucent glass slats, the lower carrying only two narrow plates at the far right, one mint one electric blue" width="880"></p>
 
 <p align="center"><i>上排已密得插不进，下排只在最右并立两片——这一轮补的两行，正好是那两片。</i></p>
+
+<p align="center"><img src="https://aka.doubaocdn.com/s/RzTg2Ul9Wz" alt="A row of hair-thin translucent glass slats standing on a very thin base plate, one slot deliberately left empty at the right end, two narrower plates pressed almost together beside it with mint light in the seam" width="880"></p>
+
+<p align="center"><i>空位旁边并立两片，缝里透出薄荷绿——九十八之后的两行，就这样贴着排了进去。外链为 30 天签名票据，到期需替换。</i></p>
 
 ## 每份文件固定写五段
 
@@ -136,7 +142,7 @@ Round 36 到 Round 98，共六十三份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-98.md`（六十三份）并进主台账
+3. 再将 `round-36.md` 至 `round-100.md`（六十五份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
