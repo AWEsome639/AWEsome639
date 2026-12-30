@@ -34,7 +34,7 @@
 
 - **已清**：表体止于 121；份数八十六；合并第三步停在 `round-121.md`；底库注 195；「第 77 行缺前半句」（核实为不成立）。
 - **下一轮**：将末张图 alt 里的 `base line` 改回 `baseline`（可随本页任何改动捎带）。
-- **还欠**：`gallery.html` 的 figure 数停在 105，与 `covers/` 的 251 差得远。
+- **还欠**：`gallery.html` 的 figure 数停在 105，和 `covers/` 的 251 差得远。
 - **blocked**：主台账 41KB；归档只到 R23；`writing.html`；`cad2bim-final` 缺 description。
 
 ## commit 表
