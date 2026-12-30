@@ -41,7 +41,7 @@ R185 待办池首项写的就是这两页：「`essay-gates.html` 缺 Essay 004�
 5. `map.html §06` 轮次表停在 147 行，差 148–186 共 39 轮；45.8KB 超单次内联预算，blocked 第 39 轮。
 6. `oj-solutions`、`tianchi-sql-camp-notes`、`underwater-writeup`、`nfl-bdb-2027-university-track` 四仓仍无承载 issue；`issue_write` create 只弹客户端表单，需在客户端点 Submit。
 7. `writing.html` 头部仍需 `gh` 后台登录，blocked 连续八十一轮。
-8. 私有仓 `cadbim-final` 缺 description，blocked 连续一百三十七轮。
+8. 私有仓 `cad2bim-final` 缺 description，blocked 连续一百三十七轮。
 
 ## 本轮 commit
 
