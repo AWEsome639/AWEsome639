@@ -38,7 +38,7 @@ dsc 那个仓讲的是「分数从哪来」，但没讲「一场比赛怎么才�
 
 - **已清**：sitemap essays 块欠 `3a6UVDEHyR` 这一项。
 - **新账**：站点仓 `README.md` 的「sixty-seven images」该改 sixty-eight，下一轮顺手。
-- **还欠**：`map.html` 十六页改造（h1、页面清单补 onemore、轮次表补 118–144、两张图注改口、`N1QOvytcVJ` 待落地），徽章 `Map-15 pages` 与主页五入口表口径等它落地后一起改。
+- **还欠**：`map.html` 十六页改造（h1、页面清单补 onemore、轮次表补 118–144、两张图注改口、`N1QOvytcVJ` 待落地），徽章 `Map-15 pages` 和主页五入口表口径等它落地后一起改。
 - **还欠**：`docs/rounds/README.md` 第 77 行前半句、表体 122–144 行、份数改写。
 - **blocked**：主台账 41KB（无局部 patch）；归档只到 R23；`writing.html`（需 gh 登录）；`cad2bim-final` 缺 description。
 
