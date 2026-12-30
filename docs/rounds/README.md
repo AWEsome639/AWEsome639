@@ -59,7 +59,7 @@ Round 36 到 Round 105，共七十份。
 | 72 | 2026-12-29 | [round-72.md](round-72.md) | `projects.html` 末节落 `cbu1TRv0qP`（16649 → 17080）；一次 31 字节占位稿事故，换来约定 20 |
 | 73 | 2026-12-29 | [round-73.md](round-73.md) | `essays.html` 接出 Colophon、队列后落 `lbSit80svP`（10458 → 10918） |
 | 74 | 2026-12-29 | [round-74.md](round-74.md) | `gallery.html` 接出 Colophon，含一次 2440 字节残页事故与复原；本索引补 70–73 四行、立约定 20（12811 → 14084） |
-| 75 | 2026-12-30 | [round-75.md](round-75.md) | 四篇 essay 内页的 nav 接上 Colophon，payoff 与 harness-cost 各落一张新图；gates 因将原文「把」写成「将」连推三次才逐字节对齐 |
+| 75 | 2026-12-30 | [round-75.md](round-75.md) | 四篇 essay 内页的 nav 接上 Colophon，payoff 与 harness-cost 各落一张新图；gates 因把原文「把」写成「将」连推三次才逐字节对齐 |
 | 76 | 2026-12-30 | [round-76.md](round-76.md) | 最后一篇 `essay-harness.html` 接上 Colophon 并落 `9pDZfPz3AY`；`colophon.html` §04 计数收到三十九份、落 `kmMQTI0NF8`；本索引补第 75 行（14277 → 14488） |
 | 77 | 2026-12-30 | [round-77.md](round-77.md) | `map.html` 轮次表补 69–76 八行、footer 补 Colophon、落 `Erw37U4wVG`（26624 → 28266）；主页 README 收平「一刻钟」与十四页、落 `glnVDRwzkl`（17400 → 17571）；sitemap 补两张配图（5683 → 6111） |
 | 78 | 2026-12-30 | [round-78.md](round-78.md) | `essays.html` 补 `twitter:image:alt`，读法四条后落「四杆共线」图（10918 → 11455）；一次 22 字节残页当场整页复原；本轮另补本文第 78 行 |
@@ -147,7 +147,7 @@ Round 36 到 Round 105，共七十份。
 18. 含百分号编码（`%E5%AD%90` 之类）或长串参数的 URL 一律从基准稿整段复制，不手打；这类错字往往等长，`size` 查不出来，只能按 commit 拉回逐字节 `diff`。（Round 68 LinkedIn 一处「子」被打成「孩」）
 19. 重推旧文时，「把」「将」一类同义字一律按基准稿原字不动，只有新写的句子才按自己的用字习惯；旧句里的「这」尤其容易脱字。（Round 69 colophon 三处把→将、一处脱「这」，多花两个复原 commit）
 20. `content` 必须是准备推送的最终全文，整篇内联，不许填占位符、文件路径或省略段；页面类文件宁可拆成两轮也别省。
-（Round 72 因此将 `projects.html` 写成 31 字节残页；Round 74 在同一坑上又跌一次，`gallery.html` 只剩 2440 字节，二十秒后整页补回）
+（Round 72 因此把 `projects.html` 写成 31 字节残页；Round 74 在同一坑上又跌一次，`gallery.html` 只剩 2440 字节，二十秒后整页补回）
 
 ## 主台账的合并计划（待执行）
 
