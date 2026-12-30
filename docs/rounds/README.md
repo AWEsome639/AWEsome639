@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 105，共七十份。
+Round 36 到 Round 107，共七十二份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -90,10 +90,12 @@ Round 36 到 Round 105，共七十份。
 | 103 | 2026-12-30 | [round-103.md](round-103.md) | `map.html` 轮次表补 95–101 七行、轴图图注改「最新七行」、第六节末接 `H7DxJKNnxM`（32563 → 34280），回拉 MAP-IDENTICAL；`sitemap.xml` 补三图（10289 → 11079） |
 | 104 | 2026-12-30 | [round-104.md](round-104.md) | 本索引补 101–103 三行、份数改六十八、表区末尾落 `K7b5lZUC9i`；主页 README 每一刻钟段改「一百零三轮」（18222 → 18228），两篇长文回执 blob 与本地逐位相同 |
 | 105 | 2026-12-30 | [round-105.md](round-105.md) | `now.html` 最近四轮换 101–104、份数六十八、两条 blocked 各后推三格、段末落 `EU7TgqzPN8`（11556 → 12015）；`map.html` 轮次表补 102–104 三行、第六节末接 `P3eUR6hPup`（34280 → 35336），两篇回拉均 IDENTICAL |
+| 106 | 2026-12-30 | [round-106.md](round-106.md) | `sitemap.xml` 还清 104、105 两图（11079 → 11591），本索引补 104、105 两行、份数改七十、表区末尾落 `HihVoKmQ1J`；首推两处「把→将」等长漂字，同轮复原 |
+| 107 | 2026-12-30 | [round-107.md](round-107.md) | 主页每一刻钟计数推到一百零六（18228），`now.html` 换 103–106 与份数七十（12015 → 12421），sitemap 收 `Ht54gY1biG`（11591 → 11835），三篇回拉均 IDENTICAL |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
-<p align="center"><i>七十根竖线，最右十四根是最近几轮补上的十四行；右边还留着空位。</i></p>
+<p align="center"><i>七十二根竖线，最右十六根是最近几轮补上的十六行；右边还留着空位。</i></p>
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jUAK2FN8zO" alt="Dozens of thin upright glass slats on a hair-thin baseline, the rightmost five noticeably taller with mint-tinted tips" width="880"></p>
 
@@ -114,6 +116,10 @@ Round 36 到 Round 105，共七十份。
 <p align="center"><img src="https://aka.doubaocdn.com/s/HihVoKmQ1J" alt="A hair-thin horizontal baseline crowded with fine ticks, three taller thin strokes added at the right end each tipped with a tiny mint dot, one long electric-blue arc sloping down to the last of them" width="880"></p>
 
 <p align="center"><i>最右三道新刻比别的高一点，一条长弧自上方落下来，正停在最后一道上——一百零四、一百零五两行，就是那三道。外链为 30 天签名票据，到期需替换。</i></p>
+
+<p align="center"><img src="https://aka.doubaocdn.com/s/h8Jk9yVKnd" alt="A hairline baseline carrying dozens of thin translucent glass slats standing in a row and rising toward the right, the last handful taller and lit mint, one thin electric-blue beam raking across them" width="880"></p>
+
+<p align="center"><i>同一排竖片又长高了几片，最右那几片还透着薄荷绿——一百零六、一百零七两行就长在那儿。外链为 30 天签名票据，到期需替换。</i></p>
 
 ## 每份文件固定写五段
 
@@ -155,7 +161,7 @@ Round 36 到 Round 105，共七十份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-105.md`（七十份）并进主台账
+3. 再将 `round-36.md` 至 `round-107.md`（七十二份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
