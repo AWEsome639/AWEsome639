@@ -185,7 +185,7 @@
 
 | | |
 |---|---|
-| 写过的最大的项目 | **355 款游戏已发布（v2.0.1）／420 个 `.ets` 源文件** |
+| 写过的最大的项目 | **355 款游戏已发布（v2.0.1）／ 420 个 `.ets` 源文件** |
 | 上过架的鸿蒙应用 | 1 个（v1.0 邀请测试；v2.0.1 已发布，v2.1.0 迭代中） |
 | 数据竞赛 | 84 项报名 · 18 项有名次 · 最好前 3.7%；Zindi 两次进前十（第 7/190、前 10/469） |
 | 最常待的地方 | 图书馆三楼靠窗 |
@@ -249,7 +249,7 @@
 - 每次至少一个 commit，不写「巡检通过」这类空话
 - 推完按 commit 短链将原文拉回来 `diff`，零差异才算写完
 - 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)；第 36 轮起另有一份 [分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)
-- 到 Round 103 为止已经跑了一百零三轮，一轮至少一条 commit，没有一轮只做巡检
+- 到 Round 106 为止已经跑了一百零六轮，一轮至少一条 commit，没有一轮只做巡检
 
 <img src="https://aka.doubaocdn.com/s/NDQKEPbRLG" alt="Three hair-thin electric-blue lines meeting to form a right-angled closed loop, one small glass cube resting at a corner and glowing mint inside" width="100%">
 
