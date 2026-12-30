@@ -40,6 +40,7 @@
 | 183 | `essay-harness-cost.html`、`essay-payoff.html` | 前者新开第六节「便宜一个数量级在什么情况下不成立」三种反向情形；后者新开第五节「这四个数怎么自己核一遍」（84=72+6+1+3+1+1、84−18=66、7÷190≈3.7%）；两页 nav 补 Now、JSON-LD 补 dateModified；首笔内容未送达成空提交，同参数重推落地 | 11,853 → 13,343 · `17bc374`；12,670 → 14,370 · `d4260d9`（空提交 `b4c12be`） |
 | 184 | `essay-harness.html`、`docs/reading-map.md` | 前者 nav 补 Now 并新开「这个类比什么时候别用」（能用 / 别用 / 只用前半句三行表）；后者追平 R183 两页、同步本行、重写「只有一页不进 nav」那句；首笔三处形近字等长替换，下一笔订正 | 13,909 → 15,628 · `9afc90d`（错件 `5b843da`）；16,253 → 18,239 · `8a6ab247` |
 | 185 | `essay-harness.html`、`essay-harness-cost.html` | 前者 nav 补 One More；后者 nav 补 One More 与 Essay 003/004、Colophon 与 Now 换到同序、页尾点名系列另两篇；两页内联时共 11 处「把」落成「将」（等长，逐页 diff 才见） | 15,628 → 15,668 · `52ae49c`；13,343 → 13,723 · `8f2cf6f` |
+| 186 | `essay-gates.html`、`essay-payoff.html` | 前者 nav 补 Essay 004、页尾点名另三篇、JSON-LD 挂 `isPartOf`；后者 nav 补 One More、Colophon/Now 换位、页尾点名另三篇、同挂 `isPartOf`；004 六处「把」落「将」，003 系列句初稿误带两个「把」改回 | 13,325 → 13,949 · `fbe1b39`；14,370 → 14,907 · `1dd456b` |
 
 ## 维护口径
 
