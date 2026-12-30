@@ -11,7 +11,7 @@
   <a href="https://awesome639.github.io/essays.html"><img src="https://img.shields.io/badge/Essays-4%20published-12D6C4?style=flat-square" alt="Essays"></a>
   <a href="https://awesome639.github.io/stack.html"><img src="https://img.shields.io/badge/Stack-4%20pipelines-3D6BFF?style=flat-square" alt="Stack"></a>
   <a href="https://awesome639.github.io/gallery.html"><img src="https://img.shields.io/badge/Gallery-visual%20archive-3D6BFF?style=flat-square" alt="Gallery"></a>
-  <a href="https://awesome639.github.io/map.html"><img src="https://img.shields.io/badge/Map-15%20pages-12D6C4?style=flat-square" alt="Map"></a>
+  <a href="https://awesome639.github.io/map.html"><img src="https://img.shields.io/badge/Map-16%20pages-12D6C4?style=flat-square" alt="Map"></a>
   <a href="https://awesome639.github.io/now.html"><img src="https://img.shields.io/badge/Now-in%20motion-12D6C4?style=flat-square" alt="Now"></a>
   <a href="https://awesome639.github.io/repos.html"><img src="https://img.shields.io/badge/Repos-13%20public-3D6BFF?style=flat-square" alt="Repos"></a>
   <a href="https://www.linkedin.com/in/%E5%AD%90%E4%B9%90-%E7%8E%8B-576886451/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
@@ -71,7 +71,7 @@
 |---|---|
 | 第一次来，先看个大概 | **[首页](https://awesome639.github.io/)** —— 一句话定位、四件正在做的事、六个数、最近一篇 |
 | 想先弄清有哪些仓、哪个是主线 | **[Repos · 仓库地图](https://awesome639.github.io/repos.html)** —— 十三个公开仓一仓一行，按「最先想让人点哪个」排，另附四类读法与三条只读约定 |
-| 将全站一次看全 | **[Map · 全站地图](https://awesome639.github.io/map.html)** —— 十五页排成一张清单，一页一句话；另附一节「这十五页是怎么长出来的」 |
+| 将全站一次看全 | **[Map · 全站地图](https://awesome639.github.io/map.html)** —— 十六页排成一张清单，一页一句话；另附一节「这十六页是怎么长出来的」 |
 | 只想看配图 | **[Gallery · 视觉存档](https://awesome639.github.io/gallery.html)** —— 每一轮生成的封面，按轮次存档 |
 | 想看做事的方法 | **[Stack · 工具与技术栈](https://awesome639.github.io/stack.html)** —— 四条流水线，每条一个验收点 |
 
@@ -236,7 +236,7 @@
 
 四篇是同一件事的四个切面：轴只有一根，转一下只换个角度；亮起来的那一片，是这一轮真正想通的那一面。
 
-全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（105 张，按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
+全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
 ---
 
@@ -249,8 +249,8 @@
 - 每次至少一个 commit，不写「巡检通过」这类空话
 - 推完按 commit 短链将原文拉回来 `diff`，零差异才算写完
 - 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)；第 36 轮起另有一份 [分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)
-- 每轮的配图都存了一份本地底库（现 218 张），页面里只热链短链，30 天签票到期会换
-- 到 Round 136 为止已经跑了一百三十六轮，一轮至少一条 commit，没有一轮只做巡检
+- 每轮的配图都存了一份本地底库（现 251 张），页面里只热链短链，30 天签票到期会换
+- 到 Round 152 为止已经跑了一百五十二轮，一轮至少一条 commit，没有一轮只做巡检
 - 页数、轮次、底库三样计数各只有一个出处：站点页数看首页的导航条，轮次看[分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)，底库看本地 `covers/` 的目录数；三处对不上时，先照线上页面改齐文案，再补台账
 
 <p align="center">
