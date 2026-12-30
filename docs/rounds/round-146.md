@@ -12,7 +12,7 @@
 |---|---|---|---|
 | 站点仓 `README.md` | 5697 | 6749 | `67c08534` |
 
-两件事：将 `sitemap.xml` 那段里手写的「sixty-seven images at the last count」改成 sixty-eight（上一轮 sitemap 已收进 `3a6UVDEHyR`，全站 68 图）；在 sitemap 段个「Regenerating the writing index」之间新开一节 `## Where a change lands`，四条顺序写清一次改动要穿过哪四个地方（页面本体 / sitemap 的 `image:loc` / 这段手写计数 / `covers/` 和 `docs/rounds/`），节末配一张新图。
+两件事：将 `sitemap.xml` 那段里手写的「sixty-seven images at the last count」改成 sixty-eight（上一轮 sitemap 已收进 `3a6UVDEHyR`，全站 68 图）；在 sitemap 段和「Regenerating the writing index」之间新开一节 `## Where a change lands`，四条顺序写清一次改动要穿过哪四个地方（页面本体 / sitemap 的 `image:loc` / 这段手写计数 / `covers/` 和 `docs/rounds/`），节末配一张新图。
 
 另：本轮开头先将 `round-145.md` 里自己新写的一处「与」订正为「和」（`1de6029b`，字节数仍 3145）。
 
