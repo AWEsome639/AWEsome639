@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 111，共七十五份。
+Round 36 到 Round 114，共七十八份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -96,10 +96,13 @@ Round 36 到 Round 111，共七十五份。
 | 109 | 2026-12-30 | [round-109.md](round-109.md) | 主页每一刻钟计数推到一百零八（18228 → 18405），`now.html` 换 105–108 与份数七十三（12421 → 12927），`round-109.md` 自己那行短 SHA 先写成误值、同轮订正为 `6e6c0f77` |
 | 110 | 2026-12-30 | [round-110.md](round-110.md) | `sitemap.xml` 补 `UE6G2YKxoG`（12109 → 12344），本索引补 108、109 两行、份数改七十三、表区末尾落 `SAusKJ4hXm`，回拉 SITEMAP-IDENTICAL；`round-110.md` 里「趁」连错两次，三推才收正 |
 | 111 | 2026-12-30 | [round-111.md](round-111.md) | 主页每一刻钟计数推到一百一十（18405 → 18628），`now.html` 换 107–110 与份数七十五（12927 → 13512），`sitemap.xml` 补 `Ug5jYFAb7j`（12344 → 12594），三篇回拉均 IDENTICAL |
+| 112 | 2026-12-30 | [round-112.md](round-112.md) | 本索引补 110、111 两行、份数改七十五、表区末尾落 `MR1W2f3GEZ`（26255 → 27752）；`round-112.md` 首推多一「约」、删后收正 |
+| 113 | 2026-12-30 | [round-113.md](round-113.md) | `map.html` 轮次表补 108–112 五行、轴图图注改「最新十八行」、第六节末接 `qnhBCnCA4f`（36549 → 38644），`sitemap.xml` 补 `KrDtSdnKls`（12594 → 13175），两篇回拉均 IDENTICAL |
+| 114 | 2026-12-30 | [round-114.md](round-114.md) | `now.html` 换 109–112、份数七十七、两条 blocked 各后推一轮、段末落 `JPzDpfxPlc`（13512 → 13955）；主页 README 计数一百一十三并落 `J6Rlu3gFnJ`（18628 → 18888），两篇一逐位相同、一仅余末尾换行 |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
-<p align="center"><i>七十五根竖线，最右十九根是最近几轮补上的十九行；右边还留着空位。</i></p>
+<p align="center"><i>七十八根竖线，最右二十二根是最近几轮补上的二十二行；右边还留着空位。</i></p>
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jUAK2FN8zO" alt="Dozens of thin upright glass slats on a hair-thin baseline, the rightmost five noticeably taller with mint-tinted tips" width="880"></p>
 
@@ -132,6 +135,10 @@ Round 36 到 Round 111，共七十五份。
 <p align="center"><img src="https://aka.doubaocdn.com/s/MR1W2f3GEZ" alt="A hair-thin electric-blue line holding a row of paper-thin translucent glass discs that grow taller toward the right, the last two tilted a little and offset from each other, their rims glowing mint" width="880"></p>
 
 <p align="center"><i>圆片一路长高，最右两片微微抬起、彼此错开——一百一十、一百一十一两行就那样错着站好。外链为 30 天签名票据，到期需替换。</i></p>
+
+<p align="center"><img src="https://aka.doubaocdn.com/s/54UEmcO17Q" alt="A hair-thin electric-blue baseline carrying a dense row of translucent glass slats rising toward the right, three taller thinner plates standing together at the far right with mint light at their tips, one pale diagonal beam skimming across" width="880"></p>
+
+<p align="center"><i>最右三片又高又薄，三根细线正好落在它们脚下——一百一十二、一百一十三、一百一十四，一次补齐。外链为 30 天签名票据，到期需替换。</i></p>
 
 ## 每份文件固定写五段
 
@@ -173,7 +180,7 @@ Round 36 到 Round 111，共七十五份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-111.md`（七十五份）并进主台账
+3. 再将 `round-36.md` 至 `round-114.md`（七十八份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
@@ -189,4 +196,8 @@ Round 60 开工时量过第 1 步的实际成本：R24–R31 那一段就有 241
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/oPp2oeqhku" alt="A very thin translucent glass tray packed with tiny upright slats, two brighter thinner ones slipping into the right end, their edges lit mint" width="880"></p>
 
-<p align="center"><i>七十五份排在一起，右端刚插进去的两片更亮一点——一百一十、一百一十一，就是新塞进托盘的那两片。外链为 30 天签名票据，到期需替换。</i></p>
+<p align="center"><i>七十八份排在一起，右端刚插进去的三片更亮一点——一百一十二、一百一十三、一百一十四，就是新塞进托盘的那三片。外链为 30 天签名票据，到期需替换。</i></p>
+
+<p align="center"><img src="https://aka.doubaocdn.com/s/FdklENwNHg" alt="A very thin translucent glass tray packed with tiny upright slats, a short gap left at the right end where three brighter thinner plates stand together, their edges lit mint under a pale volumetric beam" width="880"></p>
+
+<p align="center"><i>托盘快排满，右端那三片刚插进去——一百一十二到一百一十四，从此这一行也有了自己的位置。外链为 30 天签名票据，到期需替换。</i></p>
