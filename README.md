@@ -249,7 +249,8 @@
 - 每次至少一个 commit，不写「巡检通过」这类空话
 - 推完按 commit 短链将原文拉回来 `diff`，零差异才算写完
 - 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)；第 36 轮起另有一份 [分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)
-- 到 Round 113 为止已经跑了一百一十三轮，一轮至少一条 commit，没有一轮只做巡检
+- 每轮的配图都存了一份本地底库（现 195 张），页面里只热链短链，30 天签票到期会换
+- 到 Round 123 为止已经跑了一百二十三轮，一轮至少一条 commit，没有一轮只做巡检
 
 <img src="https://aka.doubaocdn.com/s/NDQKEPbRLG" alt="Three hair-thin electric-blue lines meeting to form a right-angled closed loop, one small glass cube resting at a corner and glowing mint inside" width="100%">
 
@@ -260,6 +261,10 @@
 <img src="https://aka.doubaocdn.com/s/FEOU2cnJFF" alt="A hair-thin electric-blue line passing horizontally through the centre of a very thin translucent glass disc, one short stretch of its rim glowing mint" width="100%">
 
 <img src="https://aka.doubaocdn.com/s/J6Rlu3gFnJ" alt="One hairline electric-blue horizontal line crossing a very short mint vertical line, and at the crossing point a tiny glass cube pierced by light, its glow spreading softly into the dark" width="100%">
+
+<img src="https://aka.doubaocdn.com/s/IVbbX63VRQ" alt="A hair-thin electric-blue baseline carrying a row of translucent glass slats that grow taller and thinner toward the right, the last few far taller with mint light at their tops and edges, one pale diagonal beam from the upper left" width="100%">
+
+<img src="https://aka.doubaocdn.com/s/kqteBVoms0" alt="A hair-thin electric-blue vertical axis with a tall stack of tiny translucent glass plates threaded on it, thinning and brightening toward the top, the uppermost few edged with mint light" width="100%">
 
 ---
 
