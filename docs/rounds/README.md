@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 103，共六十八份。
+Round 36 到 Round 105，共七十份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Round 36 到 Round 103，共六十八份。
 | 72 | 2026-12-29 | [round-72.md](round-72.md) | `projects.html` 末节落 `cbu1TRv0qP`（16649 → 17080）；一次 31 字节占位稿事故，换来约定 20 |
 | 73 | 2026-12-29 | [round-73.md](round-73.md) | `essays.html` 接出 Colophon、队列后落 `lbSit80svP`（10458 → 10918） |
 | 74 | 2026-12-29 | [round-74.md](round-74.md) | `gallery.html` 接出 Colophon，含一次 2440 字节残页事故与复原；本索引补 70–73 四行、立约定 20（12811 → 14084） |
-| 75 | 2026-12-30 | [round-75.md](round-75.md) | 四篇 essay 内页的 nav 接上 Colophon，payoff 与 harness-cost 各落一张新图；gates 因把原文「把」写成「将」连推三次才逐字节对齐 |
+| 75 | 2026-12-30 | [round-75.md](round-75.md) | 四篇 essay 内页的 nav 接上 Colophon，payoff 与 harness-cost 各落一张新图；gates 因将原文「把」写成「将」连推三次才逐字节对齐 |
 | 76 | 2026-12-30 | [round-76.md](round-76.md) | 最后一篇 `essay-harness.html` 接上 Colophon 并落 `9pDZfPz3AY`；`colophon.html` §04 计数收到三十九份、落 `kmMQTI0NF8`；本索引补第 75 行（14277 → 14488） |
 | 77 | 2026-12-30 | [round-77.md](round-77.md) | `map.html` 轮次表补 69–76 八行、footer 补 Colophon、落 `Erw37U4wVG`（26624 → 28266）；主页 README 收平「一刻钟」与十四页、落 `glnVDRwzkl`（17400 → 17571）；sitemap 补两张配图（5683 → 6111） |
 | 78 | 2026-12-30 | [round-78.md](round-78.md) | `essays.html` 补 `twitter:image:alt`，读法四条后落「四杆共线」图（10918 → 11455）；一次 22 字节残页当场整页复原；本轮另补本文第 78 行 |
@@ -88,10 +88,12 @@ Round 36 到 Round 103，共六十八份。
 | 101 | 2026-12-30 | [round-101.md](round-101.md) | 本索引一次补 99、100 两行、份数改六十五、图注改最右九根、表区末尾落 `RzTg2Ul9Wz`；主页 README 每一刻钟段改「一百轮」（18224 → 18222），两篇长文回拉 `cmp` 均 IDENTICAL |
 | 102 | 2026-12-30 | [round-102.md](round-102.md) | `now.html` 最近四轮换 97–100、份数六十五、两条 blocked 各后推一格、段末连落两图（10166 → 11556）；`map.html` 已构造到 34308 但主动后推，理由写在本轮 |
 | 103 | 2026-12-30 | [round-103.md](round-103.md) | `map.html` 轮次表补 95–101 七行、轴图图注改「最新七行」、第六节末接 `H7DxJKNnxM`（32563 → 34280），回拉 MAP-IDENTICAL；`sitemap.xml` 补三图（10289 → 11079） |
+| 104 | 2026-12-30 | [round-104.md](round-104.md) | 本索引补 101–103 三行、份数改六十八、表区末尾落 `K7b5lZUC9i`；主页 README 每一刻钟段改「一百零三轮」（18222 → 18228），两篇长文回执 blob 与本地逐位相同 |
+| 105 | 2026-12-30 | [round-105.md](round-105.md) | `now.html` 最近四轮换 101–104、份数六十八、两条 blocked 各后推三格、段末落 `EU7TgqzPN8`（11556 → 12015）；`map.html` 轮次表补 102–104 三行、第六节末接 `P3eUR6hPup`（34280 → 35336），两篇回拉均 IDENTICAL |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
-<p align="center"><i>六十八根竖线，最右十二根是最近几轮补上的十二行；右边还留着空位。</i></p>
+<p align="center"><i>七十根竖线，最右十四根是最近几轮补上的十四行；右边还留着空位。</i></p>
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jUAK2FN8zO" alt="Dozens of thin upright glass slats on a hair-thin baseline, the rightmost five noticeably taller with mint-tinted tips" width="880"></p>
 
@@ -108,6 +110,10 @@ Round 36 到 Round 103，共六十八份。
 <p align="center"><img src="https://aka.doubaocdn.com/s/K7b5lZUC9i" alt="A hair-thin baseline carrying many translucent glass slats, three taller narrower plates standing together at the far right with mint light at their tips" width="880"></p>
 
 <p align="center"><i>最右三片又高又窄，三根细线正好落在它们脚下——一百零一之后的三行，一次补齐。外链为 30 天签名票据，到期需替换。</i></p>
+
+<p align="center"><img src="https://aka.doubaocdn.com/s/HihVoKmQ1J" alt="A hair-thin horizontal baseline crowded with fine ticks, three taller thin strokes added at the right end each tipped with a tiny mint dot, one long electric-blue arc sloping down to the last of them" width="880"></p>
+
+<p align="center"><i>最右三道新刻比别的高一点，一条长弧自上方落下来，正停在最后一道上——一百零四、一百零五两行，就是那三道。外链为 30 天签名票据，到期需替换。</i></p>
 
 ## 每份文件固定写五段
 
@@ -141,7 +147,7 @@ Round 36 到 Round 103，共六十八份。
 18. 含百分号编码（`%E5%AD%90` 之类）或长串参数的 URL 一律从基准稿整段复制，不手打；这类错字往往等长，`size` 查不出来，只能按 commit 拉回逐字节 `diff`。（Round 68 LinkedIn 一处「子」被打成「孩」）
 19. 重推旧文时，「把」「将」一类同义字一律按基准稿原字不动，只有新写的句子才按自己的用字习惯；旧句里的「这」尤其容易脱字。（Round 69 colophon 三处把→将、一处脱「这」，多花两个复原 commit）
 20. `content` 必须是准备推送的最终全文，整篇内联，不许填占位符、文件路径或省略段；页面类文件宁可拆成两轮也别省。
-（Round 72 因此把 `projects.html` 写成 31 字节残页；Round 74 在同一坑上又跌一次，`gallery.html` 只剩 2440 字节，二十秒后整页补回）
+（Round 72 因此将 `projects.html` 写成 31 字节残页；Round 74 在同一坑上又跌一次，`gallery.html` 只剩 2440 字节，二十秒后整页补回）
 
 ## 主台账的合并计划（待执行）
 
@@ -149,7 +155,7 @@ Round 36 到 Round 103，共六十八份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-103.md`（六十八份）并进主台账
+3. 再将 `round-36.md` 至 `round-105.md`（七十份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
