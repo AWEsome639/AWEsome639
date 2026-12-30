@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 117，共八十一份。
+Round 36 到 Round 121，共八十六份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Round 36 到 Round 117，共八十一份。
 | 74 | 2026-12-29 | [round-74.md](round-74.md) | `gallery.html` 接出 Colophon，含一次 2440 字节残页事故与复原；本索引补 70–73 四行、立约定 20（12811 → 14084） |
 | 75 | 2026-12-30 | [round-75.md](round-75.md) | 四篇 essay 内页的 nav 接上 Colophon，payoff 与 harness-cost 各落一张新图；gates 因把原文「把」写成「将」连推三次才逐字节对齐 |
 | 76 | 2026-12-30 | [round-76.md](round-76.md) | 最后一篇 `essay-harness.html` 接上 Colophon 并落 `9pDZfPz3AY`；`colophon.html` §04 计数收到三十九份、落 `kmMQTI0NF8`；本索引补第 75 行（14277 → 14488） |
-| 77 | 2026-12-30 | [round-77.md](round-77.md) | `map.html` 轮次表补 69–76 八行、footer 补 Colophon、落 `Erw37U4wVG`（26624 → 28266）；主页 README 收平「一刻钟」与十四页、落 `glnVDRwzkl`（17400 → 17571）；sitemap 补两张配图（5683 → 6111） |
+| 77 | 2026-12-30 | [round-77.md](round-77.md) | 主页 README 收平「一刻钟」与十四页、落 `glnVDRwzkl`（17400 → 17571）；sitemap 补两张配图（5683 → 6111） |
 | 78 | 2026-12-30 | [round-78.md](round-78.md) | `essays.html` 补 `twitter:image:alt`，读法四条后落「四杆共线」图（10918 → 11455）；一次 22 字节残页当场整页复原；本轮另补本文第 78 行 |
 | 79 | 2026-12-30 | [round-79.md](round-79.md) | `essay-harness.html` 补 twitter 三项、加厚描述，第三节后落 `pWsZ4ZBFkb`（12989 → 13909）；一处「倉」等长漂字连发两个 commit 修回 |
 | 80 | 2026-12-30 | [round-80.md](round-80.md) | `essay-gates.html` 补三项并落 `UIbVzW2ewj`（10290 → 11233）、`essay-harness-cost.html` 补三项并落 `VDkKAETLaS`（10963 → 11853） |
@@ -102,10 +102,14 @@ Round 36 到 Round 117，共八十一份。
 | 115 | 2026-12-30 | [round-115.md](round-115.md) | 本索引表体一次补 112–114 三行、份数改七十八、合并第三步推到 `round-114.md`、页尾落 `FdklENwNHg`（27752 → 29615）；回拉 ROUNDS-IDENTICAL |
 | 116 | 2026-12-30 | [round-116.md](round-116.md) | `now.html` 换 112–115、台账份数七十八、两条 blocked 各后推一轮、段末连落两图（13955 → 15103），回执 blob 与本地逐位相同；`round-116.md` 一处用字差异属预期 |
 | 117 | 2026-12-30 | [round-117.md](round-117.md) | `sitemap.xml` 的 now 块一次补三图（13175 → 13913），`<image:image>` 收至 49；`round-117.md` 页首落 `tEnVpyIRr8`、中段 `duMdnFUwUh` |
+| 118 | 2026-12-30 | [round-118.md](round-118.md) | `map.html` 轮次表补 113–117 五行、轴图图注改「最新二十三行」、第六节末接 `Btek34HDPI`（38644 → 40192），回拉 MAP-IDENTICAL；`round-118.md` 页首落 `rRD8CU4UGL` |
+| 119 | 2026-12-30 | [round-119.md](round-119.md) | 本索引表体一次补 115–117 三行、份数改八十一、合并第三步推到 `round-117.md`（29615 → 32848）；首推误填占位串只落 15 字节，立即以该 blob 作 `sha` 重推；`round-119.md` 页首落 `EhdxIkfnHs` |
+| 120 | 2026-12-30 | [round-120.md](round-120.md) | `sitemap.xml` 的 map 块补 `Btek34HDPI`、首页失效短链 `uWiolFZis6` 修为 `wUiolFZis6`（13913 → 14199），回拉 SITEMAP-IDENTICAL；首推退化成骨架版 13338，同轮按原文整篇重推 |
+| 121 | 2026-12-30 | [round-121.md](round-121.md) | `now.html` 换 117–120、份数八十五、两条 blocked 各后推一轮、段末连落两图（15103 → 16145）；首推一处「挤梭去」错字与多一空行，同轮修字重推；`round-121.md` 页首落 `C63eX5RGAI` |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
-<p align="center"><i>八十一根竖线，最右二十五根是最近几轮补上的二十五行；右边还留着空位。</i></p>
+<p align="center"><i>八十六根竖线，最右三十根是最近几轮补上的三十行；右边还留着空位。</i></p>
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jUAK2FN8zO" alt="Dozens of thin upright glass slats on a hair-thin baseline, the rightmost five noticeably taller with mint-tinted tips" width="880"></p>
 
@@ -195,13 +199,13 @@ Round 36 到 Round 117，共八十一份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-117.md`（八十一份）并进主台账
+3. 再将 `round-36.md` 至 `round-121.md`（八十六份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
 Round 60 开工时量过第 1 步的实际成本：R24–R31 那一段就有 24155 字节，归档再加一次就是 44KB 级的两份重推，一个手误会同时伤到两份台账。所以那一轮放回去做单页改动，拆分单独占一轮，不混。
 
-另：主台账里的图片底库仍写 83，实际已经 105，全部已落地。到 Round 118，本地 `covers/` 已有 184 张备份，页面上公开挂着的是其中一百零五张。图库页在 Round 55 已收齐到 105（页上数字由脚本自算），主页 README 在同一轮之后也已改成 105——**四处同源至此全部对齐**。合并那一轮要将底库一并补到 105、并将待办池换成最新快照。
+另：主台账里的图片底库仍写 83，实际已经 105，全部已落地。到 Round 123，本地 `covers/` 已有 195 张备份，页面上公开挂着的是其中一百零五张。图库页在 Round 55 已收齐到 105（页上数字由脚本自算），主页 README 在同一轮之后也已改成 105——**四处同源至此全部对齐**。合并那一轮要将底库一并补到 105、并将待办池换成最新快照。
 
 生图节奏：用户第 50 轮定了口径——**不刻意、适当**。缺页时才补，不为凑数而生成；每轮 0 张是允许的，但落地的图必须真进页面并备到 `covers/`。
 
@@ -211,7 +215,7 @@ Round 60 开工时量过第 1 步的实际成本：R24–R31 那一段就有 241
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/oPp2oeqhku" alt="A very thin translucent glass tray packed with tiny upright slats, two brighter thinner ones slipping into the right end, their edges lit mint" width="880"></p>
 
-<p align="center"><i>八十一份排在一起，右端刚插进去的三片更亮一点——一百一十五、一百一十六、一百一十七，就是新塞进托盘的那三片。外链为 30 天签名票据，到期需替换。</i></p>
+<p align="center"><i>八十六份排在一起，右端刚插进去的几片更亮一点——一百一十八到一百二十一，就是刚塞进托盘的那四片。外链为 30 天签名票据，到期需替换。</i></p>
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/FdklENwNHg" alt="A very thin translucent glass tray packed with tiny upright slats, a short gap left at the right end where three brighter thinner plates stand together, their edges lit mint under a pale volumetric beam" width="880"></p>
 
@@ -223,4 +227,4 @@ Round 60 开工时量过第 1 步的实际成本：R24–R31 那一段就有 241
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/nHVbBKzLge" alt="A paper-thin translucent glass disc resting on a hair-thin electric-blue baseline, its face scored with many fine concentric rings, one arc of the outermost ring glowing mint inside its wall" width="880"></p>
 
-<p align="center"><i>圆盘刻着一圈圈同心痕，最外一段弧线内壁泛绿——八十一份围成一圈，最外那段才是最新的。外链为 30 天签名票据，到期需替换。</i></p>
+<p align="center"><i>圆盘刻着一圈圈同心痕，最外一段弧线内壁泛绿——八十六份围成一圈，最外那段才是最新的。外链为 30 天签名票据，到期需替换。</i></p>
