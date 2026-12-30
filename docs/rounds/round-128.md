@@ -8,6 +8,8 @@
 
 ## 改了什么
 
+### 一、首页先把新页接上
+
 `AWEsome639.github.io/index.html` 15797 → 16815（commit `fcec28db`，blob `b037d5ac…`）：
 
 - **导航添一项**：「One More」排在 Projects 之后，全站导航从 15 项变 16 项；新页面终于从首页可点。
@@ -17,16 +19,23 @@
 - **页尾新 strip**：右端新插一片的图，作为整页收尾。
 - 页内 `img` 15 → 17。
 
+### 二、兜底页跟着收平
+
+`AWEsome639.github.io/404.html` 6956 → 7151（commit `270000d5`，blob `ecdbf37e…`）：
+
+- 导航在 Projects 后添 One More；页面清单添一酉「One More · 专页」（四节写完那一句），清单从 15 行变 16 行。
+- 两处「十五页」口径改十六：`<meta name="description">` 和 Map 那行的说明。
+- 页内 `与` 从 4 降到 2，只动了旧句里两处，其余未碰。
+
 ## 为什么
 
-上一轮只将 `onemore.html` 收进了 `sitemap.xml`，站内还没有任何一页链它——搜索引擎能爬，人不一定能。这轮先修首页：导航、Featured、Elsewhere 三处入口一起给，顺带将首页自己那两处「十五页」改平。
+上一轮只将 `onemore.html` 收进了 `sitemap.xml`，站内还没有任何一页链它——搜索引擎能爬，人不一定能。这轮先修两个最重要的入口页：首页（导航、Featured、Elsewhere 三处）和 404 兜底页（导航 + 页面清单）。两页口径一起改，免得一处说十五一处说十六。
 
 ## 复核
 
-- 推送后用 commit sha 回拉 16815 字节，`git hash-object` 得 `b037d5ac…`，和回执 `content.sha` 逐位相同。
-- 和旧版逐行 `diff`：只有六处预期变化（导航一行、Latest 三行、两处图注、新卡十行、`Fifteen`→`Sixteen`、Elsewhere 一行、页尾 strip 五行），没有夹带漂字。
-- 计数：`Fifteen` 0、`Sixteen` 1、`十五` 1（其余在旧句里）、`十六` 4、`onemore` 5、`img` 17。
-- 线上无尾换行（服务端吞掉），和本地一致。
+- 首页：回拉 16815 字节，`git hash-object` 得 `b037d5ac…`，和回执 `content.sha` 逐位相同；和旧版逐行 `diff` 只有六处预期变化，无漂字。计数 `Fifteen` 0、`Sixteen` 1、`十六` 4、`onemore` 5、`img` 17。
+- 404：回拉 7151 字节，blob `ecdbf37e…` 与回执相同；`diff` 只有四处：description 一行、导航一行、清单一行、Map 说明一行，加两处旧句用字。`<li>` 16。
+- 两页线上都无尾换行（服务端吞掉），和本地一致。
 
 ## 生图清单
 
@@ -41,8 +50,8 @@
 
 ## 待办池快照
 
-- **已还**：首页导航缺 onemore；首页两处「十五页」；首页 Latest 停在第 83 轮。
-- **还欠**：`map.html`（40192）的 h1「十五页」和轮次表 118–125 八行、`404.html` 页面清单 15 行、主页 README 徽章 `Map-15 pages`——这三处要和本页同口径改成十六；索引表体第 77 行半句。
+- **已还**：首页导航缺 onemore；首页两处「十五页」；404 导航和页面清单；404 两处「十五页」；首页 Latest 停在第 83 轮。
+- **还欠**：`map.html`（40192）的 h1「十五页」和轮次表 118–125 八行、主页 README 徽章 `Map-15 pages`——这两处要和前两页同口径改成十六；索引表体第 77 行半句。
 - **blocked**：主台账 41KB（无局部 patch）；归档只到 R23；`writing.html`（脚本生成，需 `gh` 登录）；`cad2bim-final` 缺 description。
 
 ## commit 表
@@ -50,3 +59,6 @@
 | 短 SHA | 一行说明 |
 |---|---|
 | `fcec28db` | 首页接上 onemore，四处「十五页」改十六，新增专页卡和页尾 strip |
+| `da4df205` | 本页首版（新句里六处「与」两处「把」，同轮订正） |
+| `b115f4af` | 本页用字订正终版 |
+| `270000d5` | 404 页添 onemore、十六页口径 |
