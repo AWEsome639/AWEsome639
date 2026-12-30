@@ -20,7 +20,7 @@
 
 ## 为什么
 
-前两轮只将 `onemore.html` 接进了首页与 404，仓库页还是老样子。repos 页是全站唯一一张「一仓一行」的表，one-more 排在首位却只能跳去 GitHub——读者想知道 355 这个数怎么来的，得自己找到专页。这轮只做一件事：补一条最短的路。
+前两轮只将 `onemore.html` 接进了首页和 404，仓库页还是老样子。repos 页是全站唯一一张「一仓一行」的表，one-more 排在首位却只能跳去 GitHub——读者想知道 355 这个数怎么来的，得自己找到专页。这轮只做一件事：补一条最短的路。
 
 顺带一个好处：这张表本身仍写十三行、数字仍是 355/420/12/v2.0.1 和 84/18/前 3.7%，一字未动，和专页互为引用而不互相抄。
 
@@ -35,16 +35,16 @@
 
 | 尾号 | 画面 | 落在哪 |
 |---|---|---|
-| `V6vk4jd7yL` | 一道极细电蓝基线上立着两片半透明玻璃薄板，左矮右高，右片更薄、片顶与内壁画透薄荷绿，左上一道极淡斜向体积光 | 本页页首；repos 页 02 节后 figure |
+| `V6vk4jd7yL` | 一道极细电蓝基线上立着两片半透明玻璃薄板，左矮右高，右片更薄、片顶和内壁画透薄荷绿，左上一道极淡斜向体积光 | 本页页首；repos 页 02 节后 figure |
 | `hJ4qjv0WOb` | 一扇极薄半透明玻璃片斜向错开排开，每片边缘一道极细电蓝线，扇根一枚极小薄荷绿光点，右上淡蓝体积光 | repos 页 04 节末 figure |
 
-两张已备到本地 `covers/`，现 208 个。`V6vk4jd7yL` 在本页和 repos 页各用一次，按记录页与落地页并存的惯例记一笔。
+两张已备到本地 `covers/`，现 208 个。`V6vk4jd7yL` 在本页和 repos 页各用一次，按记录页和落地页并存的惯例记一笔。
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/hJ4qjv0WOb" alt="A fan of thin translucent glass panes splayed at an angle, each edge traced by a hairline blue line, a small mint point of light at the fan root" width="880"></p>
 
 ## 待办池快照
 
-- **已还**：repos 页缺 onemore 链接（本轮）；index 与 404 的导航和十六页口径（R128）。
+- **已还**：repos 页缺 onemore 链接（本轮）；index 和 404 的导航、十六页口径（R128）。
 - **还欠**：`map.html`（40192）的 h1「十五页」、§03 页面清单、轮次表 118–128 十一行；主页 README 徽章 `Map-15 pages`；索引表体第 77 行半句；`now.html` 最近四轮仍停在 121–124。
 - **blocked**：主台账 41KB（无局部 patch）；归档只到 R23；`writing.html`（脚本生成，需 `gh` 登录）；`cad2bim-final` 缺 description。
 
