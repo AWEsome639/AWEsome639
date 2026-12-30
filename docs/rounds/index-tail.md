@@ -42,6 +42,7 @@
 | 185 | `essay-harness.html`、`essay-harness-cost.html` | 前者 nav 补 One More；后者 nav 补 One More 与 Essay 003/004、Colophon 与 Now 换到同序、页尾点名系列另两篇；两页内联时共 11 处「把」落成「将」（等长，逐页 diff 才见） | 15,628 → 15,668 · `52ae49c`；13,343 → 13,723 · `8f2cf6f` |
 | 186 | `essay-gates.html`、`essay-payoff.html` | 前者 nav 补 Essay 004、页尾点名另三篇、JSON-LD 挂 `isPartOf`；后者 nav 补 One More、Colophon/Now 换位、页尾点名另三篇、同挂 `isPartOf`；004 六处「把」落「将」，003 系列句初稿误带两个「把」改回 | 13,325 → 13,949 · `fbe1b39`；14,370 → 14,907 · `1dd456b` |
 | 187 | `essay-harness.html`、`essay-harness-cost.html`、`docs/reading-map.md` | 前两页各在 JSON-LD 里补一句 `isPartOf`，四篇 Essay 的系列归属至此全齐、且都不含自指链接；reading-map 一次追平 R185 与 R186 的十六行表与五层台账，并改掉那句「十页带 Now」的旧统计——现十一页带、五页不带 | 15,668 → 15,801 · `7467bfa`；13,723 → 13,856 · `201f006`；18,239 → 20,329 · `6d2311b` |
+| 188 | `essay-harness.html`、`essays.html` | 前者页尾补一句点名 002/003/004，四篇至此互相点名齐了；后者 hasPart 四条各补 `dateModified`，读法段补一条「每篇都留着另外三篇的出口」；001 顺手补上文件尾换行，十六页里只剩 index 与 002 两页无行尾 | 15,801 → 16,238 · `be2fd2a`；15,522 → 15,843 · `69c2254` |
 
 ## 维护口径
 
