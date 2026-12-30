@@ -37,10 +37,10 @@
 
 ## 🧭 这个账号的地图
 
-只有一个原则：一个仓库只放一件事，README 里能一句话说清它是什么。
+只有一个原则：一个仓只放一件事，README 里能一句话说清它是什么。
 完整清单：**[awesome639.github.io/projects.html](https://awesome639.github.io/projects.html)**
 
-| 仓库 | 是什么 | 主要语言 |
+| 仓 | 是什么 | 主要语言 |
 |---|---|---|
 | [**one-more**](https://github.com/AWEsome639/one-more) | 355 款离线小游戏（HarmonyOS 原生，已发布 v2.0.1） | ArkTS |
 | [**data-science-competitions**](https://github.com/AWEsome639/data-science-competitions) | Kaggle / Zindi / DrivenData 竞赛代码与复盘 | Python |
@@ -97,7 +97,7 @@
   <img src="https://raw.githubusercontent.com/AWEsome639/one-more/main/docs/screenshots/05-游戏内页.png" width="150" alt="One More 游戏内页">
 </p>
 
-- HarmonyOS 原生（ArkTS / ArkUI），已发布版 420 个 `.ets` 文件从零写出；v2.0 起要求 HarmonyOS 6.0（API 20）
+- HarmonyOS 原生（ArkTS / ArkUI），420 个 `.ets` 文件从零写出；v2.0 起要求 HarmonyOS 6.0（API 20）
 - 完全离线 · 零采集 · 无广告 · 无内购
 - 12 种语言 · 深色模式 · 成长系统 · 355 款通关进度
 - **v2.1.0 开发中**：扩展到 394 款、18 种语言、143 个成就，每天推进
@@ -249,6 +249,9 @@
 - 每次至少一个 commit，不写「巡检通过」这类空话
 - 推完按 commit 短链将原文拉回来 `diff`，零差异才算写完
 - 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)；第 36 轮起另有一份 [分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)
+- 到 Round 98 为止已经跑了九十八轮，一轮至少一条 commit，没有一轮只做巡检
+
+<img src="https://aka.doubaocdn.com/s/NDQKEPbRLG" alt="Three hair-thin electric-blue lines meeting to form a right-angled closed loop, one small glass cube resting at a corner and glowing mint inside" width="100%">
 
 <img src="https://aka.doubaocdn.com/s/glnVDRwzkl" alt="A hairline ring split into four equal arcs by short ticks, one arc glowing mint from its inner wall" width="100%">
 
