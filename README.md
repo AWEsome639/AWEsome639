@@ -215,7 +215,7 @@
   <img src="https://aka.doubaocdn.com/s/p1GUavUchL" width="100%" alt="一叠极薄的横向纸页层层压起，中偏右一列的页缘与接缝透出薄荷绿柔光">
 </p>
 
-六十六篇就是这摧纸：一层压一层，边缘薄到几乎看不见；亮起来的那一列，是这一年真写透的几篇。
+六十六篇就是这摞纸：一层压一层，边缘薄到几乎看不见；亮起来的那一列，是这一年真写透的几篇。
 
 ---
 
@@ -234,7 +234,7 @@
   <img src="https://aka.doubaocdn.com/s/LQIJKmwUB0" width="100%" alt="Four thin translucent vanes opening around one shared hairline axis, one vane's inner edge lit with a soft mint glow">
 </p>
 
-四篇是同一件事的四个切面：轴只有一根，转一下只换个角度；亮着的那一片，是这一轮真正想通的那一面。
+四篇是同一件事的四个切面：轴只有一根，转一下只换个角度；亮起来的那一片，是这一轮真正想通的那一面。
 
 全部文章与待写队列 → **[essays.html](https://awesome639.github.io/essays.html)**；站内视觉存档 → **[gallery.html](https://awesome639.github.io/gallery.html)**（105 张，按轮次分组；页上那个数字由画廊自己数，不手写）；做事的方法 → **[stack.html](https://awesome639.github.io/stack.html)**。
 
