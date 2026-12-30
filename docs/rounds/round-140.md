@@ -17,14 +17,14 @@ sitemap 首次推送是 `146f0ab6`，首页那张图的旧标题「右端刚补�
 
 ## 为什么
 
-上一轮把 `gEWGLVHSSY` 落进了 now 页，sitemap 还停在六十三张——搜索引擎那边的图和页面实际图各算一套，这种事不修，往后每落一张都会多欠一笔。
+上一轮将 `gEWGLVHSSY` 落进了 now 页，sitemap 还停在六十三张——搜索引擎那边的图和页面实际图各算一套，这种事不修，往后每落一张都会多欠一笔。
 
 README 那句数字写得很死（「sixty-four images at the last count」），它就只能跟着 sitemap 一起改；两边同轮改，才不会出现一个说六十三、一个列六十四。
 
 ## 复核
 
-- sitemap：回拉后 `cmp` 零差异，`git hash-object` 与回执 `content.sha`（`56fa0d61…`）逐位相同，17942 字节；`<image:image>` 计 64、`<url>` 计 16，XML 可解析。
-- README：与上一版只差一处，`71c71` 一行替换，其余零改动，blob `1d314de0…`。
+- sitemap：回拉后 `cmp` 零差异，`git hash-object` 和回执 `content.sha`（`56fa0d61…`）逐位相同，17942 字节；`<image:image>` 计 64、`<url>` 计 16，XML 可解析。
+- README：和上一版只差一处，`71c71` 一行替换，其余零改动，blob `1d314de0…`。
 - 台账新句用字：无「与」、无「把」。
 
 ## 生图清单
