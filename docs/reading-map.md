@@ -2,7 +2,7 @@
 
 站点 `https://awesome639.github.io/` 的十六页正文都在 `AWEsome639.github.io` 仓的根目录，一页一个 `.html`，没有构建、没有包管理、没有模板引擎：改一页就是改一个文件、推一次。这份表给的是「想找什么 → 去哪个文件」，顺带记下写这些页时守的几条规矩。
 
-表里的字节数是 2026-12-30 的实测值。它会随改动变，别拿它当固定事实引用；要准数就 `wc -c` 现量。
+表里的字节数是 2026-12-30 当轮（Round 166）的 `wc -c` 实测值。它会随改动变，别拿它当固定事实引用；要准数就 `wc -c` 现量。
 
 ## 十六页
 
@@ -16,6 +16,7 @@
 | Stack | `stack.html` | 14,611 | 写作、交付、竞赛、视觉、证照五段所用的工具与方法 |
 | Gallery | `gallery.html` | 35,338 | 一百零五张图的分类与图注 |
 | Map | `map.html` | 45,807 | 第一次来先看哪三页；这十六页按轮次怎么长出来的 |
+| Now | `now.html` | 19,722 | 四件在动的事、最近四轮改了什么、还欠着哪几条 |
 | Repos | `repos.html` | 14,883 | 公开仓一仓一行，与三条只读约定 |
 | Colophon | `colophon.html` | 13,412 | 三种颜色、图的五条规矩、台账四层、十五分钟一格 |
 | 404 | `404.html` | 8,273 | 走岔了以后去哪，以及站内十六页的清单 |
@@ -26,6 +27,17 @@
 
 另有三个不占「页」的位置：`sitemap.xml`（十六个 `<url>`，逐条带 `lastmod` 与 `image:loc`）、`robots.txt`（一条 `Sitemap:` 指向）、`favicon.svg`（一枚细线方标）。
 
+只有一页不进 nav：`now.html`（nav 十一项里没有它），入口在 `map.html` 与 `404.html`。所以改 `now.html` 的时候没人会当场看见，它只能靠每轮追上最近四轮来保鲜。
+
+## 两个先核过的数
+
+`colophon.html` footer 那两句一直挂着没改，这轮把底下的两个数查了：
+
+- 「十三个公开仓」——`repos.html` 里实际列了十三仓：`AWEsome639`、`AWEsome639.github.io`、`one-more`、`onemore-privacy`、`data-science-competitions`、`oj-solutions`、`cad2bim-work`、`cad2bim-task002`、`shihai-harness`、`shihai-nfl-figs`、`tianchi-sql-camp-notes`、`underwater-writeup`、`nfl-bdb-2027-university-track`。数对，不动。私有仓 `cad2bim-final` 不在这一页里，也不该在。
+- 「四篇 Essay」——`essays.html` 的 Published 段落了四张卡：`essay-harness.html`、`essay-harness-cost.html`、`essay-gates.html`、`essay-payoff.html`。数对，不动。
+
+所以这两处不改是核过的结果，不是没看见。往后谁想改，先把上面两个命令跑一遍。
+
 ## 台账分四层
 
 写站点这件事本身也有账，账分四层放，越往下越细：
@@ -33,9 +45,9 @@
 | 层 | 位置 | 现在的体量 | 作用 |
 | --- | --- | --- | --- |
 | 主台账 | `AWEsome639` 仓 `docs/optimization-log.md` | 41,119 字节 | Round 1–35，底库八十三张图，待办池与约束 |
-| 逐轮一文 | 同仓 `docs/rounds/round-<N>.md` | 128 份 | 第 36 轮起一轮一份，每份 2–5KB |
+| 逐轮一文 | 同仓 `docs/rounds/round-<N>.md` | 130 份（第 36–165 轮） | 一轮一份，每份 2–5KB |
 | 主索引 | 同仓 `docs/rounds/README.md` | 38,128 字节 | 一轮一行，表体止于第 152 行 |
-| 补记 | 同仓 `docs/rounds/index-tail.md` | 2,745 字节 | 第 153 轮起先记在这，等主索引整篇重推时并入 |
+| 补记 | 同仓 `docs/rounds/index-tail.md` | 3,089 字节 | 第 153 轮起先记在这，等主索引整篇重推时并入 |
 
 主台账不作废，也不再长——到 41KB 之后整篇重推要占掉一整轮，干脆冻结在 Round 35 的截面，往后只往分轮目录里加。索引同理：38KB 的表一次内联输出超出单轮预算，于是拆出补记页，每轮只追加一行（几百字节，推不坏），并入主索引是单独一轮的事，做完在补记页标题下注一句「已并入」。
 
