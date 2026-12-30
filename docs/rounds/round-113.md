@@ -10,7 +10,7 @@
 
 `map.html` 36549 → 38644（commit `e0987d64`）：
 
-1. 轮次表在 107 行后接 108–112 五行，表体共 123 行，与目录里实际的分轮文件数对上。
+1. 轮次表在 107 行后接 108–112 五行，该表到此止于 112；全篇 `<tr><td>` 118 → 123 行。
 2. 轴图图注「最新十三行」改为「最新十八行」。
 3. 轴图后接 `KrDtSdnKls` 新图与图注（最右五片对应 108 到 112）。
 4. 第六节末 `NLQldzKBMy` 之后接 `qnhBCnCA4f` 新图与图注，页尾「外链为 30 天签名票据」那句挪到新图图注上，不再重复两遍。
@@ -26,7 +26,7 @@
 ## 复核
 
 - 回执 blob `b7e059c357987b4b0ddbd119266623d3d8777c44`、size 38644，与本地**逐位相同**——38.6KB 一次零漂字，是本账号单篇重推的最大体量。
-- 按 commit sha 回拉 `cmp` **MAP-IDENTICAL**；`<tr><td>` 118 → 123 行，`<img>` 17 → 19 个，`figure.inline` 16 → 18 个。
+- 按 commit sha 回拉 `cmp` **MAP-IDENTICAL**；`<img>` 17 → 19 个，`figure.inline` 16 → 18 个。
 - sitemap 回执 blob `b0b798c673958571a514440933daba7a8fdbcba`、13175，与本地逐位相同；按 commit sha 回拉 `cmp` **SITEMAP-IDENTICAL**，`ElementTree` 解析通过，46 张图 / 15 个 url。
 
 ## 生图清单
