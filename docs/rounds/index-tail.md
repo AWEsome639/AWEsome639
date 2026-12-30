@@ -36,6 +36,7 @@
 | 179 | `404.html` | 新开「先自查三步」与「地址的排法」两节：扩展名、大小写、目录斜杠，以及根地址、四个 `essay-` 前缀、隐私目录三种地址形状 | 8,664 → 9,958 · `ffc6f01` |
 | 180 | `essays.html` | 新开「一页速览」四行表（判据 / 落点 / 入口）与「三种误读」一节，JSON-LD 补 `numberOfItems` 与 `dateModified`；首笔内联多敲一个「将」，下一笔整页订正 | 12,873 → 15,522 · `78d21689` + 订正 `0d0991a5` |
 | 181 | `docs/reading-map.md`、`essay-gates.html` | 前者追平 R180（essays 行 15,522 / `0d0991a5`、逐轮 145 份、补记 6,968 / 二十八行、时点句改 Round 180）；后者新开第六节「自己写页面时，闸门只有一个指标」，nav 补 One More 与 Now，JSON-LD 补 dateModified | reading-map 13,306 → 14,198 · `bc92e193`；essay-gates 11,233 → 13,325 · `48951f09` |
+| 182 | `onemore.html`、`docs/reading-map.md` | 前者第五节封口（Map 已成第五条进路）并新开「三个容易问错的问题」；后者同步 R182；首笔将那页整篇改写，下一笔逐字写回 | onemore 12,154 → 13,616 · `ba294ae`；reading-map 14,198 → 16,253 · `853bc14c`（错件 `b9aacc46`） |
 
 ## 维护口径
 
