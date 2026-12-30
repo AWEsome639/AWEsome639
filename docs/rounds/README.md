@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 91，共五十六份。
+Round 36 到 Round 96，共六十一份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -76,10 +76,19 @@ Round 36 到 Round 91，共五十六份。
 | 89 | 2026-12-30 | [round-89.md](round-89.md) | `map.html` 轮次表补 85–88 四行、轴图图注改「最新四行」并落 `1fyLJBUyJO`（30016 → 31143）；首试一次锚点取自新句的空转，改整块替换后一次成 |
 | 90 | 2026-12-30 | [round-90.md](round-90.md) | `now.html`「最近四轮」换 86–89、台账份数改五十四、两条 blocked 计数后推，落 `I7HFWZtTuZ`（7807 → 8451）；首推夹进两枚乱码字符，同篇重推收正 |
 | 91 | 2026-12-30 | [round-91.md](round-91.md) | `sitemap.xml` 的 now 块补 `I7HFWZtTuZ`、map 块补 `1fyLJBUyJO`（8084 → 8548）；首推一处「右/石」等长漂字，整篇重推收正 |
+| 92 | 2026-12-30 | [round-92.md](round-92.md) | 本索引一次性补 89–91 三行、份数改五十六、表后图注与合并第三步同步（17790 → 18467）；回拉 ROUND-IDENTICAL |
+| 93 | 2026-12-30 | [round-93.md](round-93.md) | `now.html`「最近四轮」换 88–91、份数改五十六、两条 blocked 计数后推，落 `hQPuxQEmDB`（8451 → 8871） |
+| 94 | 2026-12-30 | [round-94.md](round-94.md) | `sitemap.xml` 的 now 块补 `hQPuxQEmDB`、repos 块补 `nR5aBgcqsE` 并改 lastmod（8548 → 9049）；`repos.html` 补 Now 导航与新一节「这一页也在动」（12448 → 13240） |
+| 95 | 2026-12-30 | [round-95.md](round-95.md) | `map.html` 轮次表一次补 89–94 六行、轴图后接 `1sjuSDD1bC`（31144 → 32563）；30KB 级整篇重推一次对齐，回拉 MAP-IDENTICAL |
+| 96 | 2026-12-30 | [round-96.md](round-96.md) | `now.html` 换 92–95、两条 blocked 再后推、欠账段与新节各落一图（8871 → 9804）；`sitemap.xml` 补三图并清掉 map 块上一轮尾账（9049 → 9795） |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
-<p align="center"><i>五十六根竖线，最右三根是这一轮刚补上的三行；右边还留着空位。</i></p>
+<p align="center"><i>六十一根竖线，最右五根是这一轮刚补上的五行；右边还留着空位。</i></p>
+
+<p align="center"><img src="https://aka.doubaocdn.com/s/jUAK2FN8zO" alt="Dozens of thin upright glass slats on a hair-thin baseline, the rightmost five noticeably taller with mint-tinted tips" width="880"></p>
+
+<p align="center"><i>表里一行一轮，页尾一根一片。这一轮加的五片立在最右，还不算完，往后每隔一刻钟就会再多几片。外链为 30 天签名票据，到期需替换。</i></p>
 
 ## 每份文件固定写五段
 
@@ -121,7 +130,7 @@ Round 36 到 Round 91，共五十六份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-89.md`（五十六份）并进主台账
+3. 再将 `round-36.md` 至 `round-96.md`（六十一份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
