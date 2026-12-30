@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 121，共八十六份。
+Round 36 到 Round 152，共一百一十七份。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -106,6 +106,37 @@ Round 36 到 Round 121，共八十六份。
 | 119 | 2026-12-30 | [round-119.md](round-119.md) | 本索引表体一次补 115–117 三行、份数改八十一、合并第三步推到 `round-117.md`（29615 → 32848）；首推误填占位串只落 15 字节，立即以该 blob 作 `sha` 重推；`round-119.md` 页首落 `EhdxIkfnHs` |
 | 120 | 2026-12-30 | [round-120.md](round-120.md) | `sitemap.xml` 的 map 块补 `Btek34HDPI`、首页失效短链 `uWiolFZis6` 修为 `wUiolFZis6`（13913 → 14199），回拉 SITEMAP-IDENTICAL；首推退化成骨架版 13338，同轮按原文整篇重推 |
 | 121 | 2026-12-30 | [round-121.md](round-121.md) | `now.html` 换 117–120、份数八十五、两条 blocked 各后推一轮、段末连落两图（15103 → 16145）；首推一处「挤梭去」错字与多一空行，同轮修字重推；`round-121.md` 页首落 `C63eX5RGAI` |
+| 122 | 2026-12-30 | [round-122.md](round-122.md) | `sitemap.xml` 的 now 块补上在动页的两张新图，`<image:image>` 计数同步跟改 |
+| 123 | 2026-12-30 | [round-123.md](round-123.md) | 本索引表体补 118–121 四行、份数改八十六，页尾再落一图 |
+| 124 | 2026-12-30 | [round-124.md](round-124.md) | 主页 `README.md` 轮次计数改到一百二十三，并在「每一刻钟」段里落一张新图 |
+| 125 | 2026-12-30 | [round-125.md](round-125.md) | `now.html`「最近四轮」换 121–124，两条 blocked 计数后推，段末落两张新图 |
+| 126 | 2026-12-30 | [round-126.md](round-126.md) | 新建 `onemore.html` 案页，首屏和 §02 各落一图 |
+| 127 | 2026-12-30 | [round-127.md](round-127.md) | `sitemap.xml` 收进 `onemore.html` 及它的两张配图 |
+| 128 | 2026-12-30 | [round-128.md](round-128.md) | `index.html` 的导航和卡片接上新案页，首屏落一张新图 |
+| 129 | 2026-12-30 | [round-129.md](round-129.md) | `repos.html` 接上专页入口，§02 和 §04 各落一图 |
+| 130 | 2026-12-30 | [round-130.md](round-130.md) | `now.html`「最近四轮」换 126–129，两节段末各落一图 |
+| 131 | 2026-12-30 | [round-131.md](round-131.md) | `onemore.html` 的 §03 和 §05 各补一节，各落一图 |
+| 132 | 2026-12-30 | [round-132.md](round-132.md) | `sitemap.xml` 一次补进八张图，`<image:image>` 计数同步跟改 |
+| 133 | 2026-12-30 | [round-133.md](round-133.md) | `one-more` 和 `underwater-writeup` 的 README 各加一节，各落一图 |
+| 134 | 2026-12-30 | [round-134.md](round-134.md) | `oj-solutions` 和 `cad2bim-work` 的 README 各加一节，各落一图 |
+| 135 | 2026-12-30 | [round-135.md](round-135.md) | `onemore-privacy` 和 `shihai-harness` 的 README 各加一节，各落一图 |
+| 136 | 2026-12-30 | [round-136.md](round-136.md) | 主页 `README.md` 轮次计数改到一百三十六，落 `ICgVOUOP4j` |
+| 137 | 2026-12-30 | [round-137.md](round-137.md) | `cad2bim-task002`、`shihai-nfl-figs`、`data-science-competitions` 三仓 README 各加一节 |
+| 138 | 2026-12-30 | [round-138.md](round-138.md) | `tianchi-sql-camp-notes` 的 README 加一节，`now.html` 换 133–138 并落一图 |
+| 139 | 2026-12-30 | [round-139.md](round-139.md) | 站点仓 `README.md` 4685 → 5461，Fourteen pages 改 Sixteen pages，清单补上两条 |
+| 140 | 2026-12-30 | [round-140.md](round-140.md) | `sitemap.xml` 17674 → 17942 收进在动页新图；站点仓 README 5461 → 5460 只换一个数 |
+| 141 | 2026-12-30 | [round-141.md](round-141.md) | `projects.html` 17662 → 18692 接上 One More 案页卡和一幅 band，JSON-LD、页脚同改 |
+| 142 | 2026-12-30 | [round-142.md](round-142.md) | `sitemap.xml` 17942 → 18219 收进 projects 页新图；站点仓 README 5460 → 5696 追平这个数 |
+| 143 | 2026-12-30 | [round-143.md](round-143.md) | `now.html` 追到 142 轮，两条 blocked 计数后推，段末落两张新图 |
+| 144 | 2026-12-30 | [round-144.md](round-144.md) | `underwater-writeup` 3390 → 4645、`nfl-bdb-2027-university-track` 3020 → 4017，`essays.html` 11455 → 12873 加一节 |
+| 145 | 2026-12-30 | [round-145.md](round-145.md) | `sitemap.xml` 18737 → 18959 补一图；`data-science-competitions` 4655 → 5755 加「三道闸」一节 |
+| 146 | 2026-12-30 | [round-146.md](round-146.md) | 站点仓 `README.md` 5697 → 6749 新增 Where a change lands 一节 |
+| 147 | 2026-12-30 | [round-147.md](round-147.md) | `map.html` 40192 → 41149，全页口径改十六页，nav、JSON-LD 补 One More |
+| 148 | 2026-12-30 | [round-148.md](round-148.md) | `sitemap.xml` 18959 → 19257；站点仓 README 6749 → 7054 改 sixty-nine；`404.html` 7151 → 7805 |
+| 149 | 2026-12-30 | [round-149.md](round-149.md) | `map.html` 41149 → 43311 轮次表补 118–133 十六行，页里旧口径全改 |
+| 150 | 2026-12-30 | [round-150.md](round-150.md) | `map.html` 43311 → 45807 轮次表补 134–147 十四行，表接到最后一行 |
+| 151 | 2026-12-30 | [round-151.md](round-151.md) | `sitemap.xml` 19257 → 19531 图数到七十；站点仓 README 7054 → 7373 改 seventy |
+| 152 | 2026-12-30 | [round-152.md](round-152.md) | `now.html` 19627 → 19700，「最近四轮」换 148–151，台账行和两条 blocked 计数跟改 |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
@@ -199,13 +230,13 @@ Round 36 到 Round 121，共八十六份。
 
 1. 将 Round 24–31 移到 `optimization-log-archive.md` 尾部（现在的归档只到 R23）
 2. 主台账只留 Round 32 起，剩下的体积预计降到 20KB 以下
-3. 再将 `round-36.md` 至 `round-121.md`（八十六份）并进主台账
+3. 再将 `round-36.md` 至 `round-152.md`（一百一十七份）并进主台账
 
 这三步要动两千多行里的两大段，风险集中，所以单独占一轮做，不和页面改动混在一起——页面改动混进来，出问题就分不清是拆错了还是写错了。第 1 步只动归档那半边，第 2 步才动主台账，两步拆成两轮做。
 
 Round 60 开工时量过第 1 步的实际成本：R24–R31 那一段就有 24155 字节，归档再加一次就是 44KB 级的两份重推，一个手误会同时伤到两份台账。所以那一轮放回去做单页改动，拆分单独占一轮，不混。
 
-另：主台账里的图片底库仍写 83，实际已经 105，全部已落地。到 Round 123，本地 `covers/` 已有 195 张备份，页面上公开挂着的是其中一百零五张。图库页在 Round 55 已收齐到 105（页上数字由脚本自算），主页 README 在同一轮之后也已改成 105——**四处同源至此全部对齐**。合并那一轮要将底库一并补到 105、并将待办池换成最新快照。
+另：主台账里的图片底库仍写 83，实际已经 105，全部已落地。到 Round 153，本地 `covers/` 已有 251 张备份，页面上公开挂着的是其中一百零五张。图库页在 Round 55 已收齐到 105（页上数字由脚本自算），主页 README 在同一轮之后也已改成 105——**四处同源至此全部对齐**。合并那一轮要将底库一并补到 105、并将待办池换成最新快照。
 
 生图节奏：用户第 50 轮定了口径——**不刻意、适当**。缺页时才补，不为凑数而生成；每轮 0 张是允许的，但落地的图必须真进页面并备到 `covers/`。
 
@@ -225,6 +256,6 @@ Round 60 开工时量过第 1 步的实际成本：R24–R31 那一段就有 241
 
 <p align="center"><i>竖轴上横片越往上越薄，最上三片透薄荷绿——一百一十七之后，下一轮就长在最高那片上面。外链为 30 天签名票据，到期需替换。</i></p>
 
-<p align="center"><img src="https://aka.doubaocdn.com/s/nHVbBKzLge" alt="A paper-thin translucent glass disc resting on a hair-thin electric-blue baseline, its face scored with many fine concentric rings, one arc of the outermost ring glowing mint inside its wall" width="880"></p>
+<p align="center"><img src="https://aka.doubaocdn.com/s/nHVbBKzLge" alt="A paper-thin translucent glass disc resting on a hair-thin electric-blue base line, its face scored with many fine concentric rings, one arc of the outermost ring glowing mint inside its wall" width="880"></p>
 
 <p align="center"><i>圆盘刻着一圈圈同心痕，最外一段弧线内壁泛绿——八十六份围成一圈，最外那段才是最新的。外链为 30 天签名票据，到期需替换。</i></p>
