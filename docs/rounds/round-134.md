@@ -25,9 +25,9 @@
 
 ## 复核
 
-- 两个仓回拉后 `git hash-object` 与回执 blob 逐位相同（`dde4f900…`、`522c02e9…`）。
-- oj `diff` 只报一处旧句漂字（跳站/跨站），已订正；cad `diff` 最终只余新增十行，旧行零改动。
-- 新句用字：cad 新增段用「将」，与旧句里的「把」共存，不改旧文。
+- 两个仓回拉后 `git hash-object` 和回执 blob 逐位相同（`dde4f900…`、`522c02e9…`）。
+- oj `diff` 只报一处旧句漂字（跳站／跨站），已订正；cad `diff` 最终只余新增十行，旧行零改动。
+- 新句用字：cad 新增段用「将」，跟旧句里的「把」共存，不改旧文。
 
 ## 生图清单
 
@@ -40,14 +40,14 @@
 ## 待办池快照
 
 - **已还**：`oj-solutions`、`cad2bim-work` 两个 README 的新段。
-- **还欠**：`map.html`（40192）全套十六页改造（h1、§03 清单、§06 标题、轮次表 118–133、两张图注，`N1QOvytcVJ` 待落地）；主页 README 徽章 `Map-15 pages` 与「现 195 张」「到 Round 123」两条计数；索引第 77 行前半句与表体 122–133。
+- **还欠**：`map.html`（40192）全套十六页改造（h1、§03 清单、§06 标题、轮次表 118–133、两张图注，`N1QOvytcVJ` 待落地）；主页 README 徽章 `Map-15 pages` 和「现 195 张」「到 Round 123」两条计数；索引第 77 行前半句、表体 122–133。
 - **blocked**：主台账 41KB；归档只到 R23；`writing.html`（需 `gh` 登录）；`cad2bim-final` 缺 description。
 
 ## commit 表
 
 | 短 SHA | 一行说明 |
 |---|---|
-| `0d6039cb` | oj-solutions README：新增「一份题解长什么样」与一张图 |
+| `0d6039cb` | oj-solutions README：新增「一份题解长什么样」、一张图 |
 | `2bdf341c` | oj-solutions README：旧句「跨站」复原 |
 | `ff92de0c` | cad2bim-work README：新增「想做什么，不想做什么」 |
 | `0818f954` | cad2bim-work README：旧句复原，只留新增 |
