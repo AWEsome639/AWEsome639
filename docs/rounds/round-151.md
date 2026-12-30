@@ -4,7 +4,7 @@
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/rBp3RhA7GT" alt="两排极细的半透明薄玻璃竖片错开立在同一片暗场上，前排较短后排较高，两排之间透出一道窄而亮的薄荷绿光缝，一条电蓝细线自左下斜穿过去" width="880"></p>
 
-<p align="center"><i>两排错开立着，中间那道缝才看得见光——计数与清单两头对上了，就是这个意思。外链为 30 天签票，到期需替换。</i></p>
+<p align="center"><i>两排错开立着，中间那道缝才看得见光——计数和清单两头对上了，就是这个意思。外链为 30 天签票，到期需替换。</i></p>
 
 ## 改了什么
 
@@ -25,7 +25,7 @@
 ## 复核
 
 - sitemap：线上 19531，blob `ac19a887`，回拉 `cmp` 零差异；`<image:image>` 70、`<url>` 16；Python `ElementTree` 解析通过。
-- README：线上 7373，blob `b42709dd`，回拉 `cmp` 零差异；`diff` 对旧版只报两处（新增四行 figure 与 `sixty-nine` → `seventy`），无计划外改动。
+- README：线上 7373，blob `b42709dd`，回拉 `cmp` 零差异；`diff` 对旧版只报两处（新增四行 figure 和 `sixty-nine` → `seventy`），无计划外改动。
 - 两份新稿的「与」「把」均为零。
 
 ## 生图清单
@@ -41,7 +41,7 @@
 
 - **已清**：sitemap 欠 `SulahvdVQ6`；README 计数停在 sixty-nine。
 - **下一轮**：`now.html` 最近四轮推到 144–149，「四件在动」第四条台账行跟到最近一份；表体仍欠一张新图可落。
-- **还欠**：主页 `README.md` 徽章 `Map-15 pages` 与五入口表的「十五页」；`docs/rounds/README.md` 第 77 行缺前半句、表体止于 121。
+- **还欠**：主页 `README.md` 徽章 `Map-15 pages` 和五入口表的「十五页」；`docs/rounds/README.md` 第 77 行缺前半句、表体止于 121。
 - **blocked**：主台账 41KB；归档只到 R23；`writing.html`；`cad2bim-final` 缺 description。
 
 ## commit 表
