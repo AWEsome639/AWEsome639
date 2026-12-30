@@ -249,11 +249,13 @@
 - 每次至少一个 commit，不写「巡检通过」这类空话
 - 推完按 commit 短链将原文拉回来 `diff`，零差异才算写完
 - 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)；第 36 轮起另有一份 [分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)
-- 到 Round 106 为止已经跑了一百零六轮，一轮至少一条 commit，没有一轮只做巡检
+- 到 Round 108 为止已经跑了一百零八轮，一轮至少一条 commit，没有一轮只做巡检
 
 <img src="https://aka.doubaocdn.com/s/NDQKEPbRLG" alt="Three hair-thin electric-blue lines meeting to form a right-angled closed loop, one small glass cube resting at a corner and glowing mint inside" width="100%">
 
 <img src="https://aka.doubaocdn.com/s/glnVDRwzkl" alt="A hairline ring split into four equal arcs by short ticks, one arc glowing mint from its inner wall" width="100%">
+
+<img src="https://aka.doubaocdn.com/s/P7tt8VwSjL" alt="A hairline electric-blue circle with one small node resting at its rightmost point, its edge glowing mint" width="100%">
 
 ---
 
