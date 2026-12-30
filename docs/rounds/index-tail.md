@@ -41,6 +41,7 @@
 | 184 | `essay-harness.html`、`docs/reading-map.md` | 前者 nav 补 Now 并新开「这个类比什么时候别用」（能用 / 别用 / 只用前半句三行表）；后者追平 R183 两页、同步本行、重写「只有一页不进 nav」那句；首笔三处形近字等长替换，下一笔订正 | 13,909 → 15,628 · `9afc90d`（错件 `5b843da`）；16,253 → 18,239 · `8a6ab247` |
 | 185 | `essay-harness.html`、`essay-harness-cost.html` | 前者 nav 补 One More；后者 nav 补 One More 与 Essay 003/004、Colophon 与 Now 换到同序、页尾点名系列另两篇；两页内联时共 11 处「把」落成「将」（等长，逐页 diff 才见） | 15,628 → 15,668 · `52ae49c`；13,343 → 13,723 · `8f2cf6f` |
 | 186 | `essay-gates.html`、`essay-payoff.html` | 前者 nav 补 Essay 004、页尾点名另三篇、JSON-LD 挂 `isPartOf`；后者 nav 补 One More、Colophon/Now 换位、页尾点名另三篇、同挂 `isPartOf`；004 六处「把」落「将」，003 系列句初稿误带两个「把」改回 | 13,325 → 13,949 · `fbe1b39`；14,370 → 14,907 · `1dd456b` |
+| 187 | `essay-harness.html`、`essay-harness-cost.html`、`docs/reading-map.md` | 前两页各在 JSON-LD 里补一句 `isPartOf`，四篇 Essay 的系列归属至此全齐、且都不含自指链接；reading-map 一次追平 R185 与 R186 的十六行表与五层台账，并改掉那句「十页带 Now」的旧统计——现十一页带、五页不带 | 15,668 → 15,801 · `7467bfa`；13,723 → 13,856 · `201f006`；18,239 → 20,329 · `6d2311b` |
 
 ## 维护口径
 
