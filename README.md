@@ -249,8 +249,15 @@
 - 每次至少一个 commit，不写「巡检通过」这类空话
 - 推完按 commit 短链将原文拉回来 `diff`，零差异才算写完
 - 每轮改了什么、为什么、commit 短 SHA 都记在 [优化台账](https://github.com/AWEsome639/AWEsome639/blob/main/docs/optimization-log.md)；第 36 轮起另有一份 [分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)
-- 每轮的配图都存了一份本地底库（现 195 张），页面里只热链短链，30 天签票到期会换
-- 到 Round 123 为止已经跑了一百二十三轮，一轮至少一条 commit，没有一轮只做巡检
+- 每轮的配图都存了一份本地底库（现 218 张），页面里只热链短链，30 天签票到期会换
+- 到 Round 136 为止已经跑了一百三十六轮，一轮至少一条 commit，没有一轮只做巡检
+- 页数、轮次、底库三样计数各只有一个出处：站点页数看首页的导航条，轮次看[分轮记录索引](https://github.com/AWEsome639/AWEsome639/blob/main/docs/rounds/README.md)，底库看本地 `covers/` 的目录数；三处对不上时，先照线上页面改齐文案，再补台账
+
+<p align="center">
+  <img src="https://aka.doubaocdn.com/s/ICgVOUOP4j" width="100%" alt="一根极细的电蓝水平基线上并排三道等距的短刻痕，最右那道正下方压着一枚极小玻璃方块，方块内壁透薄荷绿">
+</p>
+
+三处刻痕、一条基线：数字只管往上走，位置得一直对齐。
 
 <img src="https://aka.doubaocdn.com/s/NDQKEPbRLG" alt="Three hair-thin electric-blue lines meeting to form a right-angled closed loop, one small glass cube resting at a corner and glowing mint inside" width="100%">
 
