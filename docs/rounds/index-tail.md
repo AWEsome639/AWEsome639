@@ -38,6 +38,7 @@
 | 181 | `docs/reading-map.md`、`essay-gates.html` | 前者追平 R180（essays 行 15,522 / `0d0991a5`、逐轮 145 份、补记 6,968 / 二十八行、时点句改 Round 180）；后者新开第六节「自己写页面时，闸门只有一个指标」，nav 补 One More 与 Now，JSON-LD 补 dateModified | reading-map 13,306 → 14,198 · `bc92e193`；essay-gates 11,233 → 13,325 · `48951f09` |
 | 182 | `onemore.html`、`docs/reading-map.md` | 前者第五节封口（Map 已成第五条进路）并新开「三个容易问错的问题」；后者同步 R182；首笔将那页整篇改写，下一笔逐字写回 | onemore 12,154 → 13,616 · `ba294ae`；reading-map 14,198 → 16,253 · `853bc14c`（错件 `b9aacc46`） |
 | 183 | `essay-harness-cost.html`、`essay-payoff.html` | 前者新开第六节「便宜一个数量级在什么情况下不成立」三种反向情形；后者新开第五节「这四个数怎么自己核一遍」（84=72+6+1+3+1+1、84−18=66、7÷190≈3.7%）；两页 nav 补 Now、JSON-LD 补 dateModified；首笔内容未送达成空提交，同参数重推落地 | 11,853 → 13,343 · `17bc374`；12,670 → 14,370 · `d4260d9`（空提交 `b4c12be`） |
+| 184 | `essay-harness.html`、`docs/reading-map.md` | 前者 nav 补 Now 并新开「这个类比什么时候别用」（能用 / 别用 / 只用前半句三行表）；后者追平 R183 两页、同步本行、重写「只有一页不进 nav」那句；首笔三处形近字等长替换，下一笔订正 | 13,909 → 15,628 · `9afc90d`（错件 `5b843da`）；16,253 → 18,239 · `8a6ab247` |
 
 ## 维护口径
 
