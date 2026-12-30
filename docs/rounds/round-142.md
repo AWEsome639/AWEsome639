@@ -2,7 +2,7 @@
 
 日期：2026-12-30
 
-<p align="center"><img src="https://aka.doubaocdn.com/s/z3BHxD3b5H" alt="三片极薄半透明玻璃竖板立在一条极细电蓝基线上，自左向右逐片降低变薄，最右一片几乎贴地，片顶与片缘浮着一层薄荷绿内壁光" width="880"></p>
+<p align="center"><img src="https://aka.doubaocdn.com/s/z3BHxD3b5H" alt="三片极薄半透明玻璃竖板立在一条极细电蓝基线上，自左向右逐片降低变薄，最右一片几乎贴地，片顶和片缘浮着一层薄荷绿内壁光" width="880"></p>
 
 <p align="center"><i>三片逐次变矮变薄，最矮那片仍留一线光——一件事做到最省的样子时，往往只剩这一线。外链为 30 天签票，到期需替换。</i></p>
 
@@ -38,9 +38,9 @@
 
 ## 待办池快照
 
-- **已清**：sitemap 的 projects 块图数与站点仓 README 那个数，两件同轮做完。
-- **还欠**：`map.html` 十六页改造（h1、页面清单补 onemore、轮次表补 118–141、两张图注改口、`N1QOvytcVJ` 待落地）；改完再统一徽章 `Map-15 pages` 与主页五入口表口径。
-- **还欠**：`now.html` 台账行与最近四轮停在 R137，现已到 R142；图也可一并换。
+- **已清**：sitemap 的 projects 块图数和站点仓 README 那个数，两件同轮做完。
+- **还欠**：`map.html` 十六页改造（h1、页面清单补 onemore、轮次表补 118–141、两张图注改口、`N1QOvytcVJ` 待落地）；改完再统一徽章 `Map-15 pages` 和主页五入口表口径。
+- **还欠**：`now.html` 台账行和最近四轮停在 R137，现已到 R142；图也可一并换。
 - **还欠**：索引第 77 行前半句、表体 122–142 行、份数改写。
 - **blocked**：主台账 41KB（无局部 patch）；归档只到 R23；`writing.html`（需 gh 登录）；`cad2bim-final` 缺 description。
 
