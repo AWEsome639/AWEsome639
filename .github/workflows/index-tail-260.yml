@@ -1,0 +1,45 @@
+name: index-tail-260
+on:
+  push:
+    paths:
+      - .github/workflows/index-tail-260.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          p = 'docs/rounds/index-tail.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 48199
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '61cf904c1a6f1c14c90f4551fac94cb6068b2e01'
+          L = s.split('\n')
+          assert L[118].startswith('| 259 |')
+          assert L[119] == ''
+          row = ('| 260 | `docs/rounds/index-tail.md`、站点 `now.html`、`index.html`、`docs/reading-map.md`、'
+                 '`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-260.md` | '
+                 '前者补第 259 行、页首记号不动；次两者同一支 workflow：Now 台账句推到 `round-259.md`、'
+                 '二百二十四份、一百一十行，四轮换底 256–259，首页 `Latest` 改「最近八轮」并指到 `round-259`；'
+                 '再次三份台账同笔换数，全站合计 340,885；末者建档 '
+                 '| index-tail 47,259 → 48,199 · `adac45e`；now 21,003 → 21,057 与 index 18,695 → 18,757 · `c4e2232`；'
+                 'reading-map 43,174、shortlink 8,353、site-nav-audit 6,097 · `2e09876`；round-260 新建 4,747 · `4ce4f8f` |')
+          L.insert(119, row)
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 48913
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '1f8029249c3e3586c8f1ed94dddae75cd3cb73dd'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): 补记页补第 260 行"
+          git push
