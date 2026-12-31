@@ -1,0 +1,41 @@
+name: round265-commit-list
+on:
+  push:
+    paths:
+      - .github/workflows/round265-commit-list.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          def bl(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          O = base64.b64decode('77yINDUsMzcwIOKGkiA0NSw2MjjvvIkKCiMjIOeUn+Wbvg==').decode('utf-8')
+          A = base64.b64decode('77yINDUsMzcwIOKGkiA0NSw2MjjvvIkKLSBgN2RiMzhkNmAg5bu65qGj6JC95bqT77yIYHJvdW5kLTI2NS5tZGDvvIw0LDYxMe+8iQotIGA0MzZiMmYxYCDlu7rmoaMgd29ya2Zsb3cg6JC95bqT77yIYHJvdW5kLTI2NS1wdWJsaXNoLWNoZWNrcy55bWxg77yJCi0gYDI0YzJmYWZgIOW7uuaho+ihpeWIsOaguOWvueWNlemCo+eslO+8iDQsNjExIOKGkiA1LDUwN++8iQoK5bu65qGj5Lik56yU5LiO5YW2IHdvcmtmbG93IOS4gOeslOWcqCBSb3VuZCAyNjYg6KGl5YiX77yM5q2k5YmN5ryP6K6w44CCCgojIyDnlJ/lm74=').decode('utf-8')
+          p = 'docs/rounds/round-265.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 5507 and bl(p) == '0b1ff0bb916b3b3a821e6f2f5ad6bccfbc3de5f8'
+          assert s.count(O) == 1
+          s = s.replace(O, A)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 5766
+          assert bl(p) == 'd6a3b9c99555ead3c6267e357cbd5816de5c532a'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-265.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): complete round 265 commit list"
+          git push
