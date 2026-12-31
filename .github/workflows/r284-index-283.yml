@@ -1,0 +1,64 @@
+name: r284-index-283
+on:
+  push:
+    paths:
+      - '.github/workflows/r284-index-283.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8').write(s)
+
+          ROW = '| 283 | 站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-283.md` | 索引两页接上第 282 行（补记页表行一百三十二 → 一百三十三、主索引份数句推到 Round 282 / 二百四十七份）；站点三页跟着走：map 补第 282 行、表后句改到第 282 行并注明补行轮次，Now 四卡整块换 279–282、台账句到 `round-282.md`、一百三十三行、六万八千七百一十五字节；三份描述型台账收口到 354,284；末者建档，因内联誊写掉字另补一刀订正 | index-tail 68,715 → 70,109、主索引 96,784 → 97,375 · 落库号见下条订正；map 71,455 → 71,847、now 21,498 → 21,550、index 22,984 → 23,229 · `42d2a28`；三份台账 · `80d6628`；round-283 新建 5,040 · `2ced433`（订正 `cfce1b6`） |'
+          NOTE = '> 订正（Round 284）：本页第 279 至 282 行与主索引同几行的数、号都错开了一轮。按 `git ls-tree -l` 逐号复核，真值链是 `935a367` 64,407 / 94,660、`11beae1` 65,292 / 95,116、`2c6a88b` 66,326 / 95,572、`a1f40b7` 67,133 / 95,976、`66f3dd3` 67,924 / 96,380、`8be7c21` 68,715 / 96,784，读表以这条链为准。第 283 行的落库号这一刻还写不出来——那一笔的提交在写下时尚未存在，留到 Round 285 的一行里补。原字一律不改。'
+          M = '| 283 | 2027-01-01 | [round-283.md](round-283.md) | 索引两页接上第 282 行：补记页 67,924 → 68,715、主索引 96,380 → 96,784、份数句到二百四十七份（`8be7c21`）；站点三页推前，map 71,455 → 71,847、Now 21,498 → 21,550、首页 22,984 → 23,229（`42d2a28`）；三份描述型台账收口到十六页合计 354,284（`80d6628`）；建档 5,040（`2ced433`，订正 `cfce1b6`） |'
+
+          p = 'docs/rounds/index-tail.md'
+          s = rd(p)
+          assert s.count('| 283 |') == 0, '283 already there'
+          L = s.split('\n')
+          i282 = [k for k, l in enumerate(L) if l.startswith('| 282 |')]
+          assert len(i282) == 1, i282
+          L.insert(i282[0] + 1, ROW)
+          s = '\n'.join(L)
+          assert s.count('\n\n## 维护口径') == 1
+          s = s.replace('\n\n## 维护口径', '\n' + NOTE + '\n\n## 维护口径')
+          wr(p, s)
+
+          q = 'docs/rounds/README.md'
+          t = rd(q)
+          assert t.count('Round 36 到 Round 282，共二百四十七份') == 1
+          t = t.replace('Round 36 到 Round 282，共二百四十七份', 'Round 36 到 Round 283，共二百四十八份')
+          assert t.count('也按顺序并入。') == 1
+          t = t.replace('也按顺序并入。', '也按顺序并入。表内第 279 至 281 行的落库号也各引了上一笔，真值链写在 `docs/rounds/index-tail.md` 表后的订正条里，读表以那条为准，原字不改。')
+          TL = t.split('\n')
+          i282r = [k for k, l in enumerate(TL) if l.startswith('| 282 |')]
+          assert len(i282r) == 1, i282r
+          TL.insert(i282r[0] + 1, M)
+          t = '\n'.join(TL)
+          wr(q, t)
+
+          for f, sz, sh in [('docs/rounds/index-tail.md', 70109, '398b41afe65849a0056791240d1ef93816d1acb4'),
+                            ('docs/rounds/README.md', 97375, '6a36a4b8aa17471536a4cd7c9a458105b7162a51')]:
+              b = open(f, 'rb').read()
+              assert len(b) == sz, (f, len(b))
+              assert hashlib.sha1(b).hexdigest() == sh, (f, hashlib.sha1(b).hexdigest())
+          print('gates ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git commit -m 'docs index to 283'
+          git push origin main
