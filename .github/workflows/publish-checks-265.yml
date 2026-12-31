@@ -1,0 +1,39 @@
+name: publish-checks-265
+on:
+  push:
+    paths:
+      - .github/workflows/publish-checks-265.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          P = base64.b64decode('Um91bmQgMjY0IOi1t++8jOi/meS4gOiKgueahOiEmuacrOaNouS6huWGmeazle+8muWGheW1jOeahCBweXRob24g5Li75L2T5YWo6YOo6JC95oiQIEFTQ0lJ77yM5Lit5paH5Liy5LiA5b6L5YWIIGBiYXNlNjQuYjY0ZW5jb2RlYO+8jOiEmuacrOmHjOeUqCBgZCgnPGI2ND4nKWAg6Kej5Ye644CC5aW95aSE5pyJ5Lik5p2h4oCU4oCUWUFNTCDmlbTku73okL3lnKggQVNDSUkg5YaF77yM5o6o6YCB5YmN5ZCOIGBncmVwYCDlsLHog73noa7orqQgYGFsbChvcmQoYykgPCAxMjgpYO+8jOS4jeWGjeaLheW/g+S4reaWh+mAkOWtl+i9rOW9leWHuumUme+8m+mUmuS4suS4juaWsOWinuauteiQveS5n+aMieWQjOS4gOazleWtkOiXj+i/myBiYXNlNjTvvIzmlLnliqjml7blj6rnrpflrZfoioLkuI4gYmxvYu+8jOato+aWh+S4gOWtl+S4jeaJi+aKhOOAglIyNjQg5LiOIFIyNjUg5Lik6L2u5YWx5YWr5pSvIHdvcmtmbG93IOmDveaMiei/meS4quWGmeazleiQveW6k++8jOmAkOeslOWbnuaLiSBgY21wYCDlhajov4fjgII=').decode('utf-8')
+          p = 'docs/publish-checks.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 14125
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == 'e44a1ae67ceacb3425919fb65440b04d93c242d5'
+          assert s.endswith('\n')
+          assert s.count(P) == 0
+          s = s + P + '\n'
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 14644
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == 'c4db0eeb0132c2952e27bf467f509924e2e1cb50'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/publish-checks.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: publish-checks notes the ascii payload form"
+          git push
