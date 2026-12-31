@@ -1,0 +1,42 @@
+name: rounds-readme-262
+on:
+  push:
+    paths:
+      - .github/workflows/rounds-readme-262.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          p = 'docs/rounds/README.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 87636
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '4966a170960e629e8637661ec3856cdac07777dd'
+          L = s.split('\n')
+          assert 370 == len(L)
+          assert L[245].startswith('| 259 |')
+          assert L[246].startswith('| 260 |')
+          assert L[247] == ''
+          row = '| 261 | 2026-12-31 | [round-261.md](round-261.md) | 补记页补第 260 行、表行一百一十一；主索引表体接上 259 与 260 两行、份数句推到 Round 261 / 二百二十六份；Now 台账句推到 `round-260.md`、四轮换底 257–260，首页 `Latest` 改「最近九轮」、份数 225；三份台账同笔换数，全站合计 341,158；建档 |'
+          assert len(row.split('\n')) == 1
+          L[247:247] = [row]
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 88004
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == 'ca734c42d71bc1b02647a799bc29d079b9129c6e'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): 主索引表体接上第 261 行"
+          git push
