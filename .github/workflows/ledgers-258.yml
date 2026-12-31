@@ -1,0 +1,80 @@
+name: ledgers-258
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-258.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          def rd(p):
+              return io.open(p, encoding='utf-8').read()
+
+          def wr(p, s):
+              io.open(p, 'w', encoding='utf-8').write(s)
+
+          def h(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          def sub(s, o, n):
+              assert s.count(o) == 1, o[:40]
+              return s.replace(o, n)
+
+          # 1. docs/shortlink-inventory.md
+          p = 'docs/shortlink-inventory.md'
+          s = rd(p)
+          assert len(s.encode()) == 7340
+          s = sub(s, '时点：Round 257（2026-12-31）。', '时点：Round 258（2026-12-31）。')
+          s = sub(s, '页面合计 340,594 字节。', '页面合计 340,591 字节。')
+          s = sub(s, '| `now.html` | 20,941 | 26 | 24 |', '| `now.html` | 21,001 | 26 | 24 |')
+          s = sub(s, '| `index.html` | 18,582 | 19 | 18 |', '| `index.html` | 18,519 | 19 | 18 |')
+          a = '；十六页正文自 R255 起未动，逐页现量合计仍 340,594，处数二百六十七、逐页相加二百三十二、去重一百七十一三个数一个没动。'
+          s = sub(s, a, a + '\n\n- Round 258 再回核一次：R258 动的是站点两页——`now.html` 的「最近四轮」从 249–252 换到 254–257、台账句推到 `round-257.md`，到 21,001；`index.html` 的 `Latest` 一段重写、分轮链接改指 `round-257`，到 18,519；合计随之改到 340,591，处数二百六十七、逐页相加二百三十二、去重一百七十一三个数依旧未动。')
+          wr(p, s)
+          assert len(rd(p).encode()) == 7730
+          assert h(p) == 'c6db65b60409278f432002616180388e7200fb1f', h(p)
+
+          # 2. docs/reading-map.md
+          p = 'docs/reading-map.md'
+          s = rd(p)
+          assert len(s.encode()) == 41905
+          s = sub(s, '当轮（Round 257）的', '当轮（Round 258）的')
+          s = sub(s, '| 首页 | `index.html` | 18,582 | `3af2dd8` |', '| 首页 | `index.html` | 18,519 | `68d0930` |')
+          s = sub(s, '| Now | `now.html` | 20,941 | `3af2dd8` |', '| Now | `now.html` | 21,001 | `68d0930` |')
+          s = sub(s, '`docs/shortlink-inventory.md`（7,340 ', '`docs/shortlink-inventory.md`（7,730 ')
+          a2 = '写明十六页正文自 R255 起未动、合计仍 340,594。'
+          s = sub(s, a2, a2 + '\n\nRound 258 翻新站点两页，本页十六行与合计随后跟到 340,591。`now.html` 的「最近四轮」从 249–252 换到 254–257、台账句推到 `round-257.md` 与「一百零六行、四万五千五百零八字节，已排到第 255 行」（20,941 – 21,001，`68d0930`）；`index.html` 的 `Latest` 一段按 R253–R257 的实情重写、分轮链接改指 `round-257`（18,582 – 18,519，`68d0930`），两页同笔落库。这一页与短链清单、审计单同轮将 Now 与首页两行、合计一并追平；短链清单到 7,730。')
+          wr(p, s)
+          assert len(rd(p).encode()) == 42467
+          assert h(p) == '044cc628f3242d0b3557f11c09605c541ae20780', h(p)
+
+          # 3. docs/site-nav-audit.md
+          p = 'docs/site-nav-audit.md'
+          s = rd(p)
+          assert len(s.encode()) == 5263
+          s = sub(s, '2026-12-31 Round 256 复测。', '2026-12-31 Round 258 复测。')
+          s = sub(s, '| `index.html` | 18,582 | 16 | — |', '| `index.html` | 18,519 | 16 | — |')
+          s = sub(s, '| `now.html` | 20,941 | 11 |', '| `now.html` | 21,001 | 11 |')
+          s = sub(s, '十六页在 R256 复测时合计 340,594。', '十六页在 R258 复测时合计 340,591。')
+          a3 = '§四 末条与页首时点句一并更新。其余十五行的字节与条数照 R254 复测值，未动。'
+          s = sub(s, a3, a3 + '\n- R258（2026-12-31）：站点 `now.html` 20,941 → 21,001、`index.html` 18,582 → 18,519（`68d0930`），本表首页与 Now 两行的字节跟着换；十六页合计随之由 340,594 收到 340,591，§四 末条与页首时点句一并更新。nav 与缺口两栏照 R256 实测，未动。')
+          wr(p, s)
+          assert len(rd(p).encode()) == 5563
+          assert h(p) == '4fb4db6d89573be3e5da6579431faa354cd0b176', h(p)
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/shortlink-inventory.md docs/reading-map.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: 三份台账追到站点两页新字节与本轮合计"
+          git push
