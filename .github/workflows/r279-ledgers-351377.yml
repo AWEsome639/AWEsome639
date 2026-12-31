@@ -1,0 +1,92 @@
+name: r279-ledgers-351377
+on:
+  push:
+    paths:
+      - .github/workflows/r279-ledgers-351377.yml
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          SL = 'docs/shortlink-inventory.md'
+          RM = 'docs/reading-map.md'
+          NA = 'docs/site-nav-audit.md'
+
+
+          def raw(p):
+              return open(p, 'rb').read().decode('utf-8')
+
+
+          def rep(s, a, b):
+              assert s.count(a) == 1, (a[:60], s.count(a))
+              return s.replace(a, b)
+
+
+          # ---- 短链清单 ----
+          s = raw(SL)
+          assert len(s.encode()) == 16221
+          s = rep(s, '时点：Round 278（2027-01-01）。十六页正文，二百六十七处图床短链；逐页唯一值相加二百三十二个，全站去重一百七十一个（差额正是跨页共用的六十一枚）；页面合计 350,651 字节。',
+                  '时点：Round 279（2027-01-01）。十六页正文，二百六十七处图床短链；逐页唯一值相加二百三十二个，全站去重一百七十一个（差额正是跨页共用的六十一枚）；页面合计 351,377 字节。')
+          s = rep(s, '| `map.html` | 69,792 | 24 | 22 |', '| `map.html` | 70,223 | 24 | 22 |')
+          s = rep(s, '| `now.html` | 21,352 | 26 | 24 |', '| `now.html` | 21,347 | 26 | 24 |')
+          s = rep(s, '| `index.html` | 21,849 | 19 | 18 |', '| `index.html` | 22,149 | 19 | 18 |')
+          assert s.endswith('\n')
+          s = s + ('- Round 279 换数到 R279 截面：`map.html` 补第 278 行、表后句改到第 278 行并注明这一行是 R279 补的、到 70,223；`now.html` 的四张卡从 274–277 换到 275–278、到 21,347（比被挤掉的 274 那张短 5 字节，那张带两处 sha）；`index.html` 的 `Latest` 改「最近二十六轮」、份数到 243、到 22,149（三页同笔 `1146c34`）；索引两页接上第 277 行、到 65,292 与 95,116（`11beae1`），主索引份数句推到 Round 278 / 二百四十三份；核对单补「自指数字用定值迭代」一段、到 18,109（`d250665` 推脚本）。十六页合计 350,651 → 351,377。\n')
+          open(SL, 'w', encoding='utf-8').write(s)
+          SL_N = len(s.encode())
+          print(SL, SL_N)
+
+          # ---- 阅读地图 ----
+          r = raw(RM)
+          assert len(r.encode()) == 53892
+          r = rep(r, '（Round 278）的 `wc -c` 实测值', '（Round 279）的 `wc -c` 实测值')
+          r = rep(r, '| 首页 | `index.html` | 21,849 | `b949dff` |', '| 首页 | `index.html` | 22,149 | `1146c34` |')
+          r = rep(r, '| Map | `map.html` | 69,792 | `b949dff` |', '| Map | `map.html` | 70,223 | `1146c34` |')
+          r = rep(r, '| Now | `now.html` | 21,352 | `b949dff` |', '| Now | `now.html` | 21,347 | `1146c34` |')
+          r = rep(r, '94,660 字节 | 一轮一行，表体止于第 277 行', '95,116 字节 | 一轮一行，表体止于第 278 行')
+          r = rep(r, '64,407 字节，表行一百二十八条（含表头两行，数据 153–277，另有一行是第 225 行的归属订正）',
+                  '65,292 字节，表行一百二十九条（含表头两行，数据 153–278，另有一行是第 225 行的归属订正）')
+          r = rep(r, '| 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 277 行 |', '| 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 278 行 |')
+          r = rep(r, '`docs/publish-checks.md`（15,998 字节）', '`docs/publish-checks.md`（18,109 字节）')
+          r = rep(r, '`docs/shortlink-inventory.md`（16,221 字节）', '`docs/shortlink-inventory.md`（' + format(SL_N, ',') + ' 字节）')
+          assert r.endswith('\n')
+          r = r + ('\nRound 279 将「先表、再页、后台账」再走一遍，三处的数都换到 R278 落地后的那个截面。这一轮多了一处自指：补记页要写自己的新字节、主索引也要写自己的新字节，两页的行里又互引对方那一个数，四个数在动笔之前一个都不知道；解法是留占位符、跑定值迭代，记在 `docs/publish-checks.md` 第七段末。索引两页接上第 277 行，补记页 64,407 → 65,292、主索引 94,660 → 95,116、份数句推到 Round 278 / 二百四十三份（`11beae1`）；站点三页随后跟上——`map.html` 补第 278 行、表后句改到第 278 行并注明这一行是 R279 补的、到 70,223，`now.html` 四卡换到 275–278（比上一版短 5 字节，被挤掉的 274 那张带两处 sha）、到 21,347，`index.html` 的 `Latest` 改「最近二十六轮」、份数到 243（比上一版长 300 字节，长在多出来的 R278 那一笔）、到 22,149（三页同笔 `1146c34`）。核对单同时补上「自指数字用定值迭代」这一段、到 18,109（`d250665` 推脚本）。三份描述型台账收在本笔，十六页合计 350,651 → 351,377（+431 −5 +300）。\n')
+          open(RM, 'w', encoding='utf-8').write(r)
+          print(RM, len(r.encode()))
+
+          # ---- 导航审计 ----
+          n = raw(NA)
+          assert len(n.encode()) == 13138
+          n = rep(n, '| `index.html` | 21,849 | 16 | — |', '| `index.html` | 22,149 | 16 | — |')
+          n = rep(n, 'R278 补第 277 行）', 'R278 补第 277 行，R279 补第 278 行）')
+          n = rep(n, '| `map.html` | 69,792 | 12 |', '| `map.html` | 70,223 | 12 |')
+          n = rep(n, '| `now.html` | 21,352 | 11 | — （首页写作 `./`） |', '| `now.html` | 21,347 | 11 | — （首页写作 `./`） |')
+          n = rep(n, 'R278 复算 350,651。', 'R278 复算 350,651，R279 复算 351,377。')
+          assert n.endswith('\n')
+          n = n + ('\n- R279（2027-01-01）：`map.html` 轮次表接上第 278 行、到 70,223，`now.html` 的四张卡换到 275–278、到 21,347（比被挤掉的 274 那张短 5 字节），`index.html` 的 `Latest` 改「最近二十六轮」、到 22,149（三页同笔 `1146c34`）；索引两页接上第 277 行、到 65,292 与 95,116（`11beae1`）；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。\n')
+          open(NA, 'w', encoding='utf-8').write(n)
+          print(NA, len(n.encode()))
+
+          EXP = {'docs/shortlink-inventory.md': (16868, '624d816d63e36ad0e7a72fd2ead2e20d9f51163e'),
+                 'docs/reading-map.md': (55079, '9409bf30874c7920517bd32aafe2973c0ee049e0'),
+                 'docs/site-nav-audit.md': (13620, 'ad77b73a3eb6061f2b127a30048476bce65115d4')}
+          for p, (n, h) in EXP.items():
+              b = raw(p).encode()
+              assert len(b) == n, (p, len(b), n)
+              assert hashlib.sha1(b).hexdigest() == h, (p, hashlib.sha1(b).hexdigest())
+          print('gate ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/shortlink-inventory.md docs/reading-map.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: ledgers to 351377"
+          git push
