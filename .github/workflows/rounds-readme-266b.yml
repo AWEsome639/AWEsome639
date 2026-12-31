@@ -1,0 +1,42 @@
+name: rounds-readme-266b
+on:
+  push:
+    paths:
+      - .github/workflows/rounds-readme-266b.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          def bl(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          O = base64.b64decode('Um91bmQgMzYg5YiwIFJvdW5kIDI2Ne+8jOWFseS6jOeZvuS4ieWNgeS7ve+8jA==').decode('utf-8')
+          N = base64.b64decode('Um91bmQgMzYg5YiwIFJvdW5kIDI2Nu+8jOWFseS6jOeZvuS4ieWNgeS4gOS7ve+8jA==').decode('utf-8')
+          p = 'docs/rounds/README.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 89661 and bl(p) == 'e8e4385818d357cf199edc6d0da76938781c8eec'
+          assert s.count(O) == 1
+          assert len(N.encode()) > len(O.encode())
+          s = s.replace(O, N)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 89664
+          assert bl(p) == '93c2a21f664a42bafdd70b985e460b5903001981'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): count to 231"
+          git push
