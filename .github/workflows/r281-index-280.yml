@@ -1,0 +1,63 @@
+name: r281 index rows to 280
+on:
+  push:
+    paths:
+      - '.github/workflows/r281-index-280.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: edit
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          T = 'docs/rounds/index-tail.md'
+          R = 'docs/rounds/README.md'
+          OLD = 'Round 36 到 Round 279，共二百四十四份，'
+          NEW = 'Round 36 到 Round 280，共二百四十五份，'
+          ROW_T = '| 280 | 站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-280.md` | 索引两页接上第 279 行（补记页表行一百三十、主索引份数句推到 Round 279 / 二百四十四份）；站点三页跟着走：map 补第 279 行、表后句改到第 279 行并注明补行轮次，Now 四卡整块换 276–279 并改成由新到旧、台账句到 `round-279.md`、一百三十行、六万六千三百二十六字节；三份描述型台账收口到 352,270；末者建档 | index-tail 66,326 → 67,133、主索引 95,572 → 95,976 · `2c6a88b`；map 70,223 → 70,666、now 21,347 → 21,458、index 22,149 → 22,488 · `9576275`；三份台账 · `45ae917`；round-280 新建 6,348 · `b361d3a` |'
+          ROW_R = '| 280 | 2027-01-01 | [round-280.md](round-280.md) | 索引两页接上第 279 行：补记页 66,326 → 67,133、主索引 95,572 → 95,976、份数句到二百四十五份（`2c6a88b`）；站点三页推前，map 70,223 → 70,666、Now 21,347 → 21,458、首页 22,149 → 22,488（`9576275`）；三份描述型台账收口到十六页合计 352,270（`45ae917`）；建档 6,348（`b361d3a`） |'
+
+
+          def sha1(p):
+              return hashlib.sha1(open(p, 'rb').read()).hexdigest()
+
+
+          t = open(T, encoding='utf-8').read()
+          r = open(R, encoding='utf-8').read()
+          assert t.count('\n| 279 | ') == 1
+          assert r.count('\n| 279 | 2027-01-01 |') == 1
+          assert r.count(OLD) == 1
+          assert '@@' not in ROW_T and '@@' not in ROW_R
+          assert r.count(NEW) == 0
+
+          Lt = t.split('\n')
+          i = [k for k, l in enumerate(Lt) if l.startswith('| 279 | ')][0]
+          assert Lt[i + 1] == '' and Lt[i + 2] == ''
+          Lr = r.split('\n')
+          j = [k for k, l in enumerate(Lr) if l.startswith('| 279 | 2027-01-01 |')][0]
+          assert Lr[j + 1] == ''
+
+          ct = '\n'.join(Lt[:i + 1] + [ROW_T] + Lt[i + 1:])
+          cr = '\n'.join([l.replace(OLD, NEW) if l == Lr[18] else l for l in Lr[:j + 1]] + [ROW_R] + Lr[j + 1:])
+
+          open(T, 'w', encoding='utf-8').write(ct)
+          open(R, 'w', encoding='utf-8').write(cr)
+
+          assert len(ct.encode()) == 67133, len(ct.encode())
+          assert sha1(T) == '2a66f0d4e301323ea3fa1b49016b2c67d087d4a3', sha1(T)
+          assert len(cr.encode()) == 95976, len(cr.encode())
+          assert sha1(R) == 'cb8a640b66485fff40d54d081412fb5d69d13de1', sha1(R)
+          print('index pages ok', len(ct.encode()), len(cr.encode()))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: index pages to row 280'
+          git push
