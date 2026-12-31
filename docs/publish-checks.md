@@ -88,3 +88,4 @@ Round 248 添一条实证，讲的是「CSS 里的百分号照原文抄」：`do
 Round 250 实证两处：`docs/rounds/index-tail.md` 39,752 → 41,289 字节（`c2319e4` 推脚本、`2f3f1ab` CI 落库，blob `42d1caa8`），比已验证上限高一档而一次成；`now.html` 21,166 → 21,160（`b29e73d` + `fc90ce3`，blob `b67f44df`）。
 
 Round 251 实证一处：主索引 `docs/rounds/README.md` 38,128 → 83,028 字节（`a59d979` 推脚本、`d9feaf2` CI 落库，blob `11b8c2c1`），九十八行由补记页取行、日期用 `git log --diff-filter=A` 逐份问出；同一笔里补记页 41,289 → 42,920（blob `3d961a63`）。可见一支 workflow 能同时改几份文件，几份都落在同一条 commit 里。
+Round 264 起，这一节的脚本换了写法：内嵌的 python 主体全部落成 ASCII，中文串一律先 `base64.b64encode`，脚本里用 `d('<b64>')` 解出。好处有两条——YAML 整份落在 ASCII 内，推送前后 `grep` 就能确认 `all(ord(c) < 128)`，不再担心中文逐字转录出错；锚串与新增段落也按同一法子藏进 base64，改动时只算字节与 blob，正文一字不手抄。R264 与 R265 两轮共八支 workflow 都按这个写法落库，逐笔回拉 `cmp` 全过。
