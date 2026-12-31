@@ -1,0 +1,31 @@
+name: round256-typo
+on:
+  push:
+    paths:
+      - .github/workflows/round256-typo.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          p = 'docs/rounds/round-256.md'
+          s = open(p, encoding='utf-8').read()
+          a = '上一轮把站点侧'
+          b = '上一轮将站点侧'
+          assert s.count(a) == 1
+          s = s.replace(a, b)
+          assert s.count('把') == 1
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-256.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): 建档一处用字改正"
+          git push
