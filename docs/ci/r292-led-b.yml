@@ -1,0 +1,17 @@
+python3 - <<'PY'
+          import hashlib
+          EXPECT = {'docs/reading-map.md': (65779, 'ee821f8f64211b6f63258d1d69092d994a9317a0'), 'docs/site-nav-audit.md': (20719, 'c523548c1828805a74aea274cbc22fbf551fb1a7')}
+          OPS = [('docs/reading-map.md', [('表里的字节数是 2027-01-01 当轮（Round 291）的', '表里的字节数是 2027-01-01 当轮（Round 292）的'), ('| 首页 | `index.html` | 25,668 | `c20e38c` |', '| 首页 | `index.html` | 26,084 | `c9b113d` |'), ('| Map | `map.html` | 76,166 | `80cfc84` |', '| Map | `map.html` | 76,659 | `e10077f` |'), ('| Now | `now.html` | 21,694 | `670f361` |', '| Now | `now.html` | 21,767 | `e10077f` |'), ('| 主索引 | 同仓 `docs/rounds/README.md` | 100,397 字节 | 一轮一行，表体止于第 290 行 |', '| 主索引 | 同仓 `docs/rounds/README.md` | 101,098 字节 | 一轮一行，表体止于第 291 行 |'), ('| 补记 | 同仓 `docs/rounds/index-tail.md` | 78,230 字节，表行一百四十一条（含表头两行，数据 153–290，', '| 补记 | 同仓 `docs/rounds/index-tail.md` | 80,091 字节，表行一百四十二条（含表头两行，数据 153–291，'), ('| 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 290 行 |', '| 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 291 行 |'), ('`docs/publish-checks.md`（25,948 字节）', '`docs/publish-checks.md`（27,069 字节）'), ('`docs/shortlink-inventory.md`（25,126 字节）', '`docs/shortlink-inventory.md`（25,830 字节）'), ('86（+583 +2 +334），核对单另补两段（分推三支的取舍、手写子串 op 省去整行回显）到 25,948，短链总账到 25,126。', '86（+583 +2 +334），核对单另补两段（分推三支的取舍、手写子串 op 省去整行回显）到 25,948，短链总账到 25,126。\n\nRound 292 走第十四遍。索引两页接上第 291 行，补记页 78,230 → 80,091、主索引 100,397 → 101,098（`35e552b`），补记页表后另添「号与字节的取法」一节，讲字节从哪量、七位号与 blob 哈希为何不是一回事；站点三页跟到 76,659 / 21,767 / 26,084（`e10077f` 与 `c9b113d`），四份描述型台账与核对单收口到十六页合计 362,168（+493 +73 +416）。这一轮的岔子不在文字而在流程：载荷只写了取稿与改动两步、末尾的 commit 与 push 忘了拼，运行绿灯却一笔未落；补救没有重贴载荷，另推一支九百字节的 runner，读回同仓那份载荷、逐行剥十格、`exec` 执行，载荷与执行自此分开，核对单第七段记了这条。')])] + [('docs/site-nav-audit.md', [('| `index.html` | 25,668 | 16 | — |', '| `index.html` | 26,084 | 16 | — |'), ('| `map.html` | 76,166 | 12 | — （', '| `map.html` | 76,659 | 12 | — （'), ('R291 补第 290 行） |', 'R291 补第 290 行，R292 补第 291 行） |'), ('| `now.html` | 21,694 | 11 | — （首页写作 `./`） |', '| `now.html` | 21,767 | 11 | — （首页写作 `./`） |'), ('R291 复算 361,186。', 'R291 复算 361,186，R292 复算 362,168。'), ('285 行的落库号 `1803679` 并留下第 286 行的号；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。', '285 行的落库号 `1803679` 并留下第 286 行的号；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。\n\n- R292（2027-01-01）：`map.html` 轮次表接上第 291 行、到 76,659，`now.html` 的四张卡换到 288–291、到 21,767（两页同笔 `e10077f`）；`index.html` 的份数到 256、`Latest` 补 R291 一笔、到 26,084（`c9b113d`）；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。十六页合计 362,168。')])]
+          for path, ops in OPS:
+              s = open(path, encoding='utf-8').read()
+              for old, new in ops:
+                  if s.count(old) != 1:
+                      raise SystemExit('anchor count %d for %r' % (s.count(old), old[:40]))
+                  s = s.replace(old, new)
+              open(path, 'w', encoding='utf-8').write(s)
+          for path, (size, sha) in EXPECT.items():
+              data = open(path, 'rb').read()
+              assert len(data) == size, (path, len(data), size)
+              assert hashlib.sha1(data).hexdigest() == sha, path
+          print('OK')
+          PY
