@@ -1,0 +1,36 @@
+name: ledgers-257d
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-257d.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          p = 'docs/rounds/README.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 83064
+          o = 'Round 36 到 Round 255，共二百二十份'
+          assert s.count(o) == 1
+          s = s.replace(o, 'Round 36 到 Round 257，共二百二十二份')
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(io.open(p, encoding='utf-8').read().encode()) == 83067
+          got = subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+          assert got == 'bcd71c2480168c16025dbf5e70d1440a40975863', got
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): 主索引份数句推到 Round 257"
+          git push
