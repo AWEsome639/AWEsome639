@@ -57,6 +57,7 @@
 | 200 | `docs/reading-map.md`、`now.html`、`docs/rounds/index-tail.md` | 前一轮追死句子：reading-map 从二万一千八追到二万三千五，并订正 nav 段那句自相矛盾的话（`now.html` 不挂在公共 nav 上）；now 的最近四轮换 196–199、Round 195 整行挤出，台账句跟到 `round-199.md` 与「四十七行，已排到第 199 行」；补记补第 199 行。补记第 187 行「前两页」被写成「前三页」，等长、回执 size 相同而 blob 不同，回拉 diff 抓住后另开一笔写回 | reading-map 21,837 → 23,506 · `ef5745c`；now 20,886 → 20,994 · `e1cd8c7`；index-tail 14,466 → 14,993 · `f4fd1fa`（订正 `705b055`） |
 | 201 | `index.html`、`docs/rounds/index-tail.md`、`docs/rounds/round-201.md` | 首页 Latest 自 R199 起停了一轮，这一轮补上：Now 的最近四轮已到 196–199、台账句跟到 `round-199` 与四十七行、补记补第 199 行、reading-map 追到二万三千五并订正 nav 段那句；同页删掉「这一页的轮次链接推到 N」那句，因为它描述的是当轮正在做的动作，下一轮必成过期 | index 18,048 → 18,203 · `51baeb2`；index-tail 14,993 → 15,685 · `12c79e3` |
 | 202 | `now.html`、`docs/rounds/index-tail.md`、`docs/rounds/round-202.md` | Now 的最近四轮从 196–199 换到 197–200，一次将 Round 196 与 Round 197 两行清掉——R201 改过首页与补记却没进这一页，每轮只挤最旧一行会永远欠着；台账句跟到 `round-200` 与四十八行。补记补第 201 行，另新建 round-202 档 | now 20,994 → 21,091 · `4bd2455`；index-tail 15,685 → 16,206 · `5f81a8f` |
+| 203 | `now.html`、`docs/rounds/index-tail.md`、`docs/rounds/round-203.md` | 前者最近四轮从 197–200 换到 199–202、一次将 197 与 198 两行清掉，台账句跟到 `round-202.md` 与「四十九行，已排到第 201 行」；中者补第 202 行（表体五十一 → 五十二行）；后者建档，同笔内抹去两版草稿痕迹。补记页第 198 行「成型」被写成「成塑」，等长、回执 size 与本地同为 16655 而 blob 不等，回拉 diff 抓住后另开一笔写回 | now 20994 → 21043 · `23ce407`；index-tail 16206 → 17271 · `67f4374`（订正 `0c1223a`） |
 
 ## 维护口径
 
