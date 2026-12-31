@@ -1,0 +1,38 @@
+name: r267-index-tail-266
+on:
+  push:
+    paths:
+      - .github/workflows/r267-index-tail-266.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(s): return base64.b64decode(s).decode('utf-8')
+          def bs(m): return hashlib.sha1(b'blob %d\0' % len(m) + m).hexdigest()
+          p = 'docs/rounds/index-tail.md'
+          raw = open(p, 'rb').read()
+          s = raw.decode('utf-8')
+          o = d('cm91bmQtMjY1IOaWsOW7uiA1LDUwNyDCtyBgMjRjMmZhZmAgfAoKCiMjIOe7tOaKpOWPo+W+hA==')
+          n = d('cm91bmQtMjY1IOaWsOW7uiA1LDUwNyDCtyBgMjRjMmZhZmAgfAp8IDI2NiB8IGBkb2NzL3JvdW5kcy9pbmRleC10YWlsLm1kYOOAgWBkb2NzL3JvdW5kcy9SRUFETUUubWRg44CB56uZ54K5IGBub3cuaHRtbGDjgIFgaW5kZXguaHRtbGDjgIFgZG9jcy9yZWFkaW5nLW1hcC5tZGDjgIFgZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1kYOOAgWBkb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kYOOAgWBkb2NzL3JvdW5kcy9yb3VuZC0yNjYubWRgIHwg5YmN6ICF6KGl56ysIDI2NSDooYzjgIHooajooYzkuIDnmb7kuIDljYHlha3vvJvmrKHogIXooajkvZPmjqXkuIrnrKwgMjY1IOihjOOAgeS7veaVsOWPpeWGjeaOqOWIsCBSb3VuZCAyNjYgLyDkuoznmb7kuInljYHkuIDku73vvIjlpJrkuInkuKrlrZfoioLvvInvvJvlho3mrKHkuKTogIXlkIzmlK8gd29ya2Zsb3fvvJpOb3cg5Y+w6LSm5Y+l5o6o5YiwIGByb3VuZC0yNjUubWRg44CB5LqM55m+5LiJ5Y2B5Lu944CB5LiA55m+5LiA5Y2B5YWt6KGM77yM5Zub6L2u5o2i5bqVIDI2MuKAkzI2Ne+8jOmmlumhtSBgTGF0ZXN0YCDmlLnjgIzmnIDov5HljYHlm5vova7jgI3lubbooaUgUjI2NiDkuIDnrJTvvJvlho3mrKHkuInku73lj7DotKblkIznrJTmjaLmlbDvvIzlhajnq5nlkIjorqEgMzQyLDEwM++8jOW5tuWwhumYheivu+WcsOWbvuihqOWklumCo+WPpeefremTvua4heWNleS7jiA5LDg0MSDooaXliLAgMTAsMjcy77yb5bm26KGl5YiXIFIyNjUg5riF5Y2V5LiJ56yU77yb5pyr6ICF5bu65qGjIHwgaW5kZXgtdGFpbCA1Miw2NTYg4oaSIDUzLDgwOCDCtyBgYjNhYjVhNGDvvJtyb3VuZHMvUkVBRE1FIDg5LDE4OSDihpIgODksNjYxIMK3IGA2NjkwZmZmYOOAgeS7veaVsOWPpSA4OSw2NjQgwrcgYGJhYjk5NWRg77ybbm93IDIxLDQyMyDihpIgMjEsMzkxIOS4jiBpbmRleCAxOSw0OTYg4oaSIDE5LDY0MSDCtyBgNDMxYWIwYmDvvJtyZWFkaW5nLW1hcCA0NiwwNznjgIFzaG9ydGxpbmsgMTAsNjQ144CBc2l0ZS1uYXYtYXVkaXQgOCwxNjLvvIzlnYcgYDM5NjllOWJg77ybcm91bmQtMjY1IDUsNTA3IOKGkiA1LDc2NiDCtyBgMjc1NmQ5Y2DvvJtyb3VuZC0yNjYg5paw5bu6IDUsNDcwIMK3IGAwNjBjZjcwYCB8CgoKIyMg57u05oqk5Y+j5b6E')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          out = s.encode('utf-8')
+          assert len(out) == 54878, len(out)
+          assert bs(out) == '486f2ea393dac6c7fbb5fcc267c00a59b76204c4', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs(rounds): tail row 266'
+          git push
