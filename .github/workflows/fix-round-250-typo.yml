@@ -1,0 +1,33 @@
+name: fix-round-250-typo
+
+on:
+  push:
+    paths:
+      - .github/workflows/fix-round-250-typo.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix typo
+        run: |
+          python3 - <<'PY'
+          p = 'docs/rounds/round-250.md'
+          s = open(p, encoding='utf-8').read()
+          old = '短链乃二十六处'
+          assert s.count(old) == 1, 'anchor'
+          s = s.replace(old, '短链仍二十六处')
+          open(p, 'w', encoding='utf-8').write(s)
+          print('bytes', len(s.encode()))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-250.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs/rounds/round-250: 订正一处等长误字（乃 → 仍）"
+          git push
