@@ -1,0 +1,111 @@
+name: r268-ledgers-268
+on:
+  push:
+    paths:
+      - .github/workflows/r268-ledgers-268.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(s): return base64.b64decode(s).decode('utf-8')
+          def bs(m): return hashlib.sha1(b'blob %d\0' % len(m) + m).hexdigest()
+          p = 'docs/reading-map.md'
+          s = open(p, 'rb').read().decode('utf-8')
+          o0 = d('6KGo6YeM55qE5a2X6IqC5pWw5pivIDIwMjYtMTItMzEg5b2T6L2u77yIUm91bmQgMjY377yJ')
+          n0 = d('6KGo6YeM55qE5a2X6IqC5pWw5pivIDIwMjctMDEtMDEg5b2T6L2u77yIUm91bmQgMjY477yJ')
+          assert s.count(o0) == 1, ('anchor0', s.count(o0))
+          s = s.replace(o0, n0)
+          o1 = d('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfCAxOSw3ODkgfCBgMjI2YWY4ZGAgfA==')
+          n1 = d('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfCAxOSw5MzQgfCBgYTdmYTViOWAgfA==')
+          assert s.count(o1) == 1, ('anchor1', s.count(o1))
+          s = s.replace(o1, n1)
+          o2 = d('fCBOb3cgfCBgbm93Lmh0bWxgIHwgMjEsMzk3IHwgYDIyNmFmOGRgIHw=')
+          n2 = d('fCBOb3cgfCBgbm93Lmh0bWxgIHwgMjEsNTQ1IHwgYGE3ZmE1YjlgIHw=')
+          assert s.count(o2) == 1, ('anchor2', s.count(o2))
+          s = s.replace(o2, n2)
+          o3 = d('fCDkuLvntKLlvJUgfCDlkIzku5MgYGRvY3Mvcm91bmRzL1JFQURNRS5tZGAgfCA5MCwxMjQg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2NiDooYwgfA==')
+          n3 = d('fCDkuLvntKLlvJUgfCDlkIzku5MgYGRvY3Mvcm91bmRzL1JFQURNRS5tZGAgfCA5MCw2NTcg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2NyDooYwgfA==')
+          assert s.count(o3) == 1, ('anchor3', s.count(o3))
+          s = s.replace(o3, n3)
+          o4 = d('fCDooaXorrAgfCDlkIzku5MgYGRvY3Mvcm91bmRzL2luZGV4LXRhaWwubWRgIHwgNTQsODc4IOWtl+iKgu+8jOihqOihjOS4gOeZvuS4gOWNgeS4g+adoe+8iOWQq+ihqOWktOS4pOihjO+8jOaVsOaNriAxNTPigJMyNjbvvIzlj6bmnInkuIDooYzmmK/nrKwgMjI1IOihjOeahOW9kuWxnuiuouato++8iSB8')
+          n4 = d('fCDooaXorrAgfCDlkIzku5MgYGRvY3Mvcm91bmRzL2luZGV4LXRhaWwubWRgIHwgNTYsMDI5IOWtl+iKgu+8jOihqOihjOS4gOeZvuS4gOWNgeWFq+adoe+8iOWQq+ihqOWktOS4pOihjO+8jOaVsOaNriAxNTPigJMyNjfvvIzlj6bmnInkuIDooYzmmK/nrKwgMjI1IOihjOeahOW9kuWxnuiuouato++8iSB8')
+          assert s.count(o4) == 1, ('anchor4', s.count(o4))
+          s = s.replace(o4, n4)
+          o5 = d('YGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDvvIgxMCw2NDUg5a2X6IqC77yJ')
+          n5 = d('YGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDvvIgxMSw0NDYg5a2X6IqC77yJ')
+          assert s.count(o5) == 1, ('anchor5', s.count(o5))
+          s = s.replace(o5, n5)
+          o6 = d('Um91bmQgMjY3IOeFp+WJjeS4gOi9rueahOasoeW6j+W+gOS4i+aUtu+8muihpeiusOmhtea3u+esrCAyNjYg6KGM77yINTMsODA4IOKGkiA1NCw4NzjvvIxgYWI5NWQ2NGDvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjY2IOihjO+8iDg5LDE4OSDihpIgOTAsMTI077yMYDBhYzE2NWZg77yJ77yM5Lu95pWw5Y+l6ZqP5ZCO5o6o5YiwIFJvdW5kIDI2NyAvIOS6jOeZvuS4ieWNgeS6jOS7ve+8iOWtl+iKguS4jeWPmO+8jOS7jSA5MCwxMjTvvIxgMDEzNTBkZmDvvInvvIznq5nngrnkuKTpobXpmo/kuYvliLAgMjEsMzk3IOS4jiAxOSw3ODnvvIhgMjI2YWY4ZGDvvInvvJvmnKzpobXljYHlha3ooYzph4zpppbpobXkuI4gTm93IOS4pOihjOOAgeihqOWGheS4u+e0ouW8leS4juihpeiusOS4pOagvOS4gOW5tuaNouWAvO+8jOWNgeWFremhteWQiOiuoSAzNDIsMjU344CC6KGo5YaF5Li757Si5byV6YKj5LiA5qC86L+Z5LiA6L2u6LW35pS56K6w5YWo6YeP55yf5pWwIDkwLDEyNOKAlOKAlOi/h+WOu+iusOeahOaYr+ihqOS9k+mCo+S4gOeslO+8jOavlOaWh+S7tuecn+aVsOWwkeS4ieS4quWtl+iKgu+8jOaYr+S7veaVsOWPpeWQjuiQvemAoOaIkOeahOOAguWPpuWwhuihqOWklumCo+WPpeefremTvua4heWNleihpeWIsCAxMCw2NDXigJTigJRSMjY2IOihpeeahCAxMCwyNzIg5pivIFIyNjUg55qE5pWw77yM55+t6ZO+5riF5Y2V5b2T6L2u5bey5rao5YiwIDEwLDY0Ne+8jOi/meS4gOi9ruaMieecn+aVsOWvuem9kOOAgg==')
+          n6 = d('Um91bmQgMjY3IOeFp+WJjeS4gOi9rueahOasoeW6j+W+gOS4i+aUtu+8muihpeiusOmhtea3u+esrCAyNjYg6KGM77yINTMsODA4IOKGkiA1NCw4NzjvvIxgYWI5NWQ2NGDvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjY2IOihjO+8iDg5LDE4OSDihpIgOTAsMTI077yMYDBhYzE2NWZg77yJ77yM5Lu95pWw5Y+l6ZqP5ZCO5o6o5YiwIFJvdW5kIDI2NyAvIOS6jOeZvuS4ieWNgeS6jOS7ve+8iOWtl+iKguS4jeWPmO+8jOS7jSA5MCwxMjTvvIxgMDEzNTBkZmDvvInvvIznq5nngrnkuKTpobXpmo/kuYvliLAgMjEsMzk3IOS4jiAxOSw3ODnvvIhgMjI2YWY4ZGDvvInvvJvmnKzpobXljYHlha3ooYzph4zpppbpobXkuI4gTm93IOS4pOihjOOAgeihqOWGheS4u+e0ouW8leS4juihpeiusOS4pOagvOS4gOW5tuaNouWAvO+8jOWNgeWFremhteWQiOiuoSAzNDIsMjU344CC6KGo5YaF5Li757Si5byV6YKj5LiA5qC86L+Z5LiA6L2u6LW35pS56K6w5YWo6YeP55yf5pWwIDkwLDEyNOKAlOKAlOi/h+WOu+iusOeahOaYr+ihqOS9k+mCo+S4gOeslO+8jOavlOaWh+S7tuecn+aVsOWwkeS4ieS4quWtl+iKgu+8jOaYr+S7veaVsOWPpeWQjuiQvemAoOaIkOeahOOAguWPpuWwhuihqOWklumCo+WPpeefremTvua4heWNleihpeWIsCAxMCw2NDXigJTigJRSMjY2IOihpeeahCAxMCwyNzIg5pivIFIyNjUg55qE5pWw77yM55+t6ZO+5riF5Y2V5b2T6L2u5bey5rao5YiwIDEwLDY0Ne+8jOi/meS4gOi9ruaMieecn+aVsOWvuem9kOOAggoKUm91bmQgMjY4IOeFp+WJjeS4gOi9rueahOasoeW6j+W+gOS4i+aUtu+8muihpeiusOmhtea3u+esrCAyNjcg6KGM77yINTQsODc4IOKGkiA1NiwwMjnvvIxgM2E4OGQ2OGDvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjY3IOihjO+8iDkwLDEyNCDihpIgOTAsNjU377yMYDYxMDc2Yzhg77yJ77yM5Lu95pWw5Y+l6ZqP5ZCO5o6o5YiwIFJvdW5kIDI2OCAvIOS6jOeZvuS4ieWNgeS4ieS7ve+8iOWtl+iKguS4jeWPmO+8jOS7jSA5MCw2NTfvvIxgMmI0YTNkOGDvvInvvIznq5nngrnkuKTpobXpmo/kuYvliLAgMjEsNTQ1IOS4jiAxOSw5MzTvvIhgYTdmYTViOWDvvInvvJvmnKzpobXljYHlha3ooYzph4zpppbpobXkuI4gTm93IOS4pOihjOOAgeihqOWGheS4u+e0ouW8leS4juihpeiusOS4pOagvOS4gOW5tuaNouWAvO+8jOihqOWklumCo+WPpeefremTvua4heWNlei3n+WIsCAxMSw0NDbvvIzljYHlha3pobXlkIjorqEgMzQyLDU1MOOAgui/meS4gOi9rui3qOS6huW5tO+8jOaXtueCueWPpeS7jiAyMDI2LTEyLTMxIOaUueWIsCAyMDI3LTAxLTAx77yM5pWw5a2X5LmL5aSW5Y+q5Yqo6L+Z5LiA5aSE44CC')
+          assert s.count(o6) == 1, ('anchor6', s.count(o6))
+          s = s.replace(o6, n6)
+          out = s.encode('utf-8')
+          assert len(out) == 47413, len(out)
+          assert bs(out) == 'fe7d97395ceda3afd7847cb09e9f99cdc6fdf629', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          p = 'docs/shortlink-inventory.md'
+          s = open(p, 'rb').read().decode('utf-8')
+          o0 = d('5pe254K577yaUm91bmQgMjY377yIMjAyNi0xMi0zMe+8ieOAguWNgeWFremhteato+aWhw==')
+          n0 = d('5pe254K577yaUm91bmQgMjY477yIMjAyNy0wMS0wMe+8ieOAguWNgeWFremhteato+aWhw==')
+          assert s.count(o0) == 1, ('anchor0', s.count(o0))
+          s = s.replace(o0, n0)
+          o1 = d('77yb6aG16Z2i5ZCI6K6hIDM0MiwyNTcg5a2X6IqC44CC')
+          n1 = d('77yb6aG16Z2i5ZCI6K6hIDM0Miw1NTAg5a2X6IqC44CC')
+          assert s.count(o1) == 1, ('anchor1', s.count(o1))
+          s = s.replace(o1, n1)
+          o2 = d('fCBgbm93Lmh0bWxgIHwgMjEsMzk3IHwgMjYgfCAyNCB8')
+          n2 = d('fCBgbm93Lmh0bWxgIHwgMjEsNTQ1IHwgMjYgfCAyNCB8')
+          assert s.count(o2) == 1, ('anchor2', s.count(o2))
+          s = s.replace(o2, n2)
+          o3 = d('fCBgaW5kZXguaHRtbGAgfCAxOSw3ODkgfCAxOSB8IDE4IHw=')
+          n3 = d('fCBgaW5kZXguaHRtbGAgfCAxOSw5MzQgfCAxOSB8IDE4IHw=')
+          assert s.count(o3) == 1, ('anchor3', s.count(o3))
+          s = s.replace(o3, n3)
+          o4 = d('LSBSb3VuZCAyNjcg5o2i5pWw5YiwIFIyNjcg5oiq6Z2i77ya6KGl6K6w6aG15re756ysIDI2NiDooYzjgIHliLAgNTQsODc477yIYGFiOTVkNjRg77yJ77yM5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2NiDooYzjgIHliLAgOTAsMTI077yIYDBhYzE2NWZg77yJ77yM56uZ54K5IGBub3cuaHRtbGAg5LiOIGBpbmRleC5odG1sYCDpmo/liLAgMjEsMzk3IOS4jiAxOSw3ODnvvIhgMjI2YWY4ZGDvvInvvJvkuKTpobXku43mmK/mjaLkuIDooYzova7mrKHljaHkuI7kuIDlj6Xor53vvIznn63pk77kuIDmnprmnKrliqDvvIzlpITmlbAgMjY344CB5ZSv5LiA5YC8IDIzMiDkuI4gMTcxIOS4ieWIl+eFp+aXp++8jOWQiOiuoeaNouWIsCAzNDIsMjU344CC')
+          n4 = d('LSBSb3VuZCAyNjcg5o2i5pWw5YiwIFIyNjcg5oiq6Z2i77ya6KGl6K6w6aG15re756ysIDI2NiDooYzjgIHliLAgNTQsODc477yIYGFiOTVkNjRg77yJ77yM5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2NiDooYzjgIHliLAgOTAsMTI077yIYDBhYzE2NWZg77yJ77yM56uZ54K5IGBub3cuaHRtbGAg5LiOIGBpbmRleC5odG1sYCDpmo/liLAgMjEsMzk3IOS4jiAxOSw3ODnvvIhgMjI2YWY4ZGDvvInvvJvkuKTpobXku43mmK/mjaLkuIDooYzova7mrKHljaHkuI7kuIDlj6Xor53vvIznn63pk77kuIDmnprmnKrliqDvvIzlpITmlbAgMjY344CB5ZSv5LiA5YC8IDIzMiDkuI4gMTcxIOS4ieWIl+eFp+aXp++8jOWQiOiuoeaNouWIsCAzNDIsMjU344CCCi0gUm91bmQgMjY4IOaNouaVsOWIsCBSMjY4IOaIqumdou+8muihpeiusOmhtea3u+esrCAyNjcg6KGM44CB5YiwIDU2LDAyOe+8iGAzYTg4ZDY4YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjcg6KGM44CB5Lu95pWw5Y+l5o6o5YiwIFJvdW5kIDI2OCAvIOS6jOeZvuS4ieWNgeS4ieS7veOAgeWIsCA5MCw2NTfvvIhgNjEwNzZjOGDjgIFgMmI0YTNkOGDvvInvvIznq5nngrkgYG5vdy5odG1sYCDkuI4gYGluZGV4Lmh0bWxgIOmaj+WIsCAyMSw1NDUg5LiOIDE5LDkzNO+8iGBhN2ZhNWI5YO+8ie+8m+S4pOmhteS7jeaYr+aNouS4gOihjOi9ruasoeWNoeS4juS4gOWPpeivne+8jOefremTvuS4gOaemuacquWKoO+8jOWkhOaVsCAyNjfjgIHllK/kuIDlgLwgMjMyIOS4jiAxNzEg5LiJ5YiX54Wn5pen77yM5ZCI6K6h5o2i5YiwIDM0Miw1NTDjgII=')
+          assert s.count(o4) == 1, ('anchor4', s.count(o4))
+          s = s.replace(o4, n4)
+          out = s.encode('utf-8')
+          assert len(out) == 11446, len(out)
+          assert bs(out) == '574f8124278b2b188f2b53b22cda05b783b2f3e2', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          p = 'docs/site-nav-audit.md'
+          s = open(p, 'rb').read().decode('utf-8')
+          o0 = d('UjI2NyDlpI3nrpcgMzQyLDI1N+OAgg==')
+          n0 = d('UjI2NyDlpI3nrpcgMzQyLDI1N++8jFIyNjgg5aSN566XIDM0Miw1NTDjgII=')
+          assert s.count(o0) == 1, ('anchor0', s.count(o0))
+          s = s.replace(o0, n0)
+          o1 = d('fCBgaW5kZXguaHRtbGAgfCAxOSw3ODkgfCAxNiB8IOKAlCB8')
+          n1 = d('fCBgaW5kZXguaHRtbGAgfCAxOSw5MzQgfCAxNiB8IOKAlCB8')
+          assert s.count(o1) == 1, ('anchor1', s.count(o1))
+          s = s.replace(o1, n1)
+          o2 = d('fCBgbm93Lmh0bWxgIHwgMjEsMzk3IHwgMTEgfCDigJQg77yI6aaW6aG15YaZ5L2cIGAuL2DvvIkgfA==')
+          n2 = d('fCBgbm93Lmh0bWxgIHwgMjEsNTQ1IHwgMTEgfCDigJQg77yI6aaW6aG15YaZ5L2cIGAuL2DvvIkgfA==')
+          assert s.count(o2) == 1, ('anchor2', s.count(o2))
+          s = s.replace(o2, n2)
+          o3 = d('LSBSMjY377yIMjAyNi0xMi0zMe+8ie+8muihpeiusOmhtea3u+esrCAyNjYg6KGM44CB5YiwIDU0LDg3OO+8iGBhYjk1ZDY0YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjYg6KGM44CB5YiwIDkwLDEyNO+8iGAwYWMxNjVmYO+8ie+8jOermeeCuSBgbm93Lmh0bWxgIOS4jiBgaW5kZXguaHRtbGAg6ZqP5YiwIDIxLDM5NyDkuI4gMTksNzg577yIYDIyNmFmOGRg77yJ77yb5pys6KGo6aaW6aG15LiOIE5vdyDkuKTooYznmoTlrZfoioLot5/nnYDmjaLvvIxuYXYg5p2h5pWw5LiO57y65Y+j5L+d5oyB6Zu277yM5Y2B5YWt6aG15ZCI6K6hIDM0MiwyNTfjgII=')
+          n3 = d('LSBSMjY377yIMjAyNi0xMi0zMe+8ie+8muihpeiusOmhtea3u+esrCAyNjYg6KGM44CB5YiwIDU0LDg3OO+8iGBhYjk1ZDY0YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjYg6KGM44CB5YiwIDkwLDEyNO+8iGAwYWMxNjVmYO+8ie+8jOermeeCuSBgbm93Lmh0bWxgIOS4jiBgaW5kZXguaHRtbGAg6ZqP5YiwIDIxLDM5NyDkuI4gMTksNzg577yIYDIyNmFmOGRg77yJ77yb5pys6KGo6aaW6aG15LiOIE5vdyDkuKTooYznmoTlrZfoioLot5/nnYDmjaLvvIxuYXYg5p2h5pWw5LiO57y65Y+j5L+d5oyB6Zu277yM5Y2B5YWt6aG15ZCI6K6hIDM0MiwyNTfjgIIKLSBSMjY477yIMjAyNy0wMS0wMe+8ie+8muihpeiusOmhtea3u+esrCAyNjcg6KGM44CB5YiwIDU2LDAyOe+8iGAzYTg4ZDY4YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjcg6KGM44CB5Lu95pWw5Y+l5o6o5YiwIFJvdW5kIDI2OCAvIOS6jOeZvuS4ieWNgeS4ieS7veOAgeWIsCA5MCw2NTfvvIhgNjEwNzZjOGDjgIFgMmI0YTNkOGDvvInvvIznq5nngrkgYG5vdy5odG1sYCDkuI4gYGluZGV4Lmh0bWxgIOmaj+WIsCAyMSw1NDUg5LiOIDE5LDkzNO+8iGBhN2ZhNWI5YO+8ie+8m+acrOihqOmmlumhteS4jiBOb3cg5Lik6KGM55qE5a2X6IqC6Lef552A5o2i77yMbmF2IOadoeaVsOS4jue8uuWPo+S/neaMgembtu+8jOWNgeWFremhteWQiOiuoSAzNDIsNTUw44CC')
+          assert s.count(o3) == 1, ('anchor3', s.count(o3))
+          s = s.replace(o3, n3)
+          out = s.encode('utf-8')
+          assert len(out) == 8915, len(out)
+          assert bs(out) == '86a291be821d972c6e8d14e6c645013acbba5453', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: ledgers at round 268'
+          git push
