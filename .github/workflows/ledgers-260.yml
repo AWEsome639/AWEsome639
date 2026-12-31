@@ -1,0 +1,67 @@
+name: ledgers-260
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-260.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          def h(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          def load(p, sz, bl):
+              s = io.open(p, encoding='utf-8').read()
+              assert len(s.encode()) == sz, (p, len(s.encode()))
+              assert h(p) == bl, (p, h(p))
+              return s
+
+          def save(p, s, sz, bl):
+              io.open(p, 'w', encoding='utf-8').write(s)
+              assert len(s.encode()) == sz, (p, len(s.encode()))
+              assert h(p) == bl, (p, h(p))
+
+          def rep(s, o, n):
+              assert s.count(o) == 1, (o[:30], s.count(o))
+              return s.replace(o, n)
+
+          s = load('docs/reading-map.md', 42930, '2d7421fcbb607426d7893601a57d7940842f048e')
+          s = rep(s, '（Round 258）的 `wc -c` 实测值', '（Round 260）的 `wc -c` 实测值')
+          s = rep(s, '| 首页 | `index.html` | 18,695 | `753b6f3` |', '| 首页 | `index.html` | 18,757 | `c4e2232` |')
+          s = rep(s, '| Now | `now.html` | 21,003 | `753b6f3` |', '| Now | `now.html` | 21,057 | `c4e2232` |')
+          s = rep(s, '47,259 字节，表行一百零九条（含表头两行，数据 153–258，另有一行是第 225 行的归属订正）', '48,199 字节，表行一百一十条（含表头两行，数据 153–259，另有一行是第 225 行的归属订正）')
+          tail = 'Round 260 补记页添上第 259 行，本页补记格跟到 48,199 字节与一百一十表行；站点两页翻到 21,057 与 18,757（`c4e2232`），收整的次序与 R259 相同：先改被描述的文件，再改描述它们的文件。'
+          s = s.rstrip('\n') + '\n\n' + tail + '\n'
+          save('docs/reading-map.md', s, 43174, '8ee789275aebb4949ff653c80208b941ce6d0823')
+
+          t = load('docs/shortlink-inventory.md', 8058, '3418a8c92a0d1050ad3703538bf2b793024b75c5')
+          t = rep(t, '时点：Round 259（2026-12-31）。', '时点：Round 260（2026-12-31）。')
+          t = rep(t, '页面合计 340,769 字节。', '页面合计 340,885 字节。')
+          t = rep(t, '| `now.html` | 21,003 | 26 | 24 |', '| `now.html` | 21,057 | 26 | 24 |')
+          t = rep(t, '| `index.html` | 18,695 | 19 | 18 |', '| `index.html` | 18,757 | 19 | 18 |')
+          t = t.rstrip('\n') + '\n- Round 260 再回核一次：补记页添第 259 行、到 48,199（`adac45e`），站点 `now.html` 与 `index.html` 随到 21,057 与 18,757（`c4e2232`）；两页添的文字与一行轮次卡同样不带新短链，处数 267、唯一值 232 与 171 三列不动，合计换到 340,885。\n'
+          save('docs/shortlink-inventory.md', t, 8353, '94ed10fa09e0a20e7e7eeb8947d163797c8401ba')
+
+          a = load('docs/site-nav-audit.md', 5845, 'b0972be1185fe0952f46dd4fc3116c817ef6d170')
+          a = rep(a, '| `index.html` | 18,695 | 16 | — |', '| `index.html` | 18,757 | 16 | — |')
+          a = rep(a, '| `now.html` | 21,003 | 11 | — （首页写作 `./`） |', '| `now.html` | 21,057 | 11 | — （首页写作 `./`） |')
+          a = rep(a, '十六页在 R258 复测时合计 340,591，R259 复算 340,769。', '十六页在 R258 复测时合计 340,591，R259 复算 340,769，R260 复算 340,885。')
+          a = a.rstrip('\n') + '\n- R260（2026-12-31）：补记页添第 259 行、到 48,199（`adac45e`），站点 `now.html` 与 `index.html` 随到 21,057 与 18,757（`c4e2232`）；本表首页与 Now 两行的字节跟着换，十六页合计 340,885。\n'
+          save('docs/site-nav-audit.md', a, 6097, 'eb5a28f34a7f0c653d0d66b9210c8a294475aa8a')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(ledgers): 三份台账换到 R260 截面"
+          git push
