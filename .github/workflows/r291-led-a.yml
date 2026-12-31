@@ -1,0 +1,69 @@
+name: r291-led-a.yml
+on:
+  push:
+    paths:
+      - '.github/workflows/r291-led-a.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: apply ops
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          EXPECT = {
+           'docs/shortlink-inventory.md': (25126, 'c012d442ac581c53a2dbd4295afa7ae1dd61505a'),
+           'docs/publish-checks.md': (25948, 'dbbbb15a07a53925f4537b253dd9db582b5d6d03'),
+          }
+          
+          OPS = [
+            ('docs/shortlink-inventory.md', [
+             ('时点：Round 290（2027-01-01）。十六页正文，二百六十七处图床短链；逐页唯一值相加二百三十二个，全站去重一百七十一个（差额正是跨页共用的六十一枚）；页面合计 360,267 字节。',
+              '时点：Round 291（2027-01-01）。十六页正文，二百六十七处图床短链；逐页唯一值相加二百三十二个，全站去重一百七十一个（差额正是跨页共用的六十一枚）；页面合计 361,186 字节。'),
+             ('| `map.html` | 75,583 | 24 | 22 |',
+              '| `map.html` | 76,166 | 24 | 22 |'),
+             ('| `now.html` | 21,692 | 26 | 24 |',
+              '| `now.html` | 21,694 | 26 | 24 |'),
+             ('| `index.html` | 25,334 | 19 | 18 |',
+              '| `index.html` | 25,668 | 19 | 18 |'),
+             ('十六页合计 359,340 → 360,267（+592 +18 +317）。',
+              '十六页合计 359,340 → 360,267（+592 +18 +317）。\n- Round 291 换数到 R291 截面：`map.html` 接上第 290 行、表后句改到第 290 行并注明这一行是 R291 补的、到 76,166（`80cfc84`）；`now.html` 的四张卡从 286–289 换到 287–290、到 21,694（`670f361`，比挤掉的 286 那张只长 2 字节，两张都带四处 sha）；`index.html` 的 `Latest` 份数到 255、末段补 R290 一笔、到 25,668（`c20e38c`）；索引两页接上第 290 行、到 78,230 与 100,397（`6388e1c`），主索引份数句推到 Round 290 / 二百五十五份，补记页另在订正条尾补一句收口。十六页合计 360,267 → 361,186（+583 +2 +334）。'),
+            ]),
+            ('docs/publish-checks.md', [
+             ('这一轮的办法是写完之后逐行通读新增的那几段，再对易混字做一次 `count` 抽查；能想到的只有这个，闸拦不住的地方只能靠读。',
+              '这一轮的办法是写完之后逐行通读新增的那几段，再对易混字做一次 `count` 抽查；能想到的只有这个，闸拦不住的地方只能靠读。\n\nRound 291 将站点三页拆成三支 yml 分推，一支只带一页的 ops 与一处 EXPECT。三支的 `content.size` 分别是 5,451 / 6,276 / 2,374，与本机 `wc -c` 逐字节相等——这一次没有末尾换行的那一字节小差，因为载荷由生成器写出时末行本就带换行，原样贴入后 GitHub 不再补。分推的好处是一支出错只废一支，坏处是三支要依次等落库，一轮里插不进第四支。\n\n第二件事是省篇幅。R290 的 op 用 `difflib` 整行回显，`index.html` 那一段是四点六千字节的单行长段，一处改动就要在载荷里把旧行与新行各写一遍、近九千五百字节；这一轮换成手写子串 op，只取句尾那八个字、份数那七个字与末句那一条链接，三处合计不到七百字节，落库结果与整行 op 完全一样。以后改长段里的句尾，先想着子串，别直接上整行。'),
+            ]),
+          ]
+          
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8', newline='').write(s)
+          
+          for path, ops in OPS:
+              t = rd(path)
+              for old, new in ops:
+                  n = t.count(old)
+                  assert n == 1, (path, n, old[:40])
+                  t = t.replace(old, new)
+              wr(path, t)
+          
+          for path, (size, h) in EXPECT.items():
+              b = open(path, 'rb').read()
+              assert len(b) == size, (path, len(b), size)
+              assert hashlib.sha1(b).hexdigest() == h, (path, hashlib.sha1(b).hexdigest(), h)
+          print('OK')
+          PY
+      - name: commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add -A
+          git commit -m 'ledgers: shortlink+publish-checks'
+          git push origin HEAD:main
