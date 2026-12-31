@@ -1,0 +1,95 @@
+name: ledgers-259
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-259.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+
+          def blob(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+
+          def size(p):
+              return len(io.open(p, encoding='utf-8').read().encode())
+
+
+          def rep(s, o, n):
+              assert s.count(o) == 1, (o[:40], s.count(o))
+              return s.replace(o, n)
+
+
+          # ---------- docs/reading-map.md ----------
+          p = 'docs/reading-map.md'
+          assert size(p) == 42467
+          assert blob(p) == '044cc628f3242d0b3557f11c09605c541ae20780'
+          s = io.open(p, encoding='utf-8').read()
+          s = rep(s, '| 首页 | `index.html` | 18,519 | `68d0930` |', '| 首页 | `index.html` | 18,695 | `753b6f3` |')
+          s = rep(s, '| Now | `now.html` | 21,001 | `68d0930` |', '| Now | `now.html` | 21,003 | `753b6f3` |')
+          s = rep(s, '| 主索引 | 同仓 `docs/rounds/README.md` | 83,064 字节 | 一轮一行，表体止于第 250 行 |',
+                  '| 主索引 | 同仓 `docs/rounds/README.md` | 86,541 字节 | 一轮一行，表体止于第 258 行 |')
+          s = rep(s, '| 补记 | 同仓 `docs/rounds/index-tail.md` | 45,508 字节，表行一百零六条（含表头两行，数据 153–255，另有一行是第 225 行的归属订正） |',
+                  '| 补记 | 同仓 `docs/rounds/index-tail.md` | 47,259 字节，表行一百零九条（含表头两行，数据 153–258，另有一行是第 225 行的归属订正） |')
+          para = ('Round 259 将主索引表体一次接到第 258 行（83,067 → 86,541，`1c96229`），补记页补 256 至 258 三行（45,508 → 47,259，同一笔），'
+                  '两页随之翻到 21,003 与 18,695（`753b6f3`）。本页十六行里首页、Now 两行与表内主索引、补记两格一并换值，十六页合计 340,769。'
+                  '这一笔也把补记页那句「已并入第 250 行」改成 258；此后新行照旧记在补记页，等下一次整篇重推再挪。')
+          s = s.rstrip('\n') + '\n\n' + para + '\n'
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert size(p) == 42930, size(p)
+          assert blob(p) == '2d7421fcbb607426d7893601a57d7940842f048e', blob(p)
+
+          # ---------- docs/site-nav-audit.md ----------
+          p = 'docs/site-nav-audit.md'
+          assert size(p) == 5563
+          assert blob(p) == '4fb4db6d89573be3e5da6579431faa354cd0b176'
+          s = io.open(p, encoding='utf-8').read()
+          s = rep(s, '| `index.html` | 18,519 | 16 | — |', '| `index.html` | 18,695 | 16 | — |')
+          s = rep(s, '| `now.html` | 21,001 | 11 |', '| `now.html` | 21,003 | 11 |')
+          s = rep(s, '十六页在 R258 复测时合计 340,591。', '十六页在 R258 复测时合计 340,591，R259 复算 340,769。')
+          tail = ('- R259（2026-12-31）：主索引表体接到第 258 行、补记页补 256 至 258 三行（`1c96229`），站点 `now.html` 与 `index.html` 随到 21,003 与 18,695'
+                  '（`753b6f3`）；本表首页与 Now 两行的字节跟着换，十六页合计 340,769。')
+          s = s.rstrip('\n') + '\n' + tail + '\n'
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert size(p) == 5845, size(p)
+          assert blob(p) == 'b0972be1185fe0952f46dd4fc3116c817ef6d170', blob(p)
+
+          # ---------- docs/shortlink-inventory.md ----------
+          p = 'docs/shortlink-inventory.md'
+          assert size(p) == 7730
+          assert blob(p) == 'c6db65b60409278f432002616180388e7200fb1f'
+          s = io.open(p, encoding='utf-8').read()
+          s = rep(s, '时点：Round 258（2026-12-31）。', '时点：Round 259（2026-12-31）。')
+          s = rep(s, '页面合计 340,591 字节', '页面合计 340,769 字节')
+          s = rep(s, '| `now.html` | 21,001 | 26 | 24 |', '| `now.html` | 21,003 | 26 | 24 |')
+          s = rep(s, '| `index.html` | 18,519 | 19 | 18 |', '| `index.html` | 18,695 | 19 | 18 |')
+          tail = ('- Round 259 再回核一次：R259 将主索引表体接到第 258 行、补记页补 256 至 258 三行（`1c96229`），站点 `now.html` 与 `index.html` 到 21,003 与 18,695'
+                  '（`753b6f3`）；两页添的都是文字与一行轮次卡、没有新短链，处数与唯一值两列不动，字节列与合计换到 340,769。')
+          s = s.rstrip('\n') + '\n' + tail + '\n'
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert size(p) == 8058, size(p)
+          assert blob(p) == '3418a8c92a0d1050ad3703538bf2b793024b75c5', blob(p)
+
+          for p in ('docs/reading-map.md', 'docs/site-nav-audit.md', 'docs/shortlink-inventory.md'):
+              t = io.open(p, encoding='utf-8').read()
+              assert '\ufffd' not in t
+              assert t.endswith('\n')
+              print(p, size(p), blob(p), 'ba', t.count('把'), 'q', t.count('?'))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/site-nav-audit.md docs/shortlink-inventory.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: 三份台账跟到 R259 主索引与补记页新截面"
+          git push
