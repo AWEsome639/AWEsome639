@@ -1,0 +1,31 @@
+name: r274-fix-char
+on:
+  push:
+    paths:
+      - .github/workflows/r274-fix-char.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          p='docs/rounds/round-274.md'
+          s=open(p).read()
+          assert s.count('搝住')==1, s.count('搝住')
+          s=s.replace('搝住','撞住')
+          open(p,'w').write(s)
+          b=s.encode()
+          print(len(b), hashlib.sha1(b).hexdigest())
+          assert len(b)==4797
+          assert hashlib.sha1(b).hexdigest()=='e6779ab4125f612319bee5b8b407845ac78b4af7'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-274.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: fix a mis-typed char in round-274"
+          git push
