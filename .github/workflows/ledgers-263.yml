@@ -1,0 +1,84 @@
+name: ledgers-263
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-263.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+
+          def gh(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+
+          def rep(s, o, n):
+              assert s.count(o) == 1
+              return s.replace(o, n)
+
+
+          rm = 'docs/reading-map.md'
+          s = io.open(rm, encoding='utf-8').read()
+          assert len(s.encode()) == 43906
+          assert gh(rm) == 'c74531579f756460f89879f6ac64e9e2059e4f95'
+          s = rep(s, '（Round 262）', '（Round 263）')
+          s = rep(s, '| 首页 | `index.html` | 19,061 | `0ad9095` |', '| 首页 | `index.html` | 19,209 | `b6514af` |')
+          s = rep(s, '| Now | `now.html` | 21,283 | `0ad9095` |', '| Now | `now.html` | 21,359 | `b6514af` |')
+          s = rep(s, '88,004 字节 | 一轮一行，表体止于第 261 行', '88,409 字节 | 一轮一行，表体止于第 262 行')
+          s = rep(s, '49,829 字节，表行一百一十二条（含表头两行，数据 153–261', '50,789 字节，表行一百一十三条（含表头两行，数据 153–262')
+          s = rep(s, '`docs/shortlink-inventory.md`（8,722 字节）', '`docs/shortlink-inventory.md`（9,095 字节）')
+          para = ('Round 263 照 R262 的次序往下收：补记页添第 262 行（49,829 → 50,789，`f7a6746`），'
+                  '主索引表体接上第 262 行（88,004 → 88,409，`f47c088`），站点两页随之到 21,359 与 19,209（`b6514af`）；'
+                  '本页十六行里首页与 Now 两行、表内主索引与补记两格一并换值，表外那句短链清单跟到 9,095，十六页合计 341,639。')
+          out = s.rstrip('\n') + '\n\n' + para + '\n'
+          io.open(rm, 'w', encoding='utf-8').write(out)
+          assert len(out.encode()) == 44287
+          assert gh(rm) == '703e6e2160fbc9bc237488c5aa104436b27a5e9d'
+
+          sl = 'docs/shortlink-inventory.md'
+          t = io.open(sl, encoding='utf-8').read()
+          assert len(t.encode()) == 9095
+          assert gh(sl) == 'e4be09b4aaad5ca3d5fe027a9819d583ff71683e'
+          t = rep(t, '时点：Round 262（2026-12-31）', '时点：Round 263（2026-12-31）')
+          t = rep(t, '页面合计 341,415 字节。', '页面合计 341,639 字节。')
+          t = rep(t, '| `now.html` | 21,283 | 26 | 24 |', '| `now.html` | 21,359 | 26 | 24 |')
+          t = rep(t, '| `index.html` | 19,061 | 19 | 18 |', '| `index.html` | 19,209 | 19 | 18 |')
+          bul = ('- Round 263 换数到 R263 截面：补记页添第 262 行、到 50,789（`f7a6746`），'
+                 '主索引表体接上第 262 行、到 88,409（`f47c088`），站点 `now.html` 与 `index.html` 随到 21,359 与 19,209（`b6514af`）；'
+                 '两页添的仍是一行轮次卡与一句话，短链一枚未加，处数 267、唯一值 232 与 171 三列照旧，合计换到 341,639。')
+          out2 = t.rstrip('\n') + '\n' + bul + '\n'
+          io.open(sl, 'w', encoding='utf-8').write(out2)
+          assert len(out2.encode()) == 9468
+          assert gh(sl) == '2c23ae7aea0ba25dba0a073d3c4b326922654017'
+
+          sn = 'docs/site-nav-audit.md'
+          u = io.open(sn, encoding='utf-8').read()
+          assert len(u.encode()) == 6766
+          assert gh(sn) == 'f819348dc324e57ec8b6a860af0bbb1a240f5101'
+          u = rep(u, '| `index.html` | 19,061 | 16 | — |', '| `index.html` | 19,209 | 16 | — |')
+          u = rep(u, '| `now.html` | 21,283 | 11 |', '| `now.html` | 21,359 | 11 |')
+          u = rep(u, 'R262 复算 341,415。', 'R262 复算 341,415，R263 复算 341,639。')
+          bul2 = ('- R263（2026-12-31）：补记页添第 262 行、到 50,789（`f7a6746`），主索引表体接上第 262 行、到 88,409（`f47c088`），'
+                  '站点 `now.html` 与 `index.html` 随到 21,359 与 19,209（`b6514af`）；'
+                  '本表首页与 Now 两行的字节跟着换，nav 条数与缺口保持零，十六页合计 341,639。')
+          out3 = u.rstrip('\n') + '\n' + bul2 + '\n'
+          io.open(sn, 'w', encoding='utf-8').write(out3)
+          assert len(out3.encode()) == 7112
+          assert gh(sn) == 'fdb589336d70c887a7e6b2bce608cb6322ee7dbb'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: 三份台账换数到 R263 截面"
+          git push
