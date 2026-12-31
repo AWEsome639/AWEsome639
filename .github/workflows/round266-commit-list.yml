@@ -22,8 +22,22 @@ jobs:
           def bl(p):
               return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
 
-          O1 = base64.b64decode('fCBgZG9jcy9yZWFkaW5nLW1hcC5tZGDjgIFgZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1kYOOAgWBkb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kYCB8IOS4ieS7veWQjOeslOaNouaVsO+8jOWNgeWFremhteWQiOiuoSAzNDEsOTkwIOKGkiAzNDIsMTAz77yb5Y+m5bCG6ZiF6K+75Zyw5Zu+6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V5LuOIDksODQxIOihpeWIsCAxMCwyNzIgfCA0Niw4NzkgLyAxMCw2NDUgLyA4LDE2Mu+8iGAzOTY5ZTliYO+8iSB8').decode('utf-8')
-          N1 = base64.b64decode('fCBgZG9jcy9yZWFkaW5nLW1hcC5tZGDjgIFgZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1kYOOAgWBkb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kYCB8IOS4ieS7veWQjOeslOaNouaVsO+8jOWNgeWFremhteWQiOiuoSAzNDEsOTkwIOKGkiAzNDIsMTAz77yb5Y+m5bCG6ZiF6K+75Zyw5Zu+6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V5LuOIDksODQxIOihpeWIsCAxMCwyNzIgfCA0Niw4NzkgLyAxMCw2NDUgLyA4LDE2Mu+8iGAzOTY5ZTliYO+8iSB8CnwgYGRvY3Mvcm91bmRzL3JvdW5kLTI2NS5tZGDjgIFgZG9jcy9yb3VuZHMvcm91bmQtMjY1Lm1kYCB8IOihpeWIl+iAh+WPpuW7uuaho%aades.jpg').decode('utf-8')
+          O1 = base64.b64decode('fCBgZG9jcy9yZWFkaW5nLW1hcC5tZGDjgIFgZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1kYOOAgWBkb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kYCB8IOS4ieS7veWQjOeslOaNouaVsO+8jOWNgeWFremhteWQiOiuoSAzNDEsOTkwIOKGkiAzNDIsMTAz77yb5Y+m5bCG6ZiF6K+75Zyw5Zu+6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V5LuOIDksODQxIOihpeWIsCAxMCwyNzIgfCA0Niw4NzkgLyAxMCw2NDUgLyA4LDE2Nu+8iGAzOTY5ZTliYO+8iSB8').decode('utf-8')
+          N1 = base64.b64decode('fCBgZG9jcy9yZWFkaW5nLW1hcC5tZGDjgIFgZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1kYOOAgWBkb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kYCB8IOS4ieS7veWQjOeslOaNouaVsO+8jOWNgeWFremhteWQiOiuoSAzNDEsOTkwIOKGkiAzNDIsMTAz77yb5Y+m5bCG6ZiF6K+75Zyw5Zu+6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V5LuOIDksODQxIOihpeWIsCAxMCwyNzIgfCA0Niw4NzkgLyAxMCw2NDUgLyA4LDE2Nu+8iGAzOTY5ZTliYO+8iSB8CnwgYGRvY3Mvcm91bmRzL3JvdW5kLTI2NS5tZGAgfCDooaXliJcgUjI2NSDlu7rmoaPmvI/orrDnmoTkuInnrJTvvIjlu7rmoaPkuKTnrJTkuI7lhbYgd29ya2Zsb3cg5LiA56yU77yJIHwgNSw1MDcg4oaSIDUsNzY277yIYDI3NTZkOWNg77yJIHw=').decode('utf-8')
+          O2 = base64.b64decode('LSBgYmFiOTk1ZGAg5Lu95pWw5Y+l5o6o5YiwIFJvdW5kIDI2NuOAgeS6jOeZvuS4ieWNgeS4gOS7ve+8iDg5LDY2MSDihpIgODksNjY077yJCg==').decode('utf-8')
+          N2 = base64.b64decode('LSBgYmFiOTk1ZGAg5Lu95pWw5Y+l5o6o5YiwIFJvdW5kIDI2NuOAgeS6jOeZvuS4ieWNgeS4gOS7ve+8iDg5LDY2MSDihpIgODksNjY077yJCi0gYGU4NTZmN2NgIOihpeWIlyBSMjY1IOa4heWNleeahCB3b3JrZmxvdyDokL3lupPvvIhgcm91bmQyNjUtY29tbWl0LWxpc3QueW1sYO+8iQotIGAyNzU2ZDljYCBSMjY1IOW7uuaho+a4heWNleihpeS4ieeslO+8iDUsNTA3IOKGkiA1LDc2Nu+8iQo=').decode('utf-8')
           p = 'docs/rounds/round-266.md'
           s = io.open(p, encoding='utf-8').read()
-          print(len(s.encode()))
+          assert len(s.encode()) == 5188 and bl(p) == '7f3fcc4c0ae62be8198f509d537cf0b1b08e1514'
+          assert s.count(O1) == 1 and s.count(O2) == 1
+          s = s.replace(O1, N1).replace(O2, N2)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 5470
+          assert bl(p) == 'a7ecd22b473fa4b1e8a8430c5541c181dbfe650f'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-266.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): round 266 lists the 265 fix"
+          git push
