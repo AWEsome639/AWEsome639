@@ -1,0 +1,39 @@
+name: index-tail-259
+on:
+  push:
+    paths:
+      - .github/workflows/index-tail-259.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          p = 'docs/rounds/index-tail.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 47259
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '76042ca13ca6afa133a0a0814aa686f609983929'
+          anchor = '| 258 | 站点 `now.html`、`index.html`、`docs/shortli'
+          assert s.count(anchor) == 1
+          i = s.index(anchor)
+          j = s.index('\n', i)
+          row = '| 259 | `docs/rounds/README.md`、`docs/rounds/index-tail.md`、站点 `now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-259.md` | 前两者同笔落库：主索引表体一次接上 251 至 258 八行、页首份数句改实情，补记页补第 256–258 三行、页首记号推到第 258 行；站点两页同一支 workflow：Now 台账句推到 `round-258.md`、二百二十三份、一百零九行，四轮换底 255–258，首页 `Latest` 改「最近七轮」并指到 `round-258`；再次三份台账同笔换数，全站合计 340,769；末者建档，一处等长形近字由 CI 订正 | README 83,067 → 86,541 · `1c96229`；index-tail 45,508 → 47,259 · 同上；now 21,001 → 21,003 与 index 18,519 → 18,695 · `753b6f3`；reading-map 42,930、shortlink 8,058、site-nav-audit 5,845 · `061684b`；round-259 新建 4,986 · `0c0c8f0` |'
+          s = s[:j + 1] + row + '\n' + s[j + 1:]
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 48199
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '61cf904c1a6f1c14c90f4551fac94cb6068b2e01'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): 补记页补第 259 行"
+          git push
