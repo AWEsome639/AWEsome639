@@ -245,6 +245,7 @@ Round 36 到 Round 261，共二百二十六份，其中 153 起这九十八行�
 | 258 | 2026-12-31 | [round-258.md](round-258.md) | Now 台账句推到 `round-257.md`、二百二十二份、一百零六行，四轮换底 254–257；首页 `Latest` 整段重写并指到 `round-257`；三份台账同笔换数，全站合计收到 340,591；建档 now 20,941 → 21,001 · `68d0930`；index 18,582 → 18,519 · 同上；shortlink 7,730、reading-map 42,467、site-nav-audit 5,563 · `fefb6dd`；round-258 新建 3,914 · `3b438c6` |
 | 259 | 2026-12-31 | [round-259.md](round-259.md) | 主索引表体一次接上 251 至 258 八行、页首份数句改实情；补记页补第 256–258 三行、页首记号推到第 258 行；Now 与首页同笔换数，全站合计 340,769；建档，一处等长形近字由 CI 订正 README 83,067 → 86,541 · `1c96229`；index-tail 45,508 → 47,259 · 同上；now 21,001 → 21,003 与 index 18,519 → 18,695 · `753b6f3`；reading-map 42,930、shortlink 8,058、site-nav-audit 5,845 · `061684b`；round-259 新建 4,986 · `0c0c8f0` |
 | 260 | 2026-12-31 | [round-260.md](round-260.md) | 补记页补第 259 行、表行到一百一十条；Now 台账句推到 `round-259.md`、二百二十四份、一百一十行，四轮换底 256–259，首页 `Latest` 改「最近八轮」并指到 `round-259`；三份台账同笔换数，全站合计 340,885；建档 index-tail 47,259 → 48,199 · `adac45e`；now 21,003 → 21,057 与 index 18,695 → 18,757 · `c4e2232`；reading-map 43,174、shortlink 8,353、site-nav-audit 6,097 · `2e09876`；round-260 新建 4,747 · `4ce4f8f` |
+| 261 | 2026-12-31 | [round-261.md](round-261.md) | 补记页补第 260 行、表行一百一十一；主索引表体接上 259 与 260 两行、份数句推到 Round 261 / 二百二十六份；Now 台账句推到 `round-260.md`、四轮换底 257–260，首页 `Latest` 改「最近九轮」、份数 225；三份台账同笔换数，全站合计 341,158；建档 |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 
