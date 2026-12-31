@@ -1,0 +1,85 @@
+name: r289-ledgers-359340
+on:
+  push:
+    paths:
+      - '.github/workflows/r289-ledgers-359340.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+
+          import hashlib, pathlib
+
+          OPS = {
+           'docs/shortlink-inventory.md': (23696, '79b0ac309468e2540359ba731e6e3a6998a6d3c8', [
+            ('时点：Round 288（2027-01-01）。', '时点：Round 289（2027-01-01）。'),
+            ('页面合计 358,461 字节。', '页面合计 359,340 字节。'),
+            ('| `map.html` | 74,423 | 24 | 22 |', '| `map.html` | 74,991 | 24 | 22 |'),
+            ('| `now.html` | 21,680 | 26 | 24 |', '| `now.html` | 21,674 | 26 | 24 |'),
+            ('| `index.html` | 24,700 | 19 | 18 |', '| `index.html` | 25,017 | 19 | 18 |'),
+            ('十六页合计 356,751 → 357,633（+551 +41 +290）。', '十六页合计 356,751 → 357,633（+551 +41 +290）。\n- Round 289 换数到 R289 截面：`map.html` 接上第 288 行、表后句改到第 288 行并注明这一行是 R289 补的、到 74,991；`now.html` 的四张卡从 284–287 换到 285–288、到 21,674（比挤掉的 284 那张短 6 字节，那张带三处 sha、新的这张带四处，差在两处文字）；`index.html` 的 `Latest` 份数到 253、末段补 R288 一笔、到 25,017（三页同笔 `cd8fe14`）；索引两页接上第 288 行、到 75,437 与 99,476（`1d6743f`），主索引份数句推到 Round 288 / 二百五十三份，并在补记页的订正条里补记第 287 行的落库号 `9d46240`。十六页合计 358,461 → 359,340（+568 −6 +317）。'),
+           ]),
+           'docs/publish-checks.md': (24160, 'e85ad3b99d72646fe297c92ef00eb63a98384731', [
+            ('这一轮三支脚本只有站点那支差了三字节，其余两笔一次过。', '这一轮三支脚本只有站点那支差了三字节，其余两笔一次过。\n\nRound 289 将上一代写法原样复用，只补一处：载荷里的 op 列表现在同时住着两种形态——「锚串 + 新串」与「`@delline` + 行首前缀」，同一个 `apply_ops` 巡一遍，遇到 `@delline` 就按 `startswith` 找唯一一行删掉。之所以仍用 Python 字面量而不回 JSON：这一轮的锚串里有七八处 `</td>` 与 `">`，换回 JSON 就要给每个引号加一道反斜杠，誊写量翻一倍，能省下的只是写起来顺手那一点。\n\n另记一条尺寸上的直觉：站点三页这一轮 map 长 568 字节、now 短 6 字节、首页长 317 字节，而 `map.html` 长的那 568 字节里五百多是新增一行轮次表，其余是表后句里那句「第 288 行是 Round 289 补的」。写之前先按「行 + 句」拆开记账，比事后对总差更容易找错。'),
+           ]),
+           'docs/reading-map.md': (63349, 'f12b3c81671cd25a53d04a40a869e5181e447757', [
+            ('（Round 288）的 `wc -c`', '（Round 289）的 `wc -c`'),
+            ('| 首页 | `index.html` | 24,700 | `45327ce` |', '| 首页 | `index.html` | 25,017 | `cd8fe14` |'),
+            ('| Map | `map.html` | 74,423 | `45327ce` |', '| Map | `map.html` | 74,991 | `cd8fe14` |'),
+            ('| Now | `now.html` | 21,680 | `45327ce` |', '| Now | `now.html` | 21,674 | `cd8fe14` |'),
+            ('| 99,024 字节 | 一轮一行，表体止于第 287 行 |', '| 99,476 字节 | 一轮一行，表体止于第 288 行 |'),
+            ('| 74,381 字节，表行一百三十八条（含表头两行，数据 153–287，', '| 75,437 字节，表行一百三十九条（含表头两行，数据 153–288，'),
+            ('| 表体止于第 287 行 | 按页反查', '| 表体止于第 288 行 | 按页反查'),
+            ('`docs/publish-checks.md`（23,324 字节）', '`docs/publish-checks.md`（24,160 字节）'),
+            ('`docs/shortlink-inventory.md`（23,010 字节）', '`docs/shortlink-inventory.md`（23,696 字节）'),
+            ('核对单另补两段（自指箭头的闭环判法、`Latest` 与补记页方向相反这处陷阱）到 22,369。', '核对单另补两段（自指箭头的闭环判法、`Latest` 与补记页方向相反这处陷阱）到 22,369。\n\nRound 289 将「先表、再页、后台账」再走第十一遍，三处的数都换到 R288 落地后的那个截面。索引两页接上第 288 行，补记页 74,381 → 75,437、主索引 99,024 → 99,476、份数句推到 Round 288 / 二百五十三份（`1d6743f`）；这一轮将 R288 留的那格空补齐——补记页第 287 行的落库号在订正条里写成 `9d46240`，原字一格不动。站点三页跟着走：map 补第 288 行、Now 四卡换 285–288、首页份数到 253，三页到 74,991 / 21,674 / 25,017（`cd8fe14`）；四份描述型台账与核对单随即将十六页合计改到 359,340，核对单另补两段（op 列表两种形态同居一处、按「行 + 句」拆开记账的法子）到 24,160。'),
+           ]),
+           'docs/site-nav-audit.md': (19095, '6b054b9aff0e3ad8367c2746b8ba5cbd24b2080e', [
+            ('| `index.html` | 24,700 | 16 | — |', '| `index.html` | 25,017 | 16 | — |'),
+            ('| `map.html` | 74,423 | 12 | — （R273 补 271、272 两行，', '| `map.html` | 74,991 | 12 | — （R273 补 271、272 两行，'),
+            ('R288 补第 287 行） |', 'R288 补第 287 行，R289 补第 288 行） |'),
+            ('| `now.html` | 21,680 | 11 | — （首页写作 `./`） |', '| `now.html` | 21,674 | 11 | — （首页写作 `./`） |'),
+            ('R288 复算 358,461。', 'R288 复算 358,461，R289 复算 359,340。'),
+            ('事实未变。十六页合计 358,461。', '事实未变。十六页合计 358,461。\n- R289（2027-01-01）：`map.html` 轮次表接上第 288 行、到 74,991，`now.html` 的四张卡换到 285–288、到 21,674（比挤掉的 284 那张短 6 字节），`index.html` 的 `Latest` 份数到 253、末段补 R288 一笔、到 25,017（三页同笔 `cd8fe14`）；索引两页接上第 288 行、到 75,437 与 99,476（`1d6743f`），补记页订正条里补记第 287 行的落库号 `9d46240` 并留下第 288 行的号；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。十六页合计 359,340。'),
+           ]),
+          }
+
+          for path, item in OPS.items():
+              size, sha1w, ops = item
+              p = pathlib.Path(path)
+              text = p.read_text(encoding='utf-8')
+              lines = text.split('\n')
+              for op in ops:
+                  if op[0] == '@delline':
+                      pre = op[1]
+                      hit = [i for i, l in enumerate(lines) if l.startswith(pre)]
+                      assert len(hit) == 1, ('delline', path, len(hit))
+                      del lines[hit[0]]
+                      text = '\n'.join(lines)
+                      continue
+                  old, new = op
+                  assert text.count(old) == 1, ('not unique', path, old[:40])
+                  text = text.replace(old, new, 1)
+                  lines = text.split('\n')
+              p.write_text(text, encoding='utf-8')
+              back = p.read_bytes()
+              assert len(back) == size, ('size', path, len(back), size)
+              assert hashlib.sha1(back).hexdigest() == sha1w, ('sha1', path)
+              print('ok', path, len(back))
+          print('all ok')
+
+
+          PY
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add -A
+          git commit -m "ledgers to 359340"
+          git push
