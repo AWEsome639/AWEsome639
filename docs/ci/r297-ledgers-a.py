@@ -13,12 +13,15 @@ P1 = ("Round 297 记的是「干跑只验逻辑，不当数」这半个教训。
 P2 = ("同一轮还抓到一个自指的错。`now.html` 台账句里那句「补记页多少字节」是照干跑的 86,396 写的，落地实为 86,390，差六个字节；同一轮内另起一笔 "
       "`33dcbe4` 将它改成八万六千三百九十，页从 22,070 落定 22,067。凡句子要写「自己刚才改过的那一页多少字节」，都得等那一笔落地再回填，不能从预测抄。")
 
+P3 = ("补一句尾行的事。四份台账里只有这一份不带尾换行，另三份都带；载荷里原写了一条「本份结尾必无换行」的断言，跑下去直接报错，"
+      "因为这一份其实也带。凡拿前一轮的尾行结论当断言，先 `tail -c 1 | xxd` 量一遂再写，不要沿用印象。")
+
 p = "docs/publish-checks.md"
 s = rd(p)
-assert not s.endswith("\n"), "publish-checks already ends with newline"
-assert s.endswith("。")
-s = s + "\n\n" + P1 + "\n\n" + P2
+s = s.rstrip("\n") + "\n\n" + P1 + "\n\n" + P2 + "\n\n" + P3 + "\n"
 assert s.count("干跑只验逻辑") == 1
+assert s.count("补一句尾行的事") == 1
+assert s.endswith("\n")
 io.open(p, "w", encoding="utf-8", newline="").write(s)
 
 p = "docs/shortlink-inventory.md"
