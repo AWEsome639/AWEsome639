@@ -1,0 +1,31 @@
+name: r275-fix-sections
+on:
+  push:
+    paths:
+      - .github/workflows/r275-fix-sections.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          p='docs/rounds/round-275.md'; s=open(p).read()
+          assert len(s.encode())==6352, len(s.encode())
+          for a,b in [('六节 添 R275 条','§六 添 R275 条'),('四节 合计句','§四 合计句'),('五节 添 R275 条','§五 添 R275 条')]:
+              assert s.count(a)==1,(a,s.count(a)); s=s.replace(a,b)
+          open(p,'w').write(s)
+          b=s.encode(); print(len(b), hashlib.sha1(b).hexdigest())
+          assert len(b)==6349
+          assert hashlib.sha1(b).hexdigest()=='b24b63e16c2c95f2a7d4f2fcb34b72781a2a8f89'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-275.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: use section marks in round-275"
+          git push
