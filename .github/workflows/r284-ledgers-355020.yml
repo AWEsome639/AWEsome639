@@ -1,0 +1,78 @@
+name: r284-ledgers-355020
+on:
+  push:
+    paths:
+      - '.github/workflows/r284-ledgers-355020.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8').write(s)
+          def rep(s, a, b, n=1):
+              c = s.count(a)
+              assert c == n, (c, n, a[:40])
+              return s.replace(a, b)
+
+          SHORT = '- Round 284 换数到 R284 截面：`map.html` 补第 283 行、表后句改到第 283 行并注明这一行是 R284 补的、到 72,272；`now.html` 的四张卡从 279–282 换到 280–283、到 21,538（比挤掉的 279 那张短 12 字节，两张都带四处 sha，差在文字）；`index.html` 的 `Latest` 份数到 248、末段补 R283 一笔、到 23,552（三页同笔 `c56c2ea`）；索引两页接上第 283 行、到 70,109 与 97,375（`943081a`），主索引份数句推到 Round 283 / 二百四十八份。十六页合计 354,284 → 355,020。顺带订正上一条：R283 那笔索引两页接的是第 282 行（原写第 281 行），补记页表后另立一条总订正，将第 279 至 282 行的数、号按 `git ls-tree -l` 重排成真值链。'
+          PARA = 'Round 284 将「先表、再页、后台账」再走第六遍，三处的数都换到 R283 落地后的那个截面。索引两页接上第 283 行，补记页 68,715 → 70,109、主索引 96,784 → 97,375、份数句推到 Round 283 / 二百四十八份（`943081a`）；这一轮多出一件小事——补记页表后立了一条总订正，将第 279 至 282 行的数、号按 `git ls-tree -l` 重排成真值链，第 283 行自己的落库号留到下一轮补，免得再整轮错位。站点三页随后跟上——`map.html` 补第 283 行、表后句改到第 283 行并注明这一行是 R284 补的、到 72,272，`now.html` 四张卡从 279–282 换到 280–283、比上一版短 12 字节（两张都带四处 sha，差在文字）、到 21,538，`index.html` 的 `Latest` 份数到 248、末段补 R283 一笔、到 23,552（三页同笔 `c56c2ea`）；三份描述型台账收口到 355,020。另订正本页第 283 段与审计单同一条里的「接上第 281 行」，真值是第 282 行，原字不改。'
+          BUL = '- R284（2027-01-01）：`map.html` 轮次表接上第 283 行、到 72,272，`now.html` 的四张卡换到 280–283、到 21,538（比被挤掉的 279 那张短 12 字节），`index.html` 的 `Latest` 份数到 248、末段补 R283 一笔、到 23,552（三页同笔 `c56c2ea`）；索引两页接上第 283 行、到 70,109 与 97,375（`943081a`）；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。顺带订正上一条：R283 那笔索引两页接的是第 282 行（原写第 281 行）。'
+          SLSZ = 20044
+
+          s = rd('docs/shortlink-inventory.md')
+          s = rep(s, '时点：Round 283（2027-01-01）', '时点：Round 284（2027-01-01）')
+          s = rep(s, '页面合计 354,284 字节', '页面合计 355,020 字节')
+          s = rep(s, '| `map.html` | 71,847 | 24 | 22 |', '| `map.html` | 72,272 | 24 | 22 |')
+          s = rep(s, '| `now.html` | 21,550 | 26 | 24 |', '| `now.html` | 21,538 | 26 | 24 |')
+          s = rep(s, '| `index.html` | 23,229 | 19 | 18 |', '| `index.html` | 23,552 | 19 | 18 |')
+          assert s.endswith('\n')
+          s = s + '\n' + SHORT + '\n'
+          wr('docs/shortlink-inventory.md', s)
+
+          r = rd('docs/reading-map.md')
+          r = rep(r, '（Round 283）的 `wc -c`', '（Round 284）的 `wc -c`')
+          r = rep(r, '| 首页 | `index.html` | 23,229 | `42d2a28` |', '| 首页 | `index.html` | 23,552 | `c56c2ea` |')
+          r = rep(r, '| Map | `map.html` | 71,847 | `42d2a28` |', '| Map | `map.html` | 72,272 | `c56c2ea` |')
+          r = rep(r, '| Now | `now.html` | 21,550 | `42d2a28` |', '| Now | `now.html` | 21,538 | `c56c2ea` |')
+          r = rep(r, '| 主索引 | 同仓 `docs/rounds/README.md` | 96,784 字节 | 一轮一行，表体止于第 282 行 |',
+                  '| 主索引 | 同仓 `docs/rounds/README.md` | 97,375 字节 | 一轮一行，表体止于第 283 行 |')
+          r = rep(r, '| 补记 | 同仓 `docs/rounds/index-tail.md` | 68,715 字节，表行一百三十三条（含表头两行，数据 153–282',
+                  '| 补记 | 同仓 `docs/rounds/index-tail.md` | 70,109 字节，表行一百三十四条（含表头两行，数据 153–283')
+          r = rep(r, '`docs/shortlink-inventory.md`（19,270 字节）', '`docs/shortlink-inventory.md`（' + '{:,}'.format(SLSZ) + ' 字节）')
+          assert r.endswith('\n')
+          r = r + '\n' + PARA + '\n'
+          wr('docs/reading-map.md', r)
+
+          a = rd('docs/site-nav-audit.md')
+          a = rep(a, '| `index.html` | 23,229 | 16 | — |', '| `index.html` | 23,552 | 16 | — |')
+          a = rep(a, '| `map.html` | 71,847 | 12 |', '| `map.html` | 72,272 | 12 |')
+          a = rep(a, 'R283 补第 282 行） |', 'R283 补第 282 行，R284 补第 283 行） |')
+          a = rep(a, '| `now.html` | 21,550 | 11 |', '| `now.html` | 21,538 | 11 |')
+          a = rep(a, 'R283 复算 354,284。', 'R283 复算 354,284，R284 复算 355,020。')
+          assert a.endswith('\n')
+          a = a + '\n' + BUL + '\n'
+          wr('docs/site-nav-audit.md', a)
+
+          for f, sz, sh in [('docs/shortlink-inventory.md', 20044, 'b7a1c000f7083bc7164ea140b6ef4d6b4b26a1e5'), ('docs/reading-map.md', 59802, '658c6be360f5113fdc6a564f0779c3b20053ef1d'),
+                            ('docs/site-nav-audit.md', 16172, '71ad963918f51cb14340265864776d2c704b503b')]:
+              b = open(f, 'rb').read()
+              assert len(b) == sz, (f, len(b))
+              assert hashlib.sha1(b).hexdigest() == sh, (f, hashlib.sha1(b).hexdigest())
+          print('gates ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/shortlink-inventory.md docs/reading-map.md docs/site-nav-audit.md
+          git commit -m 'ledgers to 355020'
+          git push origin main
