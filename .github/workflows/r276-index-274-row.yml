@@ -1,0 +1,60 @@
+name: r276-index-rows
+on:
+  push:
+    paths:
+      - .github/workflows/r276-index-274-row.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          ROW_T = '| 275 | `docs/rounds/index-tail.md`、`docs/rounds/README.md`、站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-275.md` | 索引两页接上第 274 行（补记页表行一百二十五 → 一百二十六、主索引份数句推到 Round 275 / 二百四十份）；顺带订正第 274 行文件列误写的 `round-275.md`；站点三页跟着走：map 补第 274 行、表后句改到第 274 行，Now 四卡整块换 271–274、台账句到 `round-274.md`；随后三份描述型台账收口到 348,542；末者建档后另起一笔把小节号订正成 `§` | index-tail 60,895 → 61,682、主索引 92,927 → 93,327 · `b45cfda`；map 68,052 → 68,487、now 21,299 → 21,276、index 20,920 → 21,121 · `4e057c8`；三份台账 · `b12d296`；round-275 新建 6,349 · `1aae279` |'
+
+          ROW_R = '| 275 | 2027-01-01 | [round-275.md](round-275.md) | 索引两页接上第 274 行：补记页 60,895 → 61,682、主索引 92,927 → 93,327、份数句到二百四十份，并订正第 274 行文件列（`b45cfda`）；站点三页推前，map 68,052 → 68,487、Now 21,299 → 21,276、首页 20,920 → 21,121（`4e057c8`）；三份台账收口到 348,542（`b12d296`）；建档后另有小节号订正（`1aae279`） |'
+
+          EXP={'docs/rounds/index-tail.md':(62574,'42ffe411e1e56af558c40b827b89d53a0a9870a0'),'docs/rounds/README.md':(93751,'729d65b500add3c5355b588389334ad7028ce55e')}
+
+          def gate(p):
+              b=open(p).read().encode(); e=EXP[p]
+              assert (len(b), hashlib.sha1(b).hexdigest())==e, (p, len(b), hashlib.sha1(b).hexdigest())
+              print('gate', p, len(b))
+
+          def patch(p, row_prefix, newrow, fix=None, sub=None, base=None):
+              s = open(p).read()
+              if base:
+                  assert len(s.encode()) == base, (p, len(s.encode()))
+              L = s.split('\n')
+              idx = [i for i, l in enumerate(L) if l.startswith(row_prefix)]
+              assert len(idx) == 1, (p, idx)
+              i = idx[0]
+              if fix:
+                  old, new = fix
+                  assert L[i].count(old) == 1, (p, L[i].count(old))
+                  L[i] = L[i].replace(old, new)
+              L.insert(i + 1, newrow)
+              s = '\n'.join(L)
+              if sub:
+                  for old, new in sub:
+                      assert s.count(old) == 1, (p, old, s.count(old))
+                      s = s.replace(old, new)
+              open(p, 'w').write(s)
+              gate(p)
+
+          patch('docs/rounds/index-tail.md', '| 274 |', ROW_T,
+                fix=('`docs/rounds/round-275.md`', '`docs/rounds/round-274.md`'), base=61682)
+          patch('docs/rounds/README.md', '| 274 | 2027-01-01', ROW_R,
+                sub=[('Round 36 到 Round 274，共二百三十九份', 'Round 36 到 Round 275，共二百四十份')], base=93327)
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: rounds index rows to round 275"
+          git push
