@@ -1,0 +1,48 @@
+name: round-265-publish-checks
+on:
+  push:
+    paths:
+      - .github/workflows/round-265-publish-checks.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+
+          def d(b):
+              return base64.b64decode(b).decode('utf-8')
+
+
+          p = 'docs/rounds/round-265.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 4611
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == 'f736322a2c9c7e3a7d3697a3e74a964531b6b24f'
+          for o, v in (
+              [d('fCBgZG9jcy9yZWFkaW5nLW1hcC5tZGDjgIFgZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1kYOOAgWBkb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kYCB8IOS4ieS7veWQjOeslOaNouaVsO+8jOWNgeWFremhteWQiOiuoSAzNDEsODAxIOKGkiAzNDEsOTkw77yb5Y+m5bCG6ZiF6K+75Zyw5Zu+5Lik5aSE44CMOTg0MeOAjeihpeaIkOWNg+S9jemAl+WPtyB8IDQ1LDM3MCAvIDEwLDI3MiAvIDcsODE277yIYGIyMTdhNTRg77yJIHwK'), d('fCBgZG9jcy9yZWFkaW5nLW1hcC5tZGDjgIFgZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1kYOOAgWBkb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kYCB8IOS4ieS7veWQjOeslOaNouaVsO+8jOWNgeWFremhteWQiOiuoSAzNDEsODAxIOKGkiAzNDEsOTkw77yb5Y+m5bCG6ZiF6K+75Zyw5Zu+5Lik5aSE44CMOTg0MeOAjeihpeaIkOWNg+S9jemAl+WPtyB8IDQ1LDM3MCAvIDEwLDI3MiAvIDcsODE277yIYGIyMTdhNTRg77yJIHwKfCBgZG9jcy9wdWJsaXNoLWNoZWNrcy5tZGAgfCDnrKzkuIPmrrXmt7vkuIDmrrXlhpnms5XvvJpSMjY0IOi1t+WGheW1jOiEmuacrOaUuei1sOOAjEFTQ0lJIOmqqOaetiArIGJhc2U2NCDovb3ojbfjgI0gfCAxNCwxMjUg4oaSIDE0LDY0NO+8iGAwY2Q3OGI2YOOAgWBhZDBkYWNlYO+8iSB8Cg==')],
+              [d('5Y+m5pyJ5LiA5aSE5bCP6K6i5q2j6aG65omL5YGa5LqG77ya6ZiF6K+75Zyw5Zu+6YeM55+t6ZO+5riF5Y2V55qE5a2X6IqC5pWw5pyJ5Lik5aSE5YaZ5oiQ44CMOTg0MeOAje+8jOa8j+S6huWNg+S9jemAl+WPt++8jOaVsOayoemUmeOAgeWPquaYr+agvOW8j+S4jem9kO+8jOi/meS4gOi9ruS4gOW5tuihpeaIkOOAjDksODQx44CN44CC'), d('5Y+m5pyJ5LiA5aSE5bCP6K6i5q2j6aG65omL5YGa5LqG77ya6ZiF6K+75Zyw5Zu+6YeM55+t6ZO+5riF5Y2V55qE5a2X6IqC5pWw5pyJ5Lik5aSE5YaZ5oiQ44CMOTg0MeOAje+8jOa8j+S6huWNg+S9jemAl+WPt++8jOaVsOayoemUmeOAgeWPquaYr+agvOW8j+S4jem9kO+8jOi/meS4gOi9ruS4gOW5tuihpeaIkOOAjDksODQx44CN44CC5qC45a+55Y2V56ys5LiD5q615Lmf5re75LqG5LiA5q6177ya5bCG44CMQVNDSUkg6aqo5p62ICsgYmFzZTY0IOi9veiNt+OAjei/meS4quWGmeazleWGmei/m+WOu++8jOW+gOWQjuaOpeaJi+eahOS6uuS4jeW/heWGjeS7juaPkOS6pOmHjOWPjeaOqO+8m+mYheivu+WcsOWbvuihqOWklumCo+WPpeaguOWvueWNleWtl+iKgumaj+S5i+S7jiAxNCwxMjUg6Lef5YiwIDE0LDY0NOOAgg==')],
+              [d('LSDkuInku73lj7DotKblkIznrJTov73liLDmlrDmiKrpnaLvvIzpgJDpobXpgqPkuIDmoI/lj6rliqjpppbpobXkuI4gTm93IOS4pOihjO+8jOefremTvuS4ieWIl++8iDI2NyDlpIQgLyAyMzIg5YC8IC8gMTcxIOWOu+mHje+8ieeFp+aXp+OAggo='), d('LSDkuInku73lj7DotKblkIznrJTov73liLDmlrDmiKrpnaLvvIzpgJDpobXpgqPkuIDmoI/lj6rliqjpppbpobXkuI4gTm93IOS4pOihjO+8jOefremTvuS4ieWIl++8iDI2NyDlpIQgLyAyMzIg5YC8IC8gMTcxIOWOu+mHje+8ieeFp+aXp+OAggotIOaguOWvueWNleesrOS4g+auteacq+WwvuWkmuS4gOauteWGmeazle+8jOato+aWh+WFtuS9meS4jeWKqO+8m+mYheivu+WcsOWbvuihqOWklumCo+WPpemaj+S5i+aNouaVsOOAggo=')],
+              [d('LSDmr4/mlK8gd29ya2Zsb3cg5o6o6YCB5YmN77yM5YWI5Zyo5bmy5YeA5YWL6ZqG5LiK5bCG5YaF5bWM55qEIHB5dGhvbiDlnZfmir3miJDni6znq4sgYC5weWAg5aSN6LeR77yM5a2X6IqC5LiOIGJsb2Ig5Y+M6Ze45YWo6L+H5omN5Y+R44CCCg=='), d('LSDmoLjlr7nljZUgMTQsNjQ0IC8gYGM0ZGIwZWViYO+8iGBhZDBkYWNlYO+8ieOAgemYheivu+WcsOWbvuihpei/meeslOWQjiA0NSw2MjggLyBgNDcyZGNkZWZg77yIYDAzY2VhMWNg77yJ77yM5Lik6aG15Zue5ouJ5YWo6L+H44CCCi0g5q+P5pSvIHdvcmtmbG93IOaOqOmAgeWJje+8jOWFiOWcqOW5suWHgOWFi+mahuS4iuWwhuWGheW1jOeahCBweXRob24g5Z2X5oq95oiQ54us56uLIGAucHlgIOWkjei3ke+8jOWtl+iKguS4jiBibG9iIOWPjOmXuOWFqOi/h+aJjeWPkeOAggo=')],
+              [d('LSBgYjIxN2E1NGAg5LiJ5Lu95Y+w6LSm5o2i5YiwIFIyNjUg5oiq6Z2i77yINDUsMzcwIC8gMTAsMjcyIC8gNyw4MTbvvIkK'), d('LSBgYjIxN2E1NGAg5LiJ5Lu95Y+w6LSm5o2i5YiwIFIyNjUg5oiq6Z2i77yINDUsMzcwIC8gMTAsMjcyIC8gNyw4MTbvvIkKLSBgMGNkNzhiNmAg5qC45a+55Y2VIHdvcmtmbG93IOiQveW6k++8iGBwdWJsaXNoLWNoZWNrcy0yNjUueW1sYO+8iQotIGBhZDBkYWNlYCDmoLjlr7nljZXnrKzkuIPmrrXmt7vlhpnms5XmrrXvvIgxNCwxMjUg4oaSIDE0LDY0NO+8iQotIGA4NTkzMTEzYCDpmIXor7vlnLDlm74gd29ya2Zsb3cg6JC95bqT77yIYHJlYWRpbmctbWFwLTI2NWIueW1sYO+8iQotIGAwM2NlYTFjYCDpmIXor7vlnLDlm77ot5/liLDmoLjlr7nljZXmlrDlrZfoioLvvIg0NSwzNzAg4oaSIDQ1LDYyOO+8iQo=')]):
+              assert s.count(o) == 1
+              s = s.replace(o, v)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 5507
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '0b1ff0bb916b3b3a821e6f2f5ad6bccfbc3de5f8'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-265.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): R265 notes the publish-checks pass"
+          git push
