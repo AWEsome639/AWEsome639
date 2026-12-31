@@ -1,0 +1,38 @@
+name: rounds-readme-263b
+on:
+  push:
+    paths:
+      - .github/workflows/rounds-readme-263b.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          p = 'docs/rounds/README.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 88409
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '9a107b688eb4113f7c866785a7f7e2e4f87026f4'
+          o = 'Round 36 到 Round 262，共二百二十七份'
+          n = 'Round 36 到 Round 263，共二百二十八份'
+          assert s.count(o) == 1
+          assert len(o) == len(n)
+          s = s.replace(o, n)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 88409
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '2e9f231fdc9b1c02561f6f38e5bcfefaf1f17d29'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): 主索引份数句推到 Round 263"
+          git push
