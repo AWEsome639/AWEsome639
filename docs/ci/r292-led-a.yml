@@ -1,0 +1,17 @@
+python3 - <<'PY'
+          import hashlib
+          EXPECT = {'docs/publish-checks.md': (27069, 'a7083f5134a154315e3c76ec72269fff3b4962d9'), 'docs/shortlink-inventory.md': (25830, 'd7992ed03634f65c94ed597c1b1d792232ad7deb')}
+          OPS = [('docs/publish-checks.md', [('那八个字、份数那七个字与末句那一条链接，三处合计不到七百字节，落库结果与整行 op 完全一样。以后改长段里的句尾，先想着子串，别直接上整行。', "那八个字、份数那七个字与末句那一条链接，三处合计不到七百字节，落库结果与整行 op 完全一样。以后改长段里的句尾，先想着子串，别直接上整行。\n\nRound 292 栽在一个更笨的地方：载荷写得对、断言过得去、运行回执是绿的，仓里却一笔没多。原因是生成器只拼了取稿与改动两步，末尾那串 `git config`、`git add -A`、`commit`、`push` 忘了写进去。改动落在 runner 的工作副本里，不 commit 不进仓；运行成功与落库成功是两件事，绿灯不等于有提交。判有没有落地只认一条：`git log` 里那笔数据提交在不在。\n\n补救没有重贴那四千多字节。另推一支九百字节的 runner：`on: push: paths` 指向它自己，`apply` 段只做一件事——读回同仓那份载荷 yml，以 `<<'PY'` 与十格缩进的 `PY` 切开、逐行剥十格、`exec` 执行，再照旧 `git add -A`、`commit`、`push`。载荷与执行自此分开：载荷可以一次写好、多次重跑，runner 小到能一眼看完。push 前套了三回「push 不成则歇五秒、`pull --rebase` 再来」的循环，两支持荷同刻落地也不至于互相顶掉。这一轮站点两页与首页各落一笔（`e10077f` / `c9b113d`），主页索引两页一笔（`35e552b`）。")])] + [('docs/shortlink-inventory.md', [('时点：Round 291（2027-01-01）。', '时点：Round 292（2027-01-01）。'), ('页面合计 361,186 字节。', '页面合计 362,168 字节。'), ('| `map.html` | 76,166 | 24 | 22 |', '| `map.html` | 76,659 | 24 | 22 |'), ('| `now.html` | 21,694 | 26 | 24 |', '| `now.html` | 21,767 | 26 | 24 |'), ('| `index.html` | 25,668 | 19 | 18 |', '| `index.html` | 26,084 | 19 | 18 |'), ('und 290 / 二百五十五份，补记页另在订正条尾补一句收口。十六页合计 360,267 → 361,186（+583 +2 +334）。', 'und 290 / 二百五十五份，补记页另在订正条尾补一句收口。十六页合计 360,267 → 361,186（+583 +2 +334）。\n\n- Round 292 换数到 R292 截面：`map.html` 接上第 291 行、表后句改到第 291 行并注明这一行是 R292 补的、到 76,659；`now.html` 的四张卡从 287–290 换到 288–291、到 21,767（比挤掉的 287 那张长 75 字节；两张的 sha 数从四处增到七处，差在分推三支的号各记了一次）；两页同一笔 `e10077f`。`index.html` 的 `Latest` 份数到 256、末段补 R291 一笔、到 26,084（`c9b113d`）；索引两页接上第 291 行、到 80,091 与 101,098（`35e552b`），主索引份数句推到 Round 291 / 二百五十六份，补记页表后另添「号与字节的取法」一节。十六页合计 361,186 → 362,168（+493 +73 +416）。')])]
+          for path, ops in OPS:
+              s = open(path, encoding='utf-8').read()
+              for old, new in ops:
+                  if s.count(old) != 1:
+                      raise SystemExit('anchor count %d for %r' % (s.count(old), old[:40]))
+                  s = s.replace(old, new)
+              open(path, 'w', encoding='utf-8').write(s)
+          for path, (size, sha) in EXPECT.items():
+              data = open(path, 'rb').read()
+              assert len(data) == size, (path, len(data), size)
+              assert hashlib.sha1(data).hexdigest() == sha, path
+          print('OK')
+          PY
