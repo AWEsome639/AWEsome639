@@ -29,11 +29,11 @@
 
 ## 二、每页那一枚「head 共用」
 
-十六页里，每一页都有一枚短链同时挂在 `og:image`、`twitter:image` 与页首那张大图上——同一枚写三处，essay 四页写四处（另加 JSON-LD 里的 `image`）。
+十六页里，每一页都有一枚短链同时挂在两个 meta 上：多数页面加页首那张大图，一枚写三处；四篇 essay 另加 JSON-LD 里的 `image`，写四处；`index.html` 是例外，`og` 与 `twitter` 同值、页首大图另用一枚，只写两处。
 
 | 页面 | 共用的那一枚 | 处数 |
 | --- | --- | --- |
-| `index.html` | `C1esD1A2tU` | 3 |
+| `index.html` | `C1esD1A2tU` | 2 |
 | `projects.html` | `DducTCU4Yb` | 3 |
 | `onemore.html` | `xt2itg2m8G` | 3 |
 | `writing.html` | `CK7S3KonNp` | 3 |
@@ -50,7 +50,7 @@
 | `essay-gates.html` | `OSimqCTQWe` | 4 |
 | `essay-payoff.html` | `RBWs9omT8i` | 4 |
 
-换票时这一枚要一次改三处（essay 四页改四处），少一处就会出现「meta 里是新图、页面上还是旧图」的半截状态。
+换票时这一枚要一次改齐：三处的改三处、essay 四页改四处、`index.html` 改两处。少一处就会出现「meta 里是新图、页面上还是旧图」的半截状态。
 
 ## 三、跨页共用的六十一枚
 
@@ -74,3 +74,4 @@
 
 - Round 241 建页。建页的由头是台账里欠着一件长期没做的事：短链皆为三十天签名票据，到期需替换，却从来没有一份「哪一页挂几枚」的底数。这一页将底数补上，往后每轮只可能改一行。
 - 数字全部当场用 `grep -o` 与 `len()` 从十六页正文里数出来，不从旧台账抄；`gallery.html` 的一百零五枚与已发布的「图库一百零五张」互证一致。
+- 首推第二天表里将 `index.html` 那枚写成三处，回核时数出只有两处：`og` 与 `twitter` 同值、页首大图另用一枚。同日订正。
