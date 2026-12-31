@@ -1,0 +1,103 @@
+name: ledgers-266
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-266.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          def bl(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          P0 = base64.b64decode('ZG9jcy9yZWFkaW5nLW1hcC5tZA==').decode('utf-8')
+          E0 = base64.b64decode('''Um91bmQgMjY2IOeFp+WJjeS4gOi9rueahOasoeW6j+W+gOS4i+aUtu+8muihpeiusOmhtea3u+esrCAyNjUg6KGM77yINTIsNjU2IOKGkiA1Myw4MDjvvIxgYjNhYjVhNGDvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjY1IOihjO+8iDg5LDE4OSDihpIgODksNjYx77yMYDY2OTBmZmZg77yJ77yM56uZ54K55Lik6aG16ZqP5LmL5YiwIDIxLDM5MSDkuI4gMTksNjQx77yIYDQzMWFiMGJg77yJ77yb5pys6aG15Y2B5YWt6KGM6YeM6aaW6aG15LiOIE5vdyDkuKTooYzjgIHooajlhoXkuLvntKLlvJXkuI7ooaXorrDkuKTmoLzkuIDlubbmjaLlgLzvvIzljYHlha3pobXlkIjorqEgMzQyLDEwM+OAguWPpuWwhuihqOWklumCo+WPpeefremTvua4heWNleihpeWIsCAxMCwyNzLigJTigJRSMjY1IOiusOS6hui/meS7tuS6i++8jOiQveaVsOWNtOa8j+S6hu+8jOacrOi9ruihpeS4iuOAgg==''').decode('utf-8')
+          PAIRS0 = [
+              (base64.b64decode('5b2T6L2u77yIUm91bmQgMjY177yJ').decode('utf-8'),
+               base64.b64decode('5b2T6L2u77yIUm91bmQgMjY277yJ').decode('utf-8')),
+              (base64.b64decode('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfCAxOSw0OTYgfCBgZDczOTQyNWAgfA==').decode('utf-8'),
+               base64.b64decode('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfCAxOSw2NDEgfCBgNDMxYWIwYmAgfA==').decode('utf-8')),
+              (base64.b64decode('fCBOb3cgfCBgbm93Lmh0bWxgIHwgMjEsNDIzIHwgYGQ3Mzk0MjVgIHw=').decode('utf-8'),
+               base64.b64decode('fCBOb3cgfCBgbm93Lmh0bWxgIHwgMjEsMzkxIHwgYDQzMWFiMGJgIHw=').decode('utf-8')),
+              (base64.b64decode('fCA4OSwxODkg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2NCDooYwgfA==').decode('utf-8'),
+               base64.b64decode('fCA4OSw2NjEg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2NSDooYwgfA==').decode('utf-8')),
+              (base64.b64decode('NTIsNjU2IOWtl+iKgu+8jOihqOihjOS4gOeZvuS4gOWNgeS6lOadoe+8iOWQq+ihqOWktOS4pOihjO+8jOaVsOaNriAxNTPigJMyNjTvvIw=').decode('utf-8'),
+               base64.b64decode('NTMsODA4IOWtl+iKgu+8jOihqOihjOS4gOeZvuS4gOWNgeWFreadoe+8iOWQq+ihqOWktOS4pOihjO+8jOaVsOaNriAxNTPigJMyNjXvvIw=').decode('utf-8')),
+              (base64.b64decode('77yIOSw4NDEg5a2X6IqC77yJ').decode('utf-8'),
+               base64.b64decode('77yIMTAsMjcyIOWtl+iKgu+8iQ==').decode('utf-8')),
+          ]
+          P1 = base64.b64decode('ZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1k').decode('utf-8')
+          E1 = base64.b64decode('''LSBSb3VuZCAyNjYg5o2i5pWw5YiwIFIyNjYg5oiq6Z2i77ya6KGl6K6w6aG15re756ysIDI2NSDooYzjgIHliLAgNTMsODA477yIYGIzYWI1YTRg77yJ77yM5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2NSDooYzjgIHliLAgODksNjYx77yIYDY2OTBmZmZg77yJ77yM56uZ54K5IGBub3cuaHRtbGAg5LiOIGBpbmRleC5odG1sYCDpmo/liLAgMjEsMzkxIOS4jiAxOSw2NDHvvIhgNDMxYWIwYmDvvInvvJvkuKTpobXmt7vnmoTku43mmK/kuIDooYzova7mrKHljaHkuI7kuIDlj6Xor53vvIznn63pk77kuIDmnprmnKrliqDvvIzlpITmlbAgMjY344CB5ZSv5LiA5YC8IDIzMiDkuI4gMTcxIOS4ieWIl+eFp+aXp++8jOWQiOiuoeaNouWIsCAzNDIsMTAz44CC''').decode('utf-8')
+          PAIRS1 = [
+              (base64.b64decode('5pe254K577yaUm91bmQgMjY177yIMjAyNi0xMi0zMe+8iQ==').decode('utf-8'),
+               base64.b64decode('5pe254K577yaUm91bmQgMjY277yIMjAyNi0xMi0zMe+8iQ==').decode('utf-8')),
+              (base64.b64decode('fCBgbm93Lmh0bWxgIHwgMjEsNDIzIHwgMjYgfCAyNCB8').decode('utf-8'),
+               base64.b64decode('fCBgbm93Lmh0bWxgIHwgMjEsMzkxIHwgMjYgfCAyNCB8').decode('utf-8')),
+              (base64.b64decode('fCBgaW5kZXguaHRtbGAgfCAxOSw0OTYgfCAxOSB8IDE4IHw=').decode('utf-8'),
+               base64.b64decode('fCBgaW5kZXguaHRtbGAgfCAxOSw2NDEgfCAxOSB8IDE4IHw=').decode('utf-8')),
+              (base64.b64decode('6aG16Z2i5ZCI6K6hIDM0MSw5OTAg5a2X6IqC').decode('utf-8'),
+               base64.b64decode('6aG16Z2i5ZCI6K6hIDM0MiwxMDMg5a2X6IqC').decode('utf-8')),
+          ]
+          P2 = base64.b64decode('ZG9jcy9zaXRlLW5hdi1hdWRpdC5tZA==').decode('utf-8')
+          E2 = base64.b64decode('''LSBSMjY277yIMjAyNi0xMi0zMe+8ie+8muihpeiusOmhtea3u+esrCAyNjUg6KGM44CB5YiwIDUzLDgwOO+8iGBiM2FiNWE0YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjUg6KGM44CB5YiwIDg5LDY2Me+8iGA2NjkwZmZmYO+8ie+8jOermeeCuSBgbm93Lmh0bWxgIOS4jiBgaW5kZXguaHRtbGAg6ZqP5YiwIDIxLDM5MSDkuI4gMTksNjQx77yIYDQzMWFiMGJg77yJ77yb5pys6KGo6aaW6aG15LiOIE5vdyDkuKTooYznmoTlrZfoioLot5/nnYDmjaLvvIxuYXYg5p2h5pWw5LiO57y65Y+j5L+d5oyB6Zu277yM5Y2B5YWt6aG15ZCI6K6hIDM0MiwxMDPjgII=''').decode('utf-8')
+          PAIRS2 = [
+              (base64.b64decode('fCBgaW5kZXguaHRtbGAgfCAxOSw0OTYgfCAxNiB8IOKAlCB8').decode('utf-8'),
+               base64.b64decode('fCBgaW5kZXguaHRtbGAgfCAxOSw2NDEgfCAxNiB8IOKAlCB8').decode('utf-8')),
+              (base64.b64decode('fCBgbm93Lmh0bWxgIHwgMjEsNDIzIHwgMTEgfCDigJQg77yI6aaW6aG15YaZ5L2cIGAuL2DvvIkgfA==').decode('utf-8'),
+               base64.b64decode('fCBgbm93Lmh0bWxgIHwgMjEsMzkxIHwgMTEgfCDigJQg77yI6aaW6aG15YaZ5L2cIGAuL2DvvIkgfA==').decode('utf-8')),
+              (base64.b64decode('UjI2NSDlpI3nrpcgMzQxLDk5MOOAgg==').decode('utf-8'),
+               base64.b64decode('UjI2NSDlpI3nrpcgMzQxLDk5MO+8jFIyNjYg5aSN566XIDM0MiwxMDPjgII=').decode('utf-8')),
+          ]
+
+          s0 = io.open(P0, encoding='utf-8').read()
+          assert len(s0.encode()) == 45628 and bl(P0) == '472dcdefb12849dd9b51e9758f9d5d8edc5bffea'
+          for o, n in PAIRS0:
+              assert s0.count(o) == 1, o
+              s0 = s0.replace(o, n)
+          assert s0.count(E0) == 0
+          s0 = s0.rstrip('\n') + '\n\n' + E0 + '\n'
+          io.open(P0, 'w', encoding='utf-8').write(s0)
+          assert len(s0.encode()) == 46079
+          assert bl(P0) == '12d757e3b4e8f0148b5174f5ce605b70a05324f9'
+
+          s1 = io.open(P1, encoding='utf-8').read()
+          assert len(s1.encode()) == 10272 and bl(P1) == '45b79d471e4e29b01c5d16a54cd5a71ef71948c1'
+          for o, n in PAIRS1:
+              assert s1.count(o) == 1, o
+              s1 = s1.replace(o, n)
+          assert s1.count(E1) == 0
+          s1 = s1.rstrip('\n') + '\n' + E1 + '\n'
+          io.open(P1, 'w', encoding='utf-8').write(s1)
+          assert len(s1.encode()) == 10645
+          assert bl(P1) == '872af433e9c9ef101617366285185a0418abe4fa'
+
+          s2 = io.open(P2, encoding='utf-8').read()
+          assert len(s2.encode()) == 7816 and bl(P2) == '1178218da12141071dc5d1382444cc72ffd4c74d'
+          for o, n in PAIRS2:
+              assert s2.count(o) == 1, o
+              s2 = s2.replace(o, n)
+          assert s2.count(E2) == 0
+          s2 = s2.rstrip('\n') + '\n' + E2 + '\n'
+          io.open(P2, 'w', encoding='utf-8').write(s2)
+          assert len(s2.encode()) == 8162
+          assert bl(P2) == '6f0c5bb49972fe20ab3b9780d6e8a5930753925b'
+
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: ledgers to R266"
+          git push
