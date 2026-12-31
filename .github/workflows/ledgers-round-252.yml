@@ -1,0 +1,58 @@
+name: ledgers-round-252
+
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-round-252.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync two ledgers
+        run: |
+          python3 - <<'PY'
+          NL = chr(10)
+          sl_p = 'docs/shortlink-inventory.md'
+          rm_p = 'docs/reading-map.md'
+          sl = open(sl_p, encoding='utf-8').read()
+          rm = open(rm_p, encoding='utf-8').read()
+          
+          def rep(s, old, new):
+              assert s.count(old) == 1, old
+              return s.replace(old, new, 1)
+          
+          sl = rep(sl, '时点：Round 250（2026-12-31）。', '时点：Round 252（2026-12-31）。')
+          sl = rep(sl, '页面合计 322,614 字节', '页面合计 339,710 字节')
+          sl = rep(sl, '| `map.html` | 45,807 | 24 | 22 |', '| `map.html` | 62,903 | 24 | 22 |')
+          sl = sl.rstrip(NL) + NL + NL + ('- Round 252 回核一次：`map.html` 的轮次表一次补上 148–252 一百零五行，'
+                '那一页从 45,807 长到 62,903，合计随之改到 339,710；新补的一百零五行只有行标签与文字、没有图，'
+                '故处数二十六、唯一值二十四两列未动。') + NL
+          
+          rm = rep(rm, '当轮（Round 246）', '当轮（Round 252）')
+          rm = rep(rm, '| Map | `map.html` | 45,807 | `95585b4` |', '| Map | `map.html` | 62,903 | `2036339` |')
+          rm = rep(rm, '| Now | `now.html` | 21,196 | `f567249` |', '| Now | `now.html` | 21,160 | `fc90ce3` |')
+          rm = rep(rm, '| 主索引 | 同仓 `docs/rounds/README.md` | 38,128 字节 | 一轮一行，表体止于第 152 行 |',
+                   '| 主索引 | 同仓 `docs/rounds/README.md` | 83,028 字节 | 一轮一行，表体止于第 250 行 |')
+          rm = rep(rm, '| 补记 | 同仓 `docs/rounds/index-tail.md` | 38,927 字节，表行九十三条（数据 153–242，另有一行是第 225 行的归属订正） |',
+                   '| 补记 | 同仓 `docs/rounds/index-tail.md` | 42,920 字节，表行一百零一条（数据 153–250，另有一行是第 225 行的归属订正） |')
+          rm = rm.rstrip(NL) + NL + NL + ('Round 252 这一轮站点侧只有 `map.html` 一动：轮次表一次补上 148–252 一百零五行，'
+                '45,807 → 62,903（`2036339`），补完之后从 01 到 252 一条不欠。这一页跟着换五处——时点句推到 Round 252、'
+                'Map 行换 62,903 与 `2036339`、Now 行换 21,160 与 `fc90ce3`、台账表的主索引格与补记格换成 83,028 / 250 行、'
+                '42,920 / 一百零一条。其余十二行字节本轮没现量，留待下一轮整篇核。') + NL
+          
+          open(sl_p, 'w', encoding='utf-8').write(sl)
+          open(rm_p, 'w', encoding='utf-8').write(rm)
+          print(len(sl.encode()), len(rm.encode()))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/shortlink-inventory.md docs/reading-map.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: 短链清单与对照表跟上 R252 的 map.html"
+          git push
