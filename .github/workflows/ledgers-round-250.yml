@@ -1,0 +1,58 @@
+name: ledgers-round-250
+
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-round-250.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch ledgers
+        run: |
+          python3 - <<'PY'
+          p1 = 'docs/shortlink-inventory.md'
+          s = open(p1, encoding='utf-8').read()
+          pairs = [
+              ('Round 249（2026-12-31）', 'Round 250（2026-12-31）'),
+              ('页面合计 322,620 字节', '页面合计 322,614 字节'),
+              ('| `now.html` | 21,166 | 26 | 24 |', '| `now.html` | 21,160 | 26 | 24 |'),
+          ]
+          for old, new in pairs:
+              assert s.count(old) == 1, old
+              s = s.replace(old, new)
+          tail = '- Round 250 再回核一次：`now.html` 台账句推到 `round-249.md`、四轮换底 245–248，新一行比被挤出的 R244 行短 6 字节，那一行随 21,166 收到 21,160，合计改写 322,614；处数二十六、唯一值二十四两列未动。'
+          assert 'Round 250 再回核' not in s
+          s = s.rstrip('\n') + '\n' + tail + '\n'
+          open(p1, 'w', encoding='utf-8').write(s)
+          print(p1, len(s.encode()))
+
+          p2 = 'docs/publish-checks.md'
+          t = open(p2, encoding='utf-8').read()
+          assert '七、大文件交给 CI 落库' not in t
+          sec = ['## 七、大文件交给 CI 落库（Round 250 起）',
+                 '',
+                 '三万九千字节以上，本机内联一次要重抄三百多行、近两百个短 SHA，错一个十六进制字符就整篇作废。Round 250 换了个办法：将补丁写进一支一次性 workflow，推 workflow 文件那一下触发它，由 CI 在容器里 `git clone`、按锚串改、`git push` 回来。',
+                 '',
+                 '- 能落的东西：任何超过已验证上限的文本页——补记页、主索引、`map.html`、对照表、这一页自己。',
+                 '- 为什么要断言：脚本里每处 `assert s.count(old) == 1`，锚串不唯一就当场失败，宁可 CI 红一次，也不让半对的内容推上去。',
+                 '- 怎么核：CI 那笔的字节与 blob 先在本地用同一段脚本跑一遍算出来，再用 `git fetch` 取 `FETCH_HEAD:<path>` 与本地 `cmp`。',
+                 '- 留痕：推 workflow 是第二笔 commit，CI 落库是第三笔；两笔都留在仓里，谁改的、改了什么，翻提交即见。',
+                 '',
+                 'Round 250 实证两处：`docs/rounds/index-tail.md` 39,752 → 41,289 字节（`c2319e4` 推脚本、`2f3f1ab` CI 落库，blob `42d1caa8`），比已验证上限高一档而一次成；`now.html` 21,166 → 21,160（`b29e73d` + `fc90ce3`，blob `b67f44df`）。']
+          t = t.rstrip('\n') + '\n\n' + '\n'.join(sec) + '\n'
+          open(p2, 'w', encoding='utf-8').write(t)
+          print(p2, len(t.encode()))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/shortlink-inventory.md docs/publish-checks.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: 图床总账跟改 now.html 21,160 与合计 322,614；核对单新开第七段记 CI 落库法（workflow 落库）"
+          git push
