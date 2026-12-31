@@ -1,0 +1,29 @@
+name: round266-commit-list
+on:
+  push:
+    paths:
+      - .github/workflows/round266-commit-list.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          def bl(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          O1 = base64.b64decode('fCBgZG9jcy9yZWFkaW5nLW1hcC5tZGDjgIFgZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1kYOOAgWBkb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kYCB8IOS4ieS7veWQjOeslOaNouaVsO+8jOWNgeWFremhteWQiOiuoSAzNDEsOTkwIOKGkiAzNDIsMTAz77yb5Y+m5bCG6ZiF6K+75Zyw5Zu+6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V5LuOIDksODQxIOihpeWIsCAxMCwyNzIgfCA0Niw4NzkgLyAxMCw2NDUgLyA4LDE2Mu+8iGAzOTY5ZTliYO+8iSB8').decode('utf-8')
+          N1 = base64.b64decode('fCBgZG9jcy9yZWFkaW5nLW1hcC5tZGDjgIFgZG9jcy9zaG9ydGxpbmstaW52ZW50b3J5Lm1kYOOAgWBkb2NzL3NpdGUtbmF2LWF1ZGl0Lm1kYCB8IOS4ieS7veWQjOeslOaNouaVsO+8jOWNgeWFremhteWQiOiuoSAzNDEsOTkwIOKGkiAzNDIsMTAz77yb5Y+m5bCG6ZiF6K+75Zyw5Zu+6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V5LuOIDksODQxIOihpeWIsCAxMCwyNzIgfCA0Niw4NzkgLyAxMCw2NDUgLyA4LDE2Mu+8iGAzOTY5ZTliYO+8iSB8CnwgYGRvY3Mvcm91bmRzL3JvdW5kLTI2NS5tZGDjgIFgZG9jcy9yb3VuZHMvcm91bmQtMjY1Lm1kYCB8IOihpeWIl+iAh+WPpuW7uuaho%aades.jpg').decode('utf-8')
+          p = 'docs/rounds/round-266.md'
+          s = io.open(p, encoding='utf-8').read()
+          print(len(s.encode()))
