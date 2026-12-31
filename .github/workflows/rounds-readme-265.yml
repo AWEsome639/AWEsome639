@@ -1,0 +1,42 @@
+name: rounds-readme-265
+on:
+  push:
+    paths:
+      - .github/workflows/rounds-readme-265.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          ROW = base64.b64decode('fCAyNjQgfCAyMDI2LTEyLTMxIHwgW3JvdW5kLTI2NC5tZF0ocm91bmQtMjY0Lm1kKSB8IOihpeiusOmhteihpeesrCAyNjMg6KGM44CB6KGo6KGM5LiA55m+5LiA5Y2B5Zub77yb5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2MyDooYzjgIHku73mlbDlj6XmjqjliLAgUm91bmQgMjY0IC8g5LqM55m+5LqM5Y2B5Lmd5Lu977ybTm93IOWPsOi0puWPpeaOqOWIsCBgcm91bmQtMjYzLm1kYO+8jOWbm+i9ruaNouW6lSAyNjDigJMyNjPvvIzpppbpobUgYExhdGVzdGAg5pS544CM5pyA6L+R5Y2B5LqM6L2u44CN44CB5Lu95pWwIDIyOO+8m+S4ieS7veWPsOi0puWQjOeslOaNouaVsO+8jOWFqOermeWQiOiuoSAzNDEsODAx77yM5bm25bCG6ZiF6K+75Zyw5Zu+5LiA5aSE5pen5YC86KGl5YiwIDksNDY477yb5bu65qGj77yM5Y2B5LiA56yUIHw=').decode('utf-8')
+          p = 'docs/rounds/README.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 88772
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == 'eb821ae8266bf8b9daa71b7c7f818a5f4a127c61'
+          assert s.count(ROW) == 0
+          L = s.split('\n')
+          assert L[249].startswith('| 263 | 2026-12-31 |')
+          assert L[250] == ''
+          L[250:250] = [ROW]
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 89192
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '4ff316b84848d2ff975d23634bfe70cd0d546ed0'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): README row 264"
+          git push
