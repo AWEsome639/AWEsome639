@@ -1,0 +1,50 @@
+name: r269 home index-tail and rounds readme
+on:
+  push:
+    paths:
+      - '.github/workflows/r269-home-rows.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(x):
+              return base64.b64decode(x).decode('utf-8')
+          def bs(b):
+              return hashlib.sha1(b'blob ' + str(len(b)).encode() + bytes([0]) + b).hexdigest()
+          a1 = d('CgoKIyMg57u05oqk5Y+j5b6E')
+          row1 = d('fCAyNjggfCBgZG9jcy9yb3VuZHMvaW5kZXgtdGFpbC5tZGDjgIFgZG9jcy9yb3VuZHMvUkVBRE1FLm1kYOOAgeermeeCuSBgbm93Lmh0bWxg44CBYGluZGV4Lmh0bWxg44CBYGRvY3MvcmVhZGluZy1tYXAubWRg44CBYGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDjgIFgZG9jcy9zaXRlLW5hdi1hdWRpdC5tZGDjgIFgZG9jcy9yb3VuZHMvcm91bmQtMjY4Lm1kYCB8IOWJjeiAheihpeesrCAyNjcg6KGM44CB6KGo6KGM5LiA55m+5LiA5Y2B5YWr77yb5qyh6ICF6KGo5L2T5o6l5LiK56ysIDI2NyDooYzjgIHku73mlbDlj6Xlho3mjqjliLAgUm91bmQgMjY4IC8g5LqM55m+5LiJ5Y2B5LiJ5Lu977yI562J6ZW/77yM5Y+q5o2iIGJsb2LvvInvvJvlho3mrKHkuKTogIXlkIzmlK8gd29ya2Zsb3fvvJpOb3cg5Y+w6LSm5Y+l5o6o5YiwIGByb3VuZC0yNjcubWRg44CB5LqM55m+5LiJ5Y2B5LqM5Lu944CB5LiA55m+5LiA5Y2B5YWr6KGM77yM5Zub6L2u5o2i5bqVIDI2NOKAkzI2N++8iOWIoCAyNjMg5Y2h44CB5ZyoIDI2NiDljaHlkI7mj5IgMjY3IOWNoe+8ie+8m+mmlumhtSBgTGF0ZXN0YCDmlLnjgIzmnIDov5HljYHlha3ova7jgI3lubbooaUgUjI2OCDkuIDnrJTvvJvlho3mrKHkuInku73lj7DotKblkIznrJTmjaLmlbDvvIzlhajnq5nlkIjorqEgMzQyLDU1MO+8jOS4pOS7veaXtueCueWPpei3qOW5tOaUueWIsCAyMDI3LTAxLTAx77yb5pyr6ICF5bu65qGjIHwgaW5kZXgtdGFpbCA1NCw4Nzgg4oaSIDU2LDAyOSDCtyBgM2E4OGQ2OGDvvJtyb3VuZHMvUkVBRE1FIDkwLDEyNCDihpIgOTAsNjU3IMK3IGA2MTA3NmM4YOOAgeS7veaVsOWPpSBgMmI0YTNkOGDvvJtub3cgMjEsMzk3IOKGkiAyMSw1NDUg5LiOIGluZGV4IDE5LDc4OSDihpIgMTksOTM0IMK3IGBhN2ZhNWI5YO+8m3JlYWRpbmctbWFwIDQ3LDQxM+OAgXNob3J0bGluayAxMSw0NDbjgIFzaXRlLW5hdi1hdWRpdCA4LDkxNSDCtyBgNGRiOGFkN2DvvJtyb3VuZC0yNjgg5paw5bu6IDQsODA1IMK3IGAwNWI5MWU3YCB8')
+          s = open('docs/rounds/index-tail.md', encoding='utf-8').read()
+          assert s.count(a1) == 1, s.count(a1)
+          s = s.replace(a1, chr(10) + row1 + a1)
+          b = s.encode('utf-8')
+          assert len(b) == 57041, len(b)
+          assert bs(b) == '721e4314826b65ce888fc27c4fe1f4ef998fea7d', bs(b)
+          open('docs/rounds/index-tail.md', 'w', encoding='utf-8').write(s)
+          print('index-tail ok', len(b), bs(b))
+          anc = d('fCAyNjcgfCAyMDI3LTAxLTAxIHwgW3JvdW5kLTI2Ny5tZF0ocm91bmQtMjY3Lm1kKSB8IOihpeiusOmhteihpeesrCAyNjYg6KGM44CB6KGo6KGM5LiA55m+5LiA5Y2B5LiD77yb5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2NiDooYzjgIHku73mlbDlj6XmjqjliLAgUm91bmQgMjY3IC8g5LqM55m+5LiJ5Y2B5LqM5Lu977ybTm93IOWPsOi0puWPpeaOqOWIsCBgcm91bmQtMjY2Lm1kYO+8jOWbm+i9ruaNouW6lSAyNjPigJMyNjbvvIzpppbpobUgYExhdGVzdGAg5pS544CM5pyA6L+R5Y2B5LqU6L2u44CN44CB5Lu95pWwIDIzMe+8m+S4ieS7veWPsOi0puWQjOeslOaNouaVsO+8jOWFqOermeWQiOiuoSAzNDIsMjU377yM5Y+m5bCG6ZiF6K+75Zyw5Zu+6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V6KGl5YiwIDEwLDY0NeOAgeihqOWGheS4u+e0ouW8leagvOaUueiusOWFqOmHj+ecn+aVsO+8m+S4u+WPsOi0pua3u+OAjFJvdW5kIDM2IOi1t+aUueiusOazleOAjeS4gOiKguOAgeWIsCA0Miw4ODPvvJvlu7rmoaPvvIzljYHkuInnrJQgfA==')
+          row2 = d('fCAyNjggfCAyMDI3LTAxLTAxIHwgW3JvdW5kLTI2OC5tZF0ocm91bmQtMjY4Lm1kKSB8IOihpeiusOmhteihpeesrCAyNjcg6KGM44CB6KGo6KGM5LiA55m+5LiA5Y2B5YWr77yb5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2NyDooYzjgIHku73mlbDlj6XmjqjliLAgUm91bmQgMjY4IC8g5LqM55m+5LiJ5Y2B5LiJ5Lu977yI562J6ZW/77yJ77ybTm93IOWPsOi0puWPpeaOqOWIsCBgcm91bmQtMjY3Lm1kYO+8jOWbm+i9ruaNouW6lSAyNjTigJMyNjfvvIzpppbpobUgYExhdGVzdGAg5pS544CM5pyA6L+R5Y2B5YWt6L2u44CN44CB5Lu95pWwIDIzM++8m+S4ieS7veWPsOi0puWQjOeslOaNouaVsO+8jOWFqOermeWQiOiuoSAzNDIsNTUw77yM5Lik5Lu95pe254K55Y+l6Leo5bm05pS55YiwIDIwMjctMDEtMDHvvJvlu7rmoaPvvIzljYHkuIDnrJQgfA==')
+          c0 = d('Um91bmQgMzYg5YiwIFJvdW5kIDI2OO+8jOWFseS6jOeZvuS4ieWNgeS4ieS7ve+8jA==')
+          c1 = d('Um91bmQgMzYg5YiwIFJvdW5kIDI2Oe+8jOWFseS6jOeZvuS4ieWNgeWbm+S7ve+8jA==')
+          s = open('docs/rounds/README.md', encoding='utf-8').read()
+          assert s.count(anc) == 1, s.count(anc)
+          s = s.replace(anc, anc + chr(10) + row2)
+          assert s.count(c0) == 1, s.count(c0)
+          s = s.replace(c0, c1)
+          b = s.encode('utf-8')
+          assert len(b) == 91085, len(b)
+          assert bs(b) == '830efc405af8409862638625a1579d3e7c266d93', bs(b)
+          open('docs/rounds/README.md', 'w', encoding='utf-8').write(s)
+          print('readme ok', len(b), bs(b))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: rounds index tail row 268 and rounds README row 268 (R269)"
+          git push
