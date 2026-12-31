@@ -1,0 +1,38 @@
+name: r267-rounds-readme-266
+on:
+  push:
+    paths:
+      - .github/workflows/r267-rounds-readme-266.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(s): return base64.b64decode(s).decode('utf-8')
+          def bs(m): return hashlib.sha1(b'blob %d\0' % len(m) + m).hexdigest()
+          p = 'docs/rounds/README.md'
+          raw = open(p, 'rb').read()
+          s = raw.decode('utf-8')
+          o = d('77yb5qC45a+55Y2V56ys5LiD5q615re75YaZ5rOV5q6144CB5YiwIDE0LDY0NO+8m+W7uuaho++8jOWNgeS4g+eslCB8Cg==')
+          n = d('77yb5qC45a+55Y2V56ys5LiD5q615re75YaZ5rOV5q6144CB5YiwIDE0LDY0NO+8m+W7uuaho++8jOWNgeS4g+eslCB8CnwgMjY2IHwgMjAyNi0xMi0zMSB8IFtyb3VuZC0yNjYubWRdKHJvdW5kLTI2Ni5tZCkgfCDooaXorrDpobXooaXnrKwgMjY1IOihjOOAgeihqOihjOS4gOeZvuS4gOWNgeWFre+8m+S4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjUg6KGM44CB5Lu95pWw5Y+l5o6o5YiwIFJvdW5kIDI2NiAvIOS6jOeZvuS4ieWNgeS4gOS7ve+8m05vdyDlj7DotKblj6XmjqjliLAgYHJvdW5kLTI2NS5tZGDvvIzlm5vova7mjaLlupUgMjYy4oCTMjY177yM6aaW6aG1IGBMYXRlc3RgIOaUueOAjOacgOi/keWNgeWbm+i9ruOAjeOAgeS7veaVsCAyMzDvvJvkuInku73lj7DotKblkIznrJTmjaLmlbDvvIzlhajnq5nlkIjorqEgMzQyLDEwM++8jOWPpuWwhumYheivu+WcsOWbvuihqOWklumCo+WPpeefremTvua4heWNleihpeWIsCAxMCwyNzLvvJvooaXliJcgUjI2NSDmuIXljZXkuInnrJTvvJvlu7rmoaPvvIzljYHlha3nrJQgfAo=')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          out = s.encode('utf-8')
+          assert len(out) == 90124, len(out)
+          assert bs(out) == '4577bf47de026158d8df938db8c61029cf438970', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs(rounds): index row 266'
+          git push
