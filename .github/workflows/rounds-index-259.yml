@@ -1,0 +1,127 @@
+name: rounds-index-259
+on:
+  push:
+    paths:
+      - .github/workflows/rounds-index-259.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+
+          def blob(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+
+          # ---------- docs/rounds/README.md ----------
+          p1 = 'docs/rounds/README.md'
+          s = io.open(p1, encoding='utf-8').read()
+          assert len(s.encode()) == 83067
+
+          old = '其中 153 起这九十八行在 Round 251 按顺序并入，251 至 255 五行还记在补记页。'
+          new = '其中 153 起这九十八行在 Round 251 按顺序并入，251 至 258 八行在 Round 259 也按顺序并入。'
+          assert s.count(old) == 1
+          s = s.replace(old, new)
+
+          anchor = '| 250 | 2026-12-31 | [round-250.md](round-250.md) |'
+          L = s.split('\n')
+          idx = [i for i, ln in enumerate(L) if ln.startswith(anchor)]
+          assert len(idx) == 1
+          rows = [
+              '| 251 | 2026-12-31 | [round-251.md](round-251.md) | '
+              '主索引表体一次从第 152 行接到第 250 行，页首份数句与四处实情同改；补记页补第 249、250 两行；核对单添一条实证；建档 '
+              'README 38,128 → 83,028 · `d9feaf2`；index-tail 41,289 → 42,920 · 同上；publish-checks 13,475 → 13,862 · `6272181`；round-251 新建 3,828 · `5e7037d` |',
+              '| 252 | 2026-12-31 | [round-252.md](round-252.md) | '
+              '站点 `map.html` 轮次表从第 147 行一次接到第 252 行（补一百零五行），表后句改实情；短链清单三处换数；阅读地图五处换数并续一段；建档 '
+              'map 45,807 → 62,903 · `2036339`；shortlink 6,141 → 6,416 · `7ce6a14`；reading-map 39,221 → 39,689 · 同上；round-252 新建 4,190 · `9819bab` |',
+              '| 253 | 2026-12-31 | [round-253.md](round-253.md) | '
+              'Now 台账句推到 `round-252.md`、二百一十七份、一百零一行，四轮换底 249–252；首页 `Latest` 整段重写并指到 `round-252`；补记页补第 251、252 两行；份数句推到 Round 252、二百一十七份；建档 '
+              'now 21,160 → 20,941 · `3af2dd8`；index 18,567 → 18,582 · 同上；index-tail 42,920 → 43,918 · `78a8fe9`；README 83,028 → 83,067 · 同上；round-253 新建 4,358 · `693cdb27` |',
+              '| 254 | 2026-12-31 | [round-254.md](round-254.md) | '
+              '写作页与图库页各补 nav 六颗（九条 → 十二条、九条 → 十一条），漏掉的六颗一次补齐；colophon §06 缺口表与两段说明改实情；审计单整表按实测重写，缺口一栏全为破折号；建档 '
+              'writing 29,436 → 29,554 · `e0cb6d0`；gallery 35,338 → 35,409 · 同上；colophon 16,041 → 16,430 · 同上；site-nav-audit 3,736 → 4,899 · `2125b6e`；round-254 新建 4,188 · `198e301` |',
+              '| 255 | 2026-12-31 | [round-255.md](round-255.md) | '
+              '站点 `map.html` 轮次表补 253、254 两行；短链清单与阅读地图换数到 R255 截面；建档 '
+              'map 62,903 → 63,413 · `407c7a5`；shortlink 6,755 → 6,964、reading-map 40,803 → 41,195 · `03839ed`；round-255 新建 5,557 · `31f1c91` |',
+              '| 256 | 2026-12-31 | [round-256.md](round-256.md) | '
+              '审计单收整到 5,263（§五 添 R255 一条、页首时点句与两行字节）；核对单开第七段讲大文件交 CI 落库；主索引份数句推到 Round 255、二百二十一；建档，首稿一处「把」由 CI 订正 '
+              'site-nav-audit 4,899 → 5,263 · `35a87bf`（末行换行 `d3764c3`）；publish-checks 13,862 → 14,125 · `f4e6311`；README 83,067 → 83,064 · `1df5981`；round-256 新建 4,575 · `9dd4867` |',
+              '| 257 | 2026-12-31 | [round-257.md](round-257.md) | '
+              '短链清单与阅读地图换数到 R257 截面；补记页补第 255 行；主索引份数句推到 Round 257；建档，首版 workflow 锚串命中两行零提交，改带上下文后落库 '
+              'shortlink 6,964 → 7,340 · `26e530d`；reading-map 41,195 → 41,905 · 同上；index-tail 45,045 → 45,508 · `5c530d8`；README 83,064 → 83,067 · `d886d37`；round-257 新建 3,842 · `1df1ee3` |',
+              '| 258 | 2026-12-31 | [round-258.md](round-258.md) | '
+              'Now 台账句推到 `round-257.md`、二百二十二份、一百零六行，四轮换底 254–257；首页 `Latest` 整段重写并指到 `round-257`；三份台账同笔换数，全站合计收到 340,591；建档 '
+              'now 20,941 → 21,001 · `68d0930`；index 18,582 → 18,519 · 同上；shortlink 7,730、reading-map 42,467、site-nav-audit 5,563 · `fefb6dd`；round-258 新建 3,914 · `3b438c6` |',
+          ]
+          L[idx[0] + 1:idx[0] + 1] = rows
+          s = '\n'.join(L)
+          io.open(p1, 'w', encoding='utf-8').write(s)
+          print('README bytes', len(io.open(p1, encoding='utf-8').read().encode()))
+
+          # ---------- docs/rounds/index-tail.md ----------
+          p2 = 'docs/rounds/index-tail.md'
+          s = io.open(p2, encoding='utf-8').read()
+          assert len(s.encode()) == 45508
+
+          o = '已并入第 250 行，本页此后只作反查与原始记录。'
+          assert s.count(o) == 1
+          s = s.replace(o, '已并入第 258 行，本页此后只作反查与原始记录。')
+
+          o = '主索引在 [`README.md`](README.md)，表体已满到第 250 行。'
+          assert s.count(o) == 1
+          s = s.replace(o, '主索引在 [`README.md`](README.md)，表体在 Round 259 接到第 258 行。')
+
+          o = '主索引的表体从第 152 行接到第 250 行，本页 153 起的九十八行按顺序并入，日期取自各份文件首次入仓那天。'
+          assert s.count(o) == 1
+          s = s.replace(o, '主索引的表体从第 152 行接到第 250 行，本页 153 起的九十八行按顺序并入，日期取自各份文件首次入仓那天。251 至 258 八行在 Round 259 一并并了过去。')
+
+          rows2 = [
+              '| 256 | `docs/site-nav-audit.md`、`docs/publish-checks.md`、`docs/rounds/README.md`、`docs/rounds/round-256.md` | '
+              '前者收整到 5,263（§五 添 R255 一条，页首时点句与两行字节同改）；次者开第七段讲大文件交 CI 落库；再次者份数句推到 Round 255、二百二十一；末者建档，首稿一处「把」由 CI 订正 '
+              'audit 4,899 → 5,263 · `35a87bf`（末行换行 `d3764c3`）；publish-checks 13,862 → 14,125 · `f4e6311`；README 83,067 → 83,064 · `1df5981`；round-256 新建 4,575 · `9dd4867` |',
+              '| 257 | `docs/shortlink-inventory.md`、`docs/reading-map.md`、`docs/rounds/index-tail.md`、`docs/rounds/README.md`、`docs/rounds/round-257.md` | '
+              '前两者换数到 R257 截面；再次者补第 255 行；再次者份数句推到 Round 257、二百二十二；末者建档，首版 workflow 锚串命中两行零提交 '
+              'shortlink 7,340 · `26e530d`；reading-map 41,905 · 同上；index-tail 45,508 · `5c530d8`；README 83,067 · `d886d37`；round-257 新建 3,842 · `1df1ee3` |',
+              '| 258 | 站点 `now.html`、`index.html`、`docs/shortlink-inventory.md`、`docs/reading-map.md`、`docs/site-nav-audit.md`、`docs/rounds/round-258.md` | '
+              '前两者同一支 workflow 落库：Now 台账句推到 `round-257.md`、二百二十二份、一百零六行，四轮换底 254–257，首页 `Latest` 整段重写并指到 `round-257`；再次三份台账同笔换数，全站合计收到 340,591；末者建档 '
+              'now 20,941 → 21,001 · `68d0930`；index 18,582 → 18,519 · 同上；shortlink 7,730、reading-map 42,467、site-nav-audit 5,563 · `fefb6dd`；round-258 新建 3,914 · `3b438c6` |',
+          ]
+          L = s.split('\n')
+          idx = [i for i, ln in enumerate(L) if ln == '## 维护口径']
+          assert len(idx) == 1
+          i = idx[0]
+          assert L[i - 1] == ''
+          L[i - 1:i - 1] = rows2 + ['']
+          s = '\n'.join(L)
+
+          o = 'Round 251 已经并完，上方那句「已并入第 250 行」就是记号；此后新行仍旧记在这里，等下一次整篇重推再挪。'
+          assert s.count(o) == 1
+          s = s.replace(o, 'Round 251 并了 153 至 250，Round 259 又并了 251 至 258 八行，上方那句「已并入第 258 行」就是记号；此后新行仍旧记在这里，等下一次整篇重推再挪。')
+          io.open(p2, 'w', encoding='utf-8').write(s)
+          print('index-tail bytes', len(io.open(p2, encoding='utf-8').read().encode()))
+
+          exp = {p1: ('737f42444bffec357feebdf557d335d9182b6ee6', 86541),
+                 p2: ('76042ca13ca6afa133a0a0814aa686f609983929', 47259)}
+          for p in (p1, p2):
+              t = io.open(p, encoding='utf-8').read()
+              assert len(t.encode()) == exp[p][1], (p, len(t.encode()))
+              assert blob(p) == exp[p][0], (p, blob(p))
+              assert '\ufffd' not in t
+              assert t.endswith('\n')
+              print(p, len(t.encode()), blob(p), 'ba', t.count('把'), 'q', t.count('?'))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): 主索引表体接到第 258 行，补记页补 256 至 258 三行"
+          git push
