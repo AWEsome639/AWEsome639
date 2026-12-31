@@ -1,0 +1,94 @@
+name: ledgers-255
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-255.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import sys, io
+
+          D = chr(8211)
+          E = chr(8212)
+          NL = chr(10)
+
+          def one(s, old, new):
+              assert s.count(old) == 1, old[:40] + ' -> ' + str(s.count(old))
+              return s.replace(old, new)
+
+          p = 'docs/reading-map.md'
+          s = io.open(p, encoding='utf-8').read()
+          b0 = len(s.encode())
+
+          S = [
+              ('（Round 252）的 `wc -c` 实测值', '（Round 254）的 `wc -c` 实测值'),
+              ('18,567 | `0de4ab3`', '18,582 | `3af2dd8`'),
+              ('29,436 | `c8d8627`', '29,554 | `e0cb6d0`'),
+              ('35,338 | `dfdbf87`', '35,409 | `e0cb6d0`'),
+              ('21,160 | `fc90ce3`', '20,941 | `3af2dd8`'),
+              ('16,041 | `66f245c`', '16,430 | `e0cb6d0`'),
+              ('83,028 字节', '83,067 字节'),
+              ('（10,727 字节）', '（13,862 字节）'),
+              ('（5,416 字节）', '（6,416 字节）'),
+              ('Round 200 逐页数过，十六页里十三页带它' + E + E + '首页与 `essay-harness.html` 各十六项，另三篇各十五项，Projects 十三项，One More 与 Essays 与 Map 与 Repos 与 Colophon 与 404 各十二项，Stack 十一项。',
+               'Round 254 逐页数过，十六页里十五页带它' + E + E + '首页与 `essay-harness.html` 各十六项，另三篇各十五项，Projects 十三项，One More 与 Writing 与 Essays 与 Map 与 Repos 与 Colophon 与 404 各十二项，Gallery 与 Stack 各十一项。'),
+              ('不带它的只有三页：`writing.html` 九项与 `gallery.html` 九项，两处 nav 都没排到它，第三页是 `now.html` 自己' + E + E + '它不指向自己。',
+               '不带它的只剩一页：`now.html` 自己' + E + E + '它不指向自己；`writing.html` 与 `gallery.html` 那两颗在 Round 254 补上了，十六页第一次没有一颗缺。'),
+          ]
+          for a, b in S:
+              s = one(s, a, b)
+
+          lines = s.split(NL)
+          n = 0
+          for i, l in enumerate(lines):
+              if l.startswith('| 补记 | 同仓 `docs/rounds/index-tail.md`'):
+                  lines[i] = '| 补记 | 同仓 `docs/rounds/index-tail.md` | 45,045 字节，表行一百零五条（含表头两行，数据 153' + D + '254，另有一行是第 225 行的归属订正） | 第 153 轮起先记在这，一行一轮，等主索引整篇重推时并入 |'
+                  n += 1
+              if l.startswith('| 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 147 行'):
+                  lines[i] = '| 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 254 行 | 按页反查：想知道某页被改过几次就看它，再往后看逐轮一文 |'
+                  n += 1
+          assert n == 2, n
+          s = NL.join(lines)
+
+          tail = ('Round 253 到 Round 254 这两轮，站点侧五页、主页侧三份台账。`now.html` 在 R253 换底到 249' + D + '252、台账句推到 `round-252.md` 与「一百零一行，已排到第 252 行」（21,160 ' + D + ' 20,941，`3af2dd8`），`index.html` 同笔将 `Latest` 整段重写、分轮链接改指 `round-252`（18,567 ' + D + ' 18,582，`3af2dd8`）；主索引在 R253 并入 251、252 两行，份数句推到 Round 252（83,028 ' + D + ' 83,067，`78a8fe9`）。R254 是补 nav 的一轮：`writing.html` 补 `One More`、`Colophon` 与 `Now`（九条 ' + D + ' 十二条，29,436 ' + D + ' 29,554）、`gallery.html` 补两颗（九条 ' + D + ' 十一条，35,338 ' + D + ' 35,409）、`colophon.html` §06 缺口表改成实情（16,041 ' + D + ' 16,430），三页同一笔 `e0cb6d0` 落库；同轮 `docs/site-nav-audit.md` 整表重写（3,736 ' + D + ' 4,899，`2125b6e`），十六行缺口一栏第一次全是破折号。这两轮将「大页走一次性 workflow」从权宜写成常规：写作与图库两页合计六万四千字节上下，只改六行，就不再整篇内联。')
+          assert s.endswith(NL)
+          s = s + NL + tail + NL
+          io.open(p, 'w', encoding='utf-8', newline='').write(s)
+          print('reading-map', b0, '->', len(s.encode()), '把', s.count('把'), '问号', s.count('？'))
+
+          p = 'docs/shortlink-inventory.md'
+          s = io.open(p, encoding='utf-8').read()
+          b0 = len(s.encode())
+          S = [
+              ('时点：Round 252（2026-12-31）。十六页正文，二百六十七处图床短链；逐页唯一值相加二百三十二个，全站去重一百七十一个（差额正是跨页共用的六十一枚）；页面合计 339,710 字节。',
+               '时点：Round 254（2026-12-31）。十六页正文，二百六十七处图床短链；逐页唯一值相加二百三十二个，全站去重一百七十一个（差额正是跨页共用的六十一枚）；页面合计 340,084 字节。'),
+              ('| `gallery.html` | 35,338 |', '| `gallery.html` | 35,409 |'),
+              ('| `writing.html` | 29,436 |', '| `writing.html` | 29,554 |'),
+              ('| `now.html` | 21,160 |', '| `now.html` | 20,941 |'),
+              ('| `index.html` | 18,567 |', '| `index.html` | 18,582 |'),
+              ('| `colophon.html` | 16,041 |', '| `colophon.html` | 16,430 |'),
+          ]
+          for a, b in S:
+              s = one(s, a, b)
+
+          tail = ('- Round 254 再回核一次：R253 与 R254 两轮动的是 `now.html` 20,941、`index.html` 18,582、`writing.html` 29,554、`gallery.html` 35,409、`colophon.html` 16,430 这五行，合计随之改到 340,084；两轮没有新增图，处数二百六十七、逐页相加二百三十二、去重一百七十一三个数一个没动。')
+          s = s + NL + tail + NL
+          io.open(p, 'w', encoding='utf-8', newline='').write(s)
+          print('shortlink', b0, '->', len(s.encode()), '把', s.count('把'), '问号', s.count('？'))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: 对照表与时点追到 Round 254'
+          git push
