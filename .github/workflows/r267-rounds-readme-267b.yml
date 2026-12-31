@@ -1,0 +1,38 @@
+name: r267-rounds-readme-267b
+on:
+  push:
+    paths:
+      - .github/workflows/r267-rounds-readme-267b.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(s): return base64.b64decode(s).decode('utf-8')
+          def bs(m): return hashlib.sha1(b'blob %d\0' % len(m) + m).hexdigest()
+          p = 'docs/rounds/README.md'
+          raw = open(p, 'rb').read()
+          s = raw.decode('utf-8')
+          o = d('Um91bmQgMzYg5YiwIFJvdW5kIDI2Nu+8jOWFseS6jOeZvuS4ieWNgeS4gOS7ve+8jA==')
+          n = d('Um91bmQgMzYg5YiwIFJvdW5kIDI2N++8jOWFseS6jOeZvuS4ieWNgeS6jOS7ve+8jA==')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          out = s.encode('utf-8')
+          assert len(out) == 90124, len(out)
+          assert bs(out) == '39b4c34799dd18b75f902b9bdc0326c2b18d5e2b', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs(rounds): count sentence to 267'
+          git push
