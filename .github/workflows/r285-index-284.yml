@@ -1,0 +1,63 @@
+name: r285-index-284
+on:
+  push:
+    paths:
+      - '.github/workflows/r285-index-284.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8').write(s)
+          def rep(s, a, b, n=1):
+              c = s.count(a)
+              assert c == n, (c, n, a[:40])
+              return s.replace(a, b)
+
+          ROW = '| 284 | 站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/publish-checks.md`、`docs/rounds/round-284.md` | 索引两页接上第 283 行（补记页表行一百三十三 → 一百三十四、主索引份数句推到 Round 283 / 二百四十八份）；站点三页跟着走：map 补第 283 行、表后句改到第 283 行并注明补行轮次，Now 四卡整块换 280–283、台账句到 `round-283.md`、一百三十四行、七万零一百零九字节；三份描述型台账收口到 355,020；核对单补「同长不同 sha」与「从已推的 workflow 里取正文」两段实证；末者建档，另在订正条里补记第 283 行的落库号 | index-tail 70,109 → 71,215、主索引 97,375 → 97,779 · 落库号见下条订正；map 71,847 → 72,272、now 21,550 → 21,538、index 23,229 → 23,552 · `c56c2ea`；三份台账 · `515222d`；round-284 新建 5,048 · `404f0ff` |'
+          M = '| 284 | 2027-01-01 | [round-284.md](round-284.md) | 索引两页接上第 283 行：补记页 68,715 → 70,109、主索引 96,380 → 97,375、份数句到二百四十八份（`943081a`）；站点三页推前，map 71,847 → 72,272、Now 21,550 → 21,538、首页 23,229 → 23,552（`c56c2ea`）；三份描述型台账收口到十六页合计 355,020（`515222d`）；建档 5,048（`404f0ff`） |'
+
+          p = 'docs/rounds/index-tail.md'
+          s = rd(p)
+          assert s.count('| 284 |') == 0
+          s = rep(s, '留到 Round 285 的一行里补。原字一律不改。',
+                  '留到 Round 285 的一行里补——Round 285 补记：那一笔的落库提交是 `943081a`。第 284 行的落库号同理，留到 Round 286 补。原字一律不改。')
+          L = s.split('\n')
+          i283 = [k for k, l in enumerate(L) if l.startswith('| 283 |')]
+          assert len(i283) == 1, i283
+          L.insert(i283[0] + 1, ROW)
+          s = '\n'.join(L)
+          wr(p, s)
+
+          q = 'docs/rounds/README.md'
+          t = rd(q)
+          t = rep(t, 'Round 36 到 Round 283，共二百四十八份', 'Round 36 到 Round 284，共二百四十九份')
+          RL = t.split('\n')
+          i283r = [k for k, l in enumerate(RL) if l.startswith('| 283 |')]
+          assert len(i283r) == 1, i283r
+          RL.insert(i283r[0] + 1, M)
+          t = '\n'.join(RL)
+          wr(q, t)
+
+          for f, sz, sh in [('docs/rounds/index-tail.md', 71215, 'bc3aeee6ebb1ec469f37786e995c4b8c1edca20d'), ('docs/rounds/README.md', 97779, '2d94e73f11bfec353f80c475daa6fa6ce83ef653')]:
+              b = open(f, 'rb').read()
+              assert len(b) == sz, (f, len(b))
+              assert hashlib.sha1(b).hexdigest() == sh, (f, hashlib.sha1(b).hexdigest())
+          print('gates ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git commit -m 'docs index to 284'
+          git push origin main
