@@ -1,0 +1,37 @@
+name: r268-rounds-readme-267
+on:
+  push:
+    paths:
+      - .github/workflows/r268-rounds-readme-267.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(s): return base64.b64decode(s).decode('utf-8')
+          def bs(m): return hashlib.sha1(b'blob %d\0' % len(m) + m).hexdigest()
+          p = 'docs/rounds/README.md'
+          s = open(p, 'rb').read().decode('utf-8')
+          o0 = d('Cgo8cCBhbGlnbj0iY2VudGVyIj48aW1nIHNyYz0iaHR0cHM6Ly9ha2EuZG91YmFvY2RuLmNvbS9zL2pqYmVONVZCekgi')
+          n0 = d('CnwgMjY3IHwgMjAyNy0wMS0wMSB8IFtyb3VuZC0yNjcubWRdKHJvdW5kLTI2Ny5tZCkgfCDooaXorrDpobXooaXnrKwgMjY2IOihjOOAgeihqOihjOS4gOeZvuS4gOWNgeS4g++8m+S4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjYg6KGM44CB5Lu95pWw5Y+l5o6o5YiwIFJvdW5kIDI2NyAvIOS6jOeZvuS4ieWNgeS6jOS7ve+8m05vdyDlj7DotKblj6XmjqjliLAgYHJvdW5kLTI2Ni5tZGDvvIzlm5vova7mjaLlupUgMjYz4oCTMjY277yM6aaW6aG1IGBMYXRlc3RgIOaUueOAjOacgOi/keWNgeS6lOi9ruOAjeOAgeS7veaVsCAyMzHvvJvkuInku73lj7DotKblkIznrJTmjaLmlbDvvIzlhajnq5nlkIjorqEgMzQyLDI1N++8jOWPpuWwhumYheivu+WcsOWbvuihqOWklumCo+WPpeefremTvua4heWNleihpeWIsCAxMCw2NDXjgIHooajlhoXkuLvntKLlvJXmoLzmlLnorrDlhajph4/nnJ/mlbDvvJvkuLvlj7DotKbmt7vjgIxSb3VuZCAzNiDotbfmlLnorrDms5XjgI3kuIDoioLjgIHliLAgNDIsODgz77yb5bu65qGj77yM5Y2B5LiJ56yUIHwKCjxwIGFsaWduPSJjZW50ZXIiPjxpbWcgc3JjPSJodHRwczovL2FrYS5kb3ViYW9jZG4uY29tL3MvampiZU41VkJ6SCI=')
+          assert s.count(o0) == 1, ('anchor0', s.count(o0))
+          s = s.replace(o0, n0)
+          out = s.encode('utf-8')
+          assert len(out) == 90657, len(out)
+          assert bs(out) == '0cfb3c5c7a6b15b454d73b6dab8fae01e95605fa', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs(rounds): index row 267'
+          git push
