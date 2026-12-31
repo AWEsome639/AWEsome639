@@ -1,0 +1,36 @@
+name: index-tail-round-254
+
+on:
+  push:
+    paths:
+      - .github/workflows/index-tail-254.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: append two rows
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          NL = chr(10)
+          R253 = '| 253 | 站点 `now.html`、`index.html`、`docs/rounds/index-tail.md`、`docs/rounds/README.md`、`docs/rounds/round-253.md` | 前两者同一支 workflow 落地：Now 台账句推到 `round-252.md`、二百一十七份、一百零一行，四轮换底 249–252，首页 `Latest` 整段重写并指到 `round-252`；再次者补第 251、252 两行；再次者份数句推到 Round 252、二百一十七份；末者建档 | now 21,160 → 20,941 · `3af2dd8`；index 18,567 → 18,582 · 同上；index-tail 42,920 → 43,918 · `78a8fe9`；README 83,028 → 83,067 · 同上；round-253 新建 4,358 · `693cdb27` |'
+          R254 = '| 254 | 站点 `writing.html`、`gallery.html`、`colophon.html`、`docs/site-nav-audit.md` | 前两者补 nav 六颗（写作页九条 → 十二条、图库页九条 → 十一条），均走一次性 workflow 只改那六行；再次者 §06 缺口表与两段说明改实情；再次者整表按实测重写，缺口一栏全为破折号 | writing 29,436 → 29,554 · `e0cb6d0`；gallery 35,338 → 35,409 · 同上；colophon 16,041 → 16,430 · 同上；site-nav-audit 3,736 → 4,899 · `2125b6e` |'
+          p = 'docs/rounds/index-tail.md'
+          s = open(p, encoding='utf-8').read()
+          o = NL + NL + '## 维护口径'
+          assert s.count(o) == 1
+          s = s.replace(o, NL + R253 + NL + R254 + o)
+          open(p, 'w', encoding='utf-8', newline='').write(s)
+          print('index-tail', len(s.encode()))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "rounds: 补记页补 253、254 两行"
+          git push
