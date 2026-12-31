@@ -1,0 +1,42 @@
+name: index-tail-append
+
+on:
+  push:
+    paths:
+      - .github/workflows/append-index-tail.yml
+
+permissions:
+  contents: write
+
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append rows to index-tail
+        run: |
+          python3 - <<'PY'
+          p = 'docs/rounds/index-tail.md'
+          s = open(p, encoding='utf-8').read()
+          old = '到 Round 244 为止'
+          assert s.count(old) == 1
+          s = s.replace(old, '到 Round 248 为止')
+          rows = [
+              '| 245 | `docs/rounds/index-tail.md`、`docs/rounds/round-245.md` | 前者补第 238–242 五行、页首推到 Round 242，仍独占一笔；末者建档，立「先按源文件重数现版行数再定新值」 | index-tail 36,867 → 38,927 · `947daa7`；round-245 新建 3,328 · `6f20ca1` |',
+              '| 246 | `now.html`、`docs/publish-checks.md`、`docs/rounds/round-246.md` | 前者两处（台账句推到 `round-245.md` 与份数、四轮换底）；次者添一条实证并立「同一短句一页出现两次时锚串要加长」，本地多一个空行未落到线上；末者建档 | now 21,092 → 21,196 · `f567249`；publish-checks 9,185 → 10,727 · `8f04ce2`；round-246 新建 3,940 · `cc340f8` |',
+              '| 247 | `docs/reading-map.md`、`docs/rounds/round-247.md` | 前者对照表一次追平七轮；次推订正仓名少一个大写 S，`size` 全等只差 blob，逐字节比出第 113 字节；末者建档 | reading-map 37,085 → 39,221 · `831b52e`／`f32e89e`；round-247 新建 4,258 · `ec0e12b` |',
+              '| 248 | `docs/rounds/index-tail.md`、`now.html`、`docs/shortlink-inventory.md`、`docs/rounds/round-248.md` | 前者补第 243、244 两行、页首推到 Round 244；次者首推将 CSS 百分号落成两个、另开订正，回核短链处数未动；再次者跟改两格；末者建档，立「估算超三万九就主动缩行数」 | index-tail 38,927 → 39,752 · `b9b17ae`；now 21,196 → 21,197 · `5b95e19`／`7d2c554`；shortlink-inventory 5,416 → 5,657 · `0c0e340`；round-248 新建 3,890 · `7491e2b` |',
+          ]
+          anchor = '\n\n## 维护口径'
+          assert s.count(anchor) == 1
+          s = s.replace(anchor, '\n' + '\n'.join(rows) + anchor)
+          open(p, 'w', encoding='utf-8').write(s)
+          print('bytes', len(s.encode()))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs/rounds/index-tail: 补第 245–248 四行、页首推到 Round 248（workflow 落库）"
+          git push
