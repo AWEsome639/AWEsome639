@@ -1,0 +1,77 @@
+name: r273-ledgers-347473
+on:
+  push:
+    paths:
+      - .github/workflows/r273-ledgers-347473.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          P = r"""
+          ##FILE docs/shortlink-inventory.md
+          ##SIZE 13426
+          ##SHA1 574e216b2ac1bac5791dd3d13ef7f144b4352e27
+          时点：Round 272（2027-01-01）<<时点：Round 273（2027-01-01）
+          页面合计 346,847 字节。<<页面合计 347,473 字节。
+          | `map.html` | 67,179 | 24 | 22 |<<| `map.html` | 67,732 | 24 | 22 |
+          | `now.html` | 21,647 | 26 | 24 |<<| `now.html` | 21,375 | 26 | 24 |
+          | `index.html` | 20,363 | 19 | 18 |<<| `index.html` | 20,708 | 19 | 18 |
+          十六页合计 346,847，处数 267、唯一值 232 与 171 三列未动。<<十六页合计 346,847，处数 267、唯一值 232 与 171 三列未动。^^^^- Round 273 换数到 R273 截面：`map.html` 补 271 与 272 两行、到 67,732，`now.html` 的「最近四轮」从 267–270 换到 269–272、到 21,375（比四位里被挤掉的 267、268 两卡短 272 字节），`index.html` 的 `Latest` 改「最近二十轮」、到 20,708（三页同笔 `1343c00`）；三页添的两行表行与两张轮次卡都没有新短链，处数 267、唯一值 232 与 171 三列照旧，合计换到 347,473。
+          ##END
+          ##FILE docs/reading-map.md
+          ##SIZE 49675
+          ##SHA1 306481abf0c8f1400a8d1522cd6d453c2e304814
+          当轮（Round 272）<<当轮（Round 273）
+          | 首页 | `index.html` | 20,363 | `922c255` |<<| 首页 | `index.html` | 20,708 | `1343c00` |
+          | Map | `map.html` | 67,179 | `922c255` |<<| Map | `map.html` | 67,732 | `1343c00` |
+          | Now | `now.html` | 21,647 | `922c255` |<<| Now | `now.html` | 21,375 | `1343c00` |
+          `docs/shortlink-inventory.md`（12,970 字节）<<`docs/shortlink-inventory.md`（13,426 字节）
+          十六页合计 346,847。<<十六页合计 346,847。^^^^Round 273 将站点两页往前推。`map.html` 的轮次表本已 1–270 齐整，这一轮将 271 与 272 两行接上、表后句改到第 272 行并添一句是谁补的（66,573 → 67,732）；`now.html` 的「最近四轮」从 267–270 换到 269–272，台账句一并换到 `round-272.md` / 二百三十七份 / 一百二十二行 / 五万九千三百一十七字节 / 已排到第 271 行（21,647 → 21,375，比被挤掉的两卡短 272 字节）；`index.html` 的 `Latest` 改「最近二十轮」、份数句到 237（R36–R272），末段「分轮记录」指到 `round-272`（20,363 → 20,708）。本页十六行里首页、Map、Now 三行一并换值，表外那句短链清单跟到 13,426，十六页合计 347,473。
+          ##END
+          ##FILE docs/site-nav-audit.md
+          ##SIZE 10772
+          ##SHA1 0f25d225b5ac620272972433369cd26b46399c07
+          | `index.html` | 20,363 | 16 | — |<<| `index.html` | 20,708 | 16 | — |
+          | `map.html` | 67,179 | 12 | — （R271 补轮次表 269、270 两行） |<<| `map.html` | 67,732 | 12 | — （R273 补轮次表 271、272 两行） |
+          | `now.html` | 21,647 | 11 | — （首页写作 `./`） |<<| `now.html` | 21,375 | 11 | — （首页写作 `./`） |
+          R272 复算 346,847。<<R272 复算 346,847，R273 复算 347,473。
+          本表首页、Map、Now 三行的字节跟着换，nav 条数与缺口保持零，十六页合计 346,847。<<本表首页、Map、Now 三行的字节跟着换，nav 条数与缺口保持零，十六页合计 346,847。^^^^- R273（2027-01-01）：站点两页推前——`map.html` 轮次表接上 271 与 272 两行、到 67,732，`now.html` 的「最近四轮」换到 269–272、到 21,375（比被挤掉的两卡短 272 字节），`index.html` 的 `Latest` 改「最近二十轮」、到 20,708（三页同笔 `1343c00`）；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，十六页合计 347,473。
+          ##END
+          """
+          def dec(t): return t.replace('^^', '\n')
+          mode, cur, files = None, None, {}
+          for ln in P.split('\n'):
+              if ln.startswith('##FILE'):
+                  cur = ln.split(' ', 1)[1].strip(); files[cur] = {'subs': []}
+              elif ln.startswith('##SIZE'): files[cur]['size'] = int(ln.split(' ', 1)[1])
+              elif ln.startswith('##SHA1'): files[cur]['sha'] = ln.split(' ', 1)[1].strip()
+              elif ln == '##END': cur = None
+              elif cur is None: pass
+              else:
+                  o, n = ln.split('<<', 1); files[cur]['subs'].append([o, n])
+          for name in files:
+              f = files[name]
+              s = open(name, encoding='utf-8').read()
+              for o, n in f['subs']:
+                  o = dec(o); n = dec(n)
+                  assert s.count(o) == 1, (name, o[:30], s.count(o))
+                  s = s.replace(o, n)
+              open(name, 'w', encoding='utf-8').write(s)
+              b = s.encode()
+              assert len(b) == f['size'], (name, len(b), f['size'])
+              assert hashlib.sha1(b).hexdigest() == f['sha'], (name, hashlib.sha1(b).hexdigest())
+              print('ok', name, len(b))
+
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: ledgers to 347473 after r273 site push"
+          git push
