@@ -1,0 +1,43 @@
+name: r279-publish-checks
+on:
+  push:
+    paths:
+      - .github/workflows/r279-publish-checks.yml
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          P = 'docs/publish-checks.md'
+          NEW = ('Round 279 碰到一处新的自指：补记页要写自己的新字节、主索引也要写自己的新字节，两页的行里又互引对方那一个数，四个数在动笔之前一个都不知道。做法是先将四个位置留成 `@@TL@@` 与 `@@RM@@` 两个占位符，再拿替换后的整篇长度反推：占位符换成 `65,292` 是六个字符、换成 `64,407` 也是六个，长度一变数字就跟着变，所以跑一轮定值迭代——先填 `0`、量长度、回填、再量，三四轮即收敛。收敛后 `@@` 不再出现、`format(len(...))` 与填入值逐字相等，两闸才放行。这套做法落出来一次干净：索引两页 64,407 → 65,292 与 94,660 → 95,116（`e1e9e46` 推脚本、`11beae1` CI 落库），站点三页 69,792 / 21,352 / 21,849 → 70,223 / 21,347 / 22,149（`924cf2d` 推脚本、`1146c34` CI 落库）。另有一处顺带记下：`now.html` 这一笔是变小的（−5 字节），因为挤掉的第 274 卡比新补的第 278 卡长 5 字节——表与页并不保证单向增长，闸只比 `size` 与 `sha1`，不比大小方向。')
+
+
+          def raw(p):
+              return open(p, 'rb').read().decode('utf-8')
+
+
+          s = raw(P)
+          assert len(s.encode()) == 17007
+          assert s.endswith('\n')
+          assert s.count('IDENTICAL。') == 1
+          open(P, 'w', encoding='utf-8').write(s + '\n' + NEW + '\n')
+          b = raw(P).encode()
+          print(P, len(b))
+          assert len(b) == 18109, len(b)
+          assert hashlib.sha1(b).hexdigest() == 'faf1ef6b369f545820d610dd1b762b77c5f28ac6', hashlib.sha1(b).hexdigest()
+          print('gate ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/publish-checks.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: publish checks round 279"
+          git push
