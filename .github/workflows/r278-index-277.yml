@@ -1,0 +1,66 @@
+name: r278 index rows 277
+on:
+  push:
+    paths:
+      - '.github/workflows/r278-index-277.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          S1 = 64407; H1 = '291794a2e9570f224740650e59e015925b32e249'
+          S2 = 94660; H2 = '34c9ca2246412f31ff95ca1da811fc51228c62c9'
+
+          def gate(path, size, sha1):
+              b = open(path, 'rb').read()
+              d = hashlib.sha1(b).hexdigest()
+              if size == 0:
+                  print('MEASURE', path, len(b), d); return
+              assert len(b) == size, (path, len(b), size)
+              assert d == sha1, (path, d, sha1)
+
+          ROW = ('| 277 | 站点 <BS>map.html<BE>、<BS>now.html<BE>、<BS>index.html<BE>、<BS>docs/reading-map.md<BE>、<BS>docs/shortlink-inventory.md<BE>、<BS>docs/site-nav-audit.md<BE>、<BS>docs/rounds/round-277.md<BE> | '
+                 '索引两页接上第 275 行（补记页表行一百二十七、主索引份数句推到 Round 276 / 二百四十一份）；站点三页跟着走：map 补第 276 行、表后句改到第 276 行并注明补行轮次，Now 四卡整块换 273–276、台账句到 <BS>round-276.md<BE>、一百二十七行、六万三千四百五十五字节；三份描述型台账收口到 349,902；末者建档。站点那支首版 yml 漏了「二百四十一份」里的一个「四」，字节闸把它拦在提交之前，仓库一格未动，改好重推便一次过 | '
+                 'index-tail 62,574 → 63,455、主索引 93,751 → 94,187 · <BS>5f2a4c7<BE>；map 68,929 → 69,365、now 21,243 → 21,278、index 21,349 → 21,601 · <BS>63d90b8<BE>；三份台账 · <BS>d6e9bfc<BE>；round-277 新建 4,617 · <BS>8371cf4<BE> |')
+
+          RROW = ('| 277 | 2027-01-01 | [round-277.md](round-277.md) | '
+                  '索引两页接上第 275 行：补记页 62,574 → 63,455、主索引 93,751 → 94,187、份数句到二百四十一份（<BS>5f2a4c7<BE>）；站点三页推前，map 68,929 → 69,365、Now 21,243 → 21,278、首页 21,349 → 21,601（<BS>63d90b8<BE>）；三份描述型台账收口到十六页合计 349,902（<BS>d6e9bfc<BE>）；建档 4,617，站点那支首推被字节闸拦在提交前，改好重推即过（<BS>8371cf4<BE>） |')
+
+          def dec(t):
+              return t.replace('<BS>', chr(96)).replace('<BE>', chr(96))
+
+          p1 = 'docs/rounds/index-tail.md'
+          s = open(p1, encoding='utf-8').read()
+          L = s.split('\n')
+          hit = [i for i, x in enumerate(L) if x.startswith('| 276 | ')]
+          assert len(hit) == 1, hit
+          L.insert(hit[0] + 1, dec(ROW))
+          open(p1, 'w', encoding='utf-8').write('\n'.join(L))
+          gate(p1, S1, H1)
+
+          p2 = 'docs/rounds/README.md'
+          s2 = open(p2, encoding='utf-8').read()
+          L2 = s2.split('\n')
+          hit2 = [i for i, x in enumerate(L2) if x.startswith('| 276 | 2027-01-01 |')]
+          assert len(hit2) == 1, hit2
+          L2.insert(hit2[0] + 1, dec(RROW))
+          s2 = '\n'.join(L2)
+          old = 'Round 36 到 Round 276，共二百四十一份'
+          assert s2.count(old) == 1, s2.count(old)
+          s2 = s2.replace(old, 'Round 36 到 Round 277，共二百四十二份')
+          open(p2, 'w', encoding='utf-8').write(s2)
+          gate(p2, S2, H2)
+          print('done')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: index rows to 277"
+          git push
