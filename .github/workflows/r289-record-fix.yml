@@ -1,0 +1,47 @@
+name: r289-record-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/r289-record-fix.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+
+          import hashlib, pathlib
+
+          OPS = {
+           'docs/rounds/round-289.md': (5082, '91257e08bcb0b29e650a12186a4a29beac727ac5', [
+            ('这一轮照拄即可', '这一轮照抄即可'),
+           ]),
+          }
+
+          for path, item in OPS.items():
+              size, sha1w, ops = item
+              p = pathlib.Path(path)
+              text = p.read_text(encoding='utf-8')
+              for old, new in ops:
+                  assert text.count(old) == 1, ('not unique', path, old[:40])
+                  text = text.replace(old, new, 1)
+              p.write_text(text, encoding='utf-8')
+              back = p.read_bytes()
+              assert len(back) == size, ('size', path, len(back), size)
+              assert hashlib.sha1(back).hexdigest() == sha1w, ('sha1', path)
+              print('ok', path, len(back))
+          print('all ok')
+
+
+          PY
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add -A
+          git commit -m "fix record typo"
+          git push
