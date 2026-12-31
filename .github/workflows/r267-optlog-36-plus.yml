@@ -1,0 +1,38 @@
+name: r267-optlog-36-plus
+on:
+  push:
+    paths:
+      - .github/workflows/r267-optlog-36-plus.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(s): return base64.b64decode(s).decode('utf-8')
+          def bs(m): return hashlib.sha1(b'blob %d\0' % len(m) + m).hexdigest()
+          p = 'docs/optimization-log.md'
+          raw = open(p, 'rb').read()
+          s = raw.decode('utf-8')
+          o = d('5LiL5qyh5Yqo5ZCM5LiA5byg6KGo5pe26aG65omL5a+56b2QCg==')
+          n = d('5LiL5qyh5Yqo5ZCM5LiA5byg6KGo5pe26aG65omL5a+56b2QCgojIyBSb3VuZCAzNiDotbfmlLnorrDms5XvvIgyMDI2LTEyLTMxIOihpeiusO+8iQoKKirlj5HnlJ/kuobku4DkuYgqKgoKLSBSb3VuZCAzNiDotbfvvIzljZXova7orrDlvZXmlLnmiJDkuIDku73kuIDmlofku7bvvIzokL3lnKggYGRvY3Mvcm91bmRzL3JvdW5kLTxOPi5tZGDvvJvkuLvntKLlvJUgYGRvY3Mvcm91bmRzL1JFQURNRS5tZGAg5LiA6KGM5LiA6L2u77yM6KGl6K6w6aG1IGBkb2NzL3JvdW5kcy9pbmRleC10YWlsLm1kYCDlj6blrZggMTUzIOi1t+eahOS4gOihjOOAguS4u+WPsOi0puatpOWQjuWPqueVmeW6leW6k+OAgeW+heWKnuaxoOS4jue6puadn++8jOS4jeWGjemAkOi9rui/veWKoOOAggotIOWIsCBSb3VuZCAyNjcg5pS25bC+5pe277yM6YCQ6L2u5paH5Lu25bey5pyJIDIzMiDku73vvIhSMzbigJNSMjY377yJ77yb5Li757Si5byV6KGo5L2T5q2i5LqO56ysIDI2NiDooYzjgIHkuZ3kuIfpm7bkuIDnmb7kuozljYHlm5vlrZfoioLvvJvooaXorrDpobXkuIDnmb7kuIDljYHkuIPooYzjgIHkupTkuIflm5vljYPlhavnmb7kuIPljYHlhavlrZfoioLjgIIKLSDov5nkuIDpobXlgZzlnKggUm91bmQgMzUg55qEIDQxLDExOSDlrZfoioLvvIzlvoDlkI7kuInnmb7lpJrooYzmoaPmoYjpg73kuI3lnKjov5nph4zvvIzlnKggYGRvY3Mvcm91bmRzL2DjgIIKCioq5Li65LuA5LmI5ouGKioKCi0g6L+Z5LiA6aG15ZyoIFJvdW5kIDM1IOW3suWIsCA0MUtC77yM5q+P6L2u5pW056+H6YeN5o6o6KaB5ZCD5o6J5Y2V6L2u6aKE566X55qE5aSn5Y2K77yb5ouG5oiQ5LiA5Lu95LiA5paH5Lu25ZCO77yM5Y2V6L2u5Y+q5pS55LiA6KGM77yM5Zue5ouJ5qC45a+55Lmf5Y+q5qC46YKj5LiA6KGM44CCCi0g5Li75Y+w6LSm55WZ5LiL55qE5piv44CM5oCO5LmI5pS544CN55qE6KeE55+p77yM6YCQ6L2u55qE44CM5pS55LqG5LuA5LmI44CN5Zyo5qGj5qGI6aG177yb5Lik6L655ZCE6K+75ZCE55qE77yM5LiN5LqS55u46YeN6L+w44CCCgoqKuaAjuS5iOaJvioqCgotIOaDs+efpemBk+afkOi9ruaUueS6huS7gOS5iO+8muWFiOeci+S4u+e0ouW8lemCo+S4gOihjO+8jOWGjei/myBgcm91bmQtPE4+Lm1kYO+8jOato+aWh+mHjOW4piBjb21taXQg55+t5Y+35LiO5YmN5ZCO5a2X6IqC44CCCi0g5oOz55+l6YGT5p+Q6aG16KKr6LCB5pS56L+H77yaYGdpdCBsb2cgLS0gPHBhdGg+YCDmnIDlv6vvvJtgZG9jcy9yZWFkaW5nLW1hcC5tZGAg5Y+m5pyJ5LiA5byg6aG15LiO5paH5Lu255qE5a+554Wn6KGo77yM6L+e552A5Y2B5YWt6aG155qE5LiA5Y+l6K+d5YiG5bel44CCCi0g5oOz5qC45a+55pWw5a2X77yaYGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGAg6K6w55+t6ZO+5LiO5a2X6IqC77yMYGRvY3Mvc2l0ZS1uYXYtYXVkaXQubWRgIOiusCBuYXYg5LiO5Y2B5YWt6aG15ZCI6K6h77yMYGRvY3MvcHVibGlzaC1jaGVja3MubWRgIOiusOiQveeov+WJjeWQjueahOWIpOaNruOAggoKKirov5nkuIDpobXlvoDkuIvmgI7kuYjotbAqKgoKLSDop4Tnn6nnu6fnu63ov73liqDlnKjmnKvlsL7ov5nkuIDmrrXvvIzpgJDova7orrDlvZXkuI3lho3lm57liLDov5nph4zjgIIKLSDoi6Xlk6rlpKnopoHmioogUm91bmQgMzYg6LW355qE6YCQ6L2u6K+d5pCs5Zue5p2l77yM5oyJIFIzNuKAk1I2MCDkuIDmrrXmi4bmjqjvvIzkuIDmrrXkuIAgY29tbWl077yM5LiN5pW056+H6YeN5YaZ77yb5pCs5LmL5YmN5YWI5qC45Li757Si5byV5LiO6KGl6K6w6aG15piv5ZCm5bey57uP5bm25Yiw5ZCM5LiA5oiq6Z2i44CCCg==')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          out = s.encode('utf-8')
+          assert len(out) == 42883, len(out)
+          assert bs(out) == '1db8061a2e607c812378bf2ebed0b715b0dd52c8', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/optimization-log.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: optimization log points to rounds 36+'
+          git push
