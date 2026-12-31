@@ -1,0 +1,114 @@
+name: r267-ledgers-267
+on:
+  push:
+    paths:
+      - .github/workflows/r267-ledgers-267.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib
+          def d(s): return base64.b64decode(s).decode('utf-8')
+          def bs(m): return hashlib.sha1(b'blob %d\0' % len(m) + m).hexdigest()
+          p = 'docs/reading-map.md'
+          raw = open(p, 'rb').read()
+          s = raw.decode('utf-8')
+          o = d('5b2T6L2u77yIUm91bmQgMjY277yJ')
+          n = d('5b2T6L2u77yIUm91bmQgMjY377yJ')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('fCDkuLvntKLlvJUgfCDlkIzku5MgYGRvY3Mvcm91bmRzL1JFQURNRS5tZGAgfCA4OSw2NjEg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2NSDooYwgfA==')
+          n = d('fCDkuLvntKLlvJUgfCDlkIzku5MgYGRvY3Mvcm91bmRzL1JFQURNRS5tZGAgfCA5MCwxMjQg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2NiDooYwgfA==')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('fCDooaXorrAgfCDlkIzku5MgYGRvY3Mvcm91bmRzL2luZGV4LXRhaWwubWRgIHwgNTMsODA4IOWtl+iKgu+8jOihqOihjOS4gOeZvuS4gOWNgeWFreadoe+8iOWQq+ihqOWktOS4pOihjO+8jOaVsOaNriAxNTPigJMyNjXvvIzlj6bmnInkuIDooYzmmK/nrKwgMjI1IOihjOeahOW9kuWxnuiuouato++8iSB8')
+          n = d('fCDooaXorrAgfCDlkIzku5MgYGRvY3Mvcm91bmRzL2luZGV4LXRhaWwubWRgIHwgNTQsODc4IOWtl+iKgu+8jOihqOihjOS4gOeZvuS4gOWNgeS4g+adoe+8iOWQq+ihqOWktOS4pOihjO+8jOaVsOaNriAxNTPigJMyNjbvvIzlj6bmnInkuIDooYzmmK/nrKwgMjI1IOihjOeahOW9kuWxnuiuouato++8iSB8')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('YGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDvvIgxMCwyNzIg5a2X6IqC77yJ')
+          n = d('YGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDvvIgxMCw2NDUg5a2X6IqC77yJ')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfCAxOSw2NDEgfCBgNDMxYWIwYmAgfA==')
+          n = d('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfCAxOSw3ODkgfCBgMjI2YWY4ZGAgfA==')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('fCBOb3cgfCBgbm93Lmh0bWxgIHwgMjEsMzkxIHwgYDQzMWFiMGJgIHw=')
+          n = d('fCBOb3cgfCBgbm93Lmh0bWxgIHwgMjEsMzk3IHwgYDIyNmFmOGRgIHw=')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('5Y+m5bCG6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V6KGl5YiwIDEwLDI3MuKAlOKAlFIyNjUg6K6w5LqG6L+Z5Lu25LqL77yM6JC95pWw5Y205ryP5LqG77yM5pys6L2u6KGl5LiK44CC')
+          n = d('5Y+m5bCG6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V6KGl5YiwIDEwLDI3MuKAlOKAlFIyNjUg6K6w5LqG6L+Z5Lu25LqL77yM6JC95pWw5Y205ryP5LqG77yM5pys6L2u6KGl5LiK44CCCgpSb3VuZCAyNjcg54Wn5YmN5LiA6L2u55qE5qyh5bqP5b6A5LiL5pS277ya6KGl6K6w6aG15re756ysIDI2NiDooYzvvIg1Myw4MDgg4oaSIDU0LDg3OO+8jGBhYjk1ZDY0YO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjYg6KGM77yIODksMTg5IOKGkiA5MCwxMjTvvIxgMGFjMTY1ZmDvvInvvIzku73mlbDlj6Xpmo/lkI7mjqjliLAgUm91bmQgMjY3IC8g5LqM55m+5LiJ5Y2B5LqM5Lu977yI5a2X6IqC5LiN5Y+Y77yM5LuNIDkwLDEyNO+8jGAwMTM1MGRmYO+8ie+8jOermeeCueS4pOmhtemaj+S5i+WIsCAyMSwzOTcg5LiOIDE5LDc4Oe+8iGAyMjZhZjhkYO+8ie+8m+acrOmhteWNgeWFreihjOmHjOmmlumhteS4jiBOb3cg5Lik6KGM44CB6KGo5YaF5Li757Si5byV5LiO6KGl6K6w5Lik5qC85LiA5bm25o2i5YC877yM5Y2B5YWt6aG15ZCI6K6hIDM0MiwyNTfjgILooajlhoXkuLvntKLlvJXpgqPkuIDmoLzov5nkuIDova7otbfmlLnorrDlhajph4/nnJ/mlbAgOTAsMTI04oCU4oCU6L+H5Y676K6w55qE5piv6KGo5L2T6YKj5LiA56yU77yM5q+U5paH5Lu255yf5pWw5bCR5LiJ5Liq5a2X6IqC77yM5piv5Lu95pWw5Y+l5ZCO6JC96YCg5oiQ55qE44CC5Y+m5bCG6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V6KGl5YiwIDEwLDY0NeKAlOKAlFIyNjYg6KGl55qEIDEwLDI3MiDmmK8gUjI2NSDnmoTmlbDvvIznn63pk77muIXljZXlvZPova7lt7LmtqjliLAgMTAsNjQ177yM6L+Z5LiA6L2u5oyJ55yf5pWw5a+56b2Q44CC')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          out = s.encode('utf-8')
+          assert len(out) == 46835, len(out)
+          assert bs(out) == 'e65b674e26c63fe7854cce2f4563f19bc3401082', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          p = 'docs/shortlink-inventory.md'
+          raw = open(p, 'rb').read()
+          s = raw.decode('utf-8')
+          o = d('5pe254K577yaUm91bmQgMjY277yIMjAyNi0xMi0zMe+8ieOAgg==')
+          n = d('5pe254K577yaUm91bmQgMjY377yIMjAyNi0xMi0zMe+8ieOAgg==')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('6aG16Z2i5ZCI6K6hIDM0MiwxMDMg5a2X6IqC44CC')
+          n = d('6aG16Z2i5ZCI6K6hIDM0MiwyNTcg5a2X6IqC44CC')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('fCBgbm93Lmh0bWxgIHwgMjEsMzkxIHwgMjYgfCAyNCB8')
+          n = d('fCBgbm93Lmh0bWxgIHwgMjEsMzk3IHwgMjYgfCAyNCB8')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('fCBgaW5kZXguaHRtbGAgfCAxOSw2NDEgfCAxOSB8IDE4IHw=')
+          n = d('fCBgaW5kZXguaHRtbGAgfCAxOSw3ODkgfCAxOSB8IDE4IHw=')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('5ZCI6K6h5o2i5YiwIDM0MiwxMDPjgII=')
+          n = d('5ZCI6K6h5o2i5YiwIDM0MiwyNTfjgIIKLSBSb3VuZCAyNjcg5o2i5pWw5YiwIFIyNjcg5oiq6Z2i77ya6KGl6K6w6aG15re756ysIDI2NiDooYzjgIHliLAgNTQsODc477yIYGFiOTVkNjRg77yJ77yM5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2NiDooYzjgIHliLAgOTAsMTI077yIYDBhYzE2NWZg77yJ77yM56uZ54K5IGBub3cuaHRtbGAg5LiOIGBpbmRleC5odG1sYCDpmo/liLAgMjEsMzk3IOS4jiAxOSw3ODnvvIhgMjI2YWY4ZGDvvInvvJvkuKTpobXku43mmK/mjaLkuIDooYzova7mrKHljaHkuI7kuIDlj6Xor53vvIznn63pk77kuIDmnprmnKrliqDvvIzlpITmlbAgMjY344CB5ZSv5LiA5YC8IDIzMiDkuI4gMTcxIOS4ieWIl+eFp+aXp++8jOWQiOiuoeaNouWIsCAzNDIsMjU344CC')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          out = s.encode('utf-8')
+          assert len(out) == 11015, len(out)
+          assert bs(out) == '8da789dd7d30f8518a87d483bff78751737e2d79', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          p = 'docs/site-nav-audit.md'
+          raw = open(p, 'rb').read()
+          s = raw.decode('utf-8')
+          o = d('fCBgaW5kZXguaHRtbGAgfCAxOSw2NDEgfCAxNiB8IOKAlCB8')
+          n = d('fCBgaW5kZXguaHRtbGAgfCAxOSw3ODkgfCAxNiB8IOKAlCB8')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('fCBgbm93Lmh0bWxgIHwgMjEsMzkxIHwgMTEgfCDigJQg77yI6aaW6aG15YaZ5L2cIGAuL2DvvIkgfA==')
+          n = d('fCBgbm93Lmh0bWxgIHwgMjEsMzk3IHwgMTEgfCDigJQg77yI6aaW6aG15YaZ5L2cIGAuL2DvvIkgfA==')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('77yMUjI2NiDlpI3nrpcgMzQyLDEwM+OAgg==')
+          n = d('77yMUjI2NiDlpI3nrpcgMzQyLDEwM++8jFIyNjcg5aSN566XIDM0MiwyNTfjgII=')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          o = d('bmF2IOadoeaVsOS4jue8uuWPo+S/neaMgembtu+8jOWNgeWFremhteWQiOiuoSAzNDIsMTAz44CC')
+          n = d('bmF2IOadoeaVsOS4jue8uuWPo+S/neaMgembtu+8jOWNgeWFremhteWQiOiuoSAzNDIsMjU344CCCi0gUjI2N++8iDIwMjYtMTItMzHvvInvvJrooaXorrDpobXmt7vnrKwgMjY2IOihjOOAgeWIsCA1NCw4NzjvvIhgYWI5NWQ2NGDvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjY2IOihjOOAgeWIsCA5MCwxMjTvvIhgMGFjMTY1ZmDvvInvvIznq5nngrkgYG5vdy5odG1sYCDkuI4gYGluZGV4Lmh0bWxgIOmaj+WIsCAyMSwzOTcg5LiOIDE5LDc4Oe+8iGAyMjZhZjhkYO+8ie+8m+acrOihqOmmlumhteS4jiBOb3cg5Lik6KGM55qE5a2X6IqC6Lef552A5o2i77yMbmF2IOadoeaVsOS4jue8uuWPo+S/neaMgembtu+8jOWNgeWFremhteWQiOiuoSAzNDIsMjU344CC')
+          assert s.count(o) == 1, ('anchor', s.count(o))
+          s = s.replace(o, n)
+          out = s.encode('utf-8')
+          assert len(out) == 8508, len(out)
+          assert bs(out) == 'f3f842de5a535214b1484fc1bb7b42fdd1d27d60', bs(out)
+          open(p, 'wb').write(out)
+          print(p, len(out), bs(out))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: ledgers at R267'
+          git push
