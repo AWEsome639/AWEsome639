@@ -1,0 +1,59 @@
+name: r272-index-rows-270-271
+on:
+  push:
+    paths:
+      - .github/workflows/r272-index-rows-270-271.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          P = r"""
+          ##FILE docs/rounds/index-tail.md
+          ##SIZE 59317
+          ##SHA1 23f7b15d68d004bbf9bf68cfea9d1a501699b8a8
+          fb09ba`；round-269 新建 4,177 · `d5d34ae` |<<fb09ba`；round-269 新建 4,177 · `d5d34ae` |^^| 270 | `docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/index-tail.md`、`docs/rounds/README.md`、`docs/rounds/round-270.md` | 三份描述型台账同笔换数到 R269 的截面：阅读地图首页、Map、Now 三行与表内三格一并换值、短链清单合计句与 Now 与首页两格、导航审计对照表三行与 §四 合计句；补记页补第 269 行、表行一百二十；主索引表体接上第 269 行、份数句推到 Round 270 / 二百三十五份；末者建档 | reading-map 47,413 → 48,152、shortlink 11,446 → 11,933、site-nav 8,915 → 9,392 · `c83d913`；index-tail 57,041 → 57,934、rounds/README 91,085 → 91,447 · `281d3ab`；round-270 新建 4,498 · `ca467d8e` |^^| 271 | 站点 `map.html`、`now.html`、`index.html`、`docs/publish-checks.md`、`docs/rounds/round-271.md` | 站点三页跟着 R270 走：map 补 269 与 270 两行、表后句改到第 270 行；Now 台账句到 `round-270.md`、二百三十五份、一百二十行、五万七千九百三十四字节，四轮换底 267–270；首页 `Latest` 改「最近十八轮」、份数 235；核对单第七段添纯文本载荷写法与三页实证；末者建档 | map 66,573 → 67,179、now 21,609 → 21,647、index 20,219 → 20,363 · `922c255`；publish-checks 14,644 → 15,998、round-271 新建 3,199 · `5468892` |
+          ##END
+          ##FILE docs/rounds/README.md
+          ##SIZE 92228
+          ##SHA1 365f383c848a2253a0e5692af555ee997385f304
+          Round 36 到 Round 270，共二百三十五份<<Round 36 到 Round 271，共二百三十六份
+          265–268，首页 `Latest` 改「最近十七轮」 |<<265–268，首页 `Latest` 改「最近十七轮」 |^^| 270 | 2027-01-01 | [round-270.md](round-270.md) | 三份描述型台账同笔换数到 R269 的截面，十六页合计 346,059（`c83d913`）；补记页添第 269 行 57,041 → 57,934、主索引表体接上第 269 行、份数句推到 Round 270 / 二百三十五份 91,085 → 91,447（同笔 `281d3ab`）；末者建档 |^^| 271 | 2027-01-01 | [round-271.md](round-271.md) | 站点三页跟着 R270 走：map 补 269 与 270 两行、表后句改到第 270 行 66,573 → 67,179，Now 台账句到 `round-270.md`、四轮换底 267–270 21,609 → 21,647，首页 `Latest` 改「最近十八轮」、份数 235 20,219 → 20,363（三页同笔 `922c255`）；核对单第七段添纯文本载荷写法与三页实证 14,644 → 15,998；末者建档 3,199（`5468892`） |
+          ##END
+          """
+          def dec(t): return t.replace('^^', '\n')
+          mode, cur, files = None, None, {}
+          for ln in P.split('\n'):
+              if ln.startswith('##FILE'):
+                  cur = ln.split(' ', 1)[1].strip(); files[cur] = {'subs': []}
+              elif ln.startswith('##SIZE'): files[cur]['size'] = int(ln.split(' ', 1)[1])
+              elif ln.startswith('##SHA1'): files[cur]['sha'] = ln.split(' ', 1)[1].strip()
+              elif ln == '##END': cur = None
+              elif cur is None: pass
+              else:
+                  o, n = ln.split('<<', 1); files[cur]['subs'].append([o, n])
+          for name in files:
+              f = files[name]
+              s = open(name, encoding='utf-8').read()
+              for o, n in f['subs']:
+                  o = dec(o); n = dec(n)
+                  assert s.count(o) == 1, (name, o[:30], s.count(o))
+                  s = s.replace(o, n)
+              open(name, 'w', encoding='utf-8').write(s)
+              b = s.encode()
+              assert len(b) == f['size'], (name, len(b), f['size'])
+              assert hashlib.sha1(b).hexdigest() == f['sha'], (name, hashlib.sha1(b).hexdigest())
+              print('ok', name, len(b))
+
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: add round 270 and 271 rows to indexes"
+          git push
