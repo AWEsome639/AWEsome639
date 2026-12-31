@@ -1,0 +1,71 @@
+name: r270-rows-269
+on:
+  push:
+    paths:
+      - .github/workflows/r270-rows-269.yml
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch rows
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          def bs(b):
+              return hashlib.sha1(b'blob ' + str(len(b)).encode() + bytes([0]) + b).hexdigest()
+
+          DATA = r'''
+          ##FILE docs/rounds/index-tail.md
+          ##SIZE 57934
+          ##SHA1 83506902216fb5a562ff4fd16e741c8fda850eee
+          A<<| 268 | `docs/rounds/index-tail.md`<<| 269 | 站点 `map.html`、`docs/rounds/index-tail.md`、`docs/rounds/README.md`、站点 `now.html`、`index.html`、`docs/rounds/round-269.md` | 张挂十几轮的轮次表一次补齐：map 补 255–268 十四行、表后句改到第 268 行；补记页补第 268 行、表行一百一十九；主索引表体接上第 268 行、份数句推到 Round 269 / 二百三十四份（等长，只换 blob）；站点两页同支 workflow：Now 台账句推到 `round-268.md`、二百三十三份、一百一十九行，四轮换底 265–268（删 264 卡、在 267 卡前插 268 卡），首页 `Latest` 改「最近十七轮」并补 R269 与 map 各一笔；末者建档 | map 63,413 → 66,573 · `0fb02b3`；index-tail 56,029 → 57,041、rounds/README 90,657 → 91,085 · `397f0c3`；now 21,545 → 21,609 与 index 19,934 → 20,219 · `bfb09ba`；round-269 新建 4,177 · `d5d34ae` |
+          ##FILE docs/rounds/README.md
+          ##SIZE 91447
+          ##SHA1 9a56ba6f8c4270094906b586867c911ae9fe55d4
+          A<<| 268 | 2027-01-01 | [round-268.md](round-268.md) |<<| 269 | 2027-01-01 | [round-269.md](round-269.md) | 补记页补第 268 行、表行一百一十九；主索引表体接上第 268 行、份数句推到 Round 269 / 二百三十四份（等长）；站点 `map.html` 轮次表一次补 255–268 十四行；Now 台账句推到 `round-268.md`，四轮换底 265–268，首页 `Latest` 改「最近十七轮」 |
+          R<<Round 36 到 Round 269<<Round 269<<Round 270
+          R<<共二百三十四份<<二百三十四份<<二百三十五份
+          '''
+
+          META = []
+          for line in DATA.split('\n'):
+              if line.startswith('##FILE '):
+                  META.append({'path': line[7:].strip(), 'ops': []})
+              elif line.startswith('##SIZE '):
+                  META[-1]['size'] = int(line[7:])
+              elif line.startswith('##SHA1 '):
+                  META[-1]['sha1'] = line[7:].strip()
+              elif line.strip():
+                  META[-1]['ops'].append(line.split('<<'))
+
+          for m in META:
+              path = m['path']
+              s = open(path, encoding='utf-8').read()
+              lines = s.split('\n')
+              for op in m['ops']:
+                  idx = [i for i, l in enumerate(lines) if op[1] in l]
+                  assert len(idx) == 1, (path, op[1], len(idx))
+                  i = idx[0]
+                  if op[0] == 'A':
+                      lines.insert(i + 1, op[2])
+                  else:
+                      assert lines[i].count(op[2]) == 1, (path, op[2], lines[i].count(op[2]))
+                      lines[i] = lines[i].replace(op[2], op[3])
+              out = '\n'.join(lines)
+              b = out.encode('utf-8')
+              open(path, 'wb').write(b)
+              assert len(b) == m['size'], (path, len(b), m['size'])
+              assert bs(b) == m['sha1'], (path, bs(b), m['sha1'])
+              print(path, len(b), bs(b))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: add round 269 rows to indexes'
+          git push
