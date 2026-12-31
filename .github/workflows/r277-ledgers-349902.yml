@@ -1,0 +1,108 @@
+name: r277 ledgers 349902
+on:
+  push:
+    paths:
+      - .github/workflows/r277-ledgers-349902.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          ROOT='.'
+          def blob(d):
+              h=hashlib.sha1(); h.update(b'blob %d' % len(d)); h.update(bytes([0])); h.update(d); return h.hexdigest()
+
+          SL_ADD=('- Round 277 换数到 R277 截面：`map.html` 补第 276 行、表后句改到第 276 行并注明这一行是 R277 补的、到 69,365；'
+           '`now.html` 的四张卡从 272–275 换到 273–276、到 21,278（比被挤掉的 272 那张长 35 字节，那张带两处 sha）；'
+           '`index.html` 的 `Latest` 改「最近二十四轮」、份数到 241、到 21,601（三页同笔 `63d90b8`）；'
+           '索引两页接上第 275 行、到 63,455 与 94,187（`5f2a4c7`），主索引份数句推到 Round 276 / 二百四十一份。十六页合计 349,179 → 349,902。')
+
+          NAV_ADD=('- R277（2027-01-01）：`map.html` 轮次表接上第 276 行、到 69,365，`now.html` 的四张卡换到 273–276、到 21,278'
+           '（比被挤掉的 272 那张长 35 字节），`index.html` 的 `Latest` 改「最近二十四轮」、到 21,601（三页同笔 `63d90b8`）；'
+           '索引两页接上第 275 行、到 63,455 与 94,187（`5f2a4c7`）；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。')
+
+          MAP_ADD=('Round 277 将「先表、再页、后台账」又走了一遍，一轮只推一个截面。索引两页接上第 275 行，补记页 62,574 → 63,455、'
+           '主索引 93,751 → 94,187、份数句推到 Round 276 / 二百四十一份（`5f2a4c7`）；站点三页随后跟上——`map.html` 补第 276 行、'
+           '表后句改到第 276 行并注明这一行是 R277 补的、到 69,365，`now.html` 四卡换到 273–276（比上一版长 35 字节，被挤掉的 272 那张带两处 sha）、'
+           '到 21,278，`index.html` 的 `Latest` 改「最近二十四轮」、份数到 241（比上一版长 252 字节，长在多出来的 R276 那一笔）、到 21,601'
+           '（三页同笔 `63d90b8`）。三份描述型台账收在本笔，十六页合计 349,179 → 349,902（+436 +35 +252）。')
+
+          def append_last(L, text):
+              last=max(i for i,x in enumerate(L) if x.strip())
+              L[last+1:last+1]=['', text]
+              return L
+
+          def patch_all():
+              p='docs/shortlink-inventory.md'
+              s=open(p,encoding='utf-8').read(); L=s.split('\n')
+              L[2]=L[2].replace('时点：Round 276（2027-01-01）','时点：Round 277（2027-01-01）').replace('页面合计 349,179 字节','页面合计 349,902 字节')
+              for i,x in enumerate(L):
+                  if x.startswith('| `map.html` | 68,929 |'): L[i]=x.replace('| 68,929 |','| 69,365 |')
+                  if x.startswith('| `now.html` | 21,243 |'): L[i]=x.replace('| 21,243 |','| 21,278 |')
+                  if x.startswith('| `index.html` | 21,349 |'): L[i]=x.replace('| 21,349 |','| 21,601 |')
+              append_last(L, SL_ADD)
+              s1='\n'.join(L); open(p,'w',encoding='utf-8',newline='').write(s1)
+              S1=len(s1.encode())
+
+              q='docs/site-nav-audit.md'
+              t=open(q,encoding='utf-8').read(); N=t.split('\n')
+              for i,x in enumerate(N):
+                  if x.startswith('| `index.html` | 21,349 |'): N[i]=x.replace('| 21,349 |','| 21,601 |')
+                  if x.startswith('| `map.html` | 68,929 |'): N[i]=x.replace('| 68,929 |','| 69,365 |').replace('R276 补第 275 行）','R276 补第 275 行，R277 补第 276 行）')
+                  if x.startswith('| `now.html` | 21,243 |'): N[i]=x.replace('| 21,243 |','| 21,278 |')
+                  if 'R276 复算 349,179' in x: N[i]=x.replace('R276 复算 349,179','R276 复算 349,179，R277 复算 349,902')
+              append_last(N, NAV_ADD)
+              t2='\n'.join(N); open(q,'w',encoding='utf-8',newline='').write(t2)
+              S2=len(t2.encode())
+
+              r='docs/reading-map.md'
+              u=open(r,encoding='utf-8').read(); M=u.split('\n')
+              M[4]=M[4].replace('当轮（Round 276）','当轮（Round 277）')
+              for i,x in enumerate(M):
+                  if x.startswith('| 首页 | `index.html` | 21,349 | `9a818c9`'): M[i]=x.replace('21,349 | `9a818c9`','21,601 | `63d90b8`')
+                  if x.startswith('| Map | `map.html` | 68,929 | `9a818c9`'): M[i]=x.replace('68,929 | `9a818c9`','69,365 | `63d90b8`')
+                  if x.startswith('| Now | `now.html` | 21,243 | `9a818c9`'): M[i]=x.replace('21,243 | `9a818c9`','21,278 | `63d90b8`')
+                  if x.startswith('| 主索引 |'): M[i]=x.replace('93,751 字节','94,187 字节').replace('表体止于第 275 行','表体止于第 276 行')
+                  if x.startswith('| 补记 |'): M[i]=x.replace('62,574 字节','63,455 字节').replace('表行一百二十六条','表行一百二十七条').replace('数据 153–275','数据 153–276')
+                  if '`docs/shortlink-inventory.md`（15,108 字节）' in x:
+                      M[i]=x.replace('`docs/shortlink-inventory.md`（15,108 字节）','`docs/shortlink-inventory.md`（{SL} 字节）')
+              append_last(M, MAP_ADD)
+              u2='\n'.join(M).replace('{SL}', format(S1,','))
+              open(r,'w',encoding='utf-8',newline='').write(u2)
+              S3=len(u2.encode())
+              return S1,S2,S3
+
+          EXP_OLD={'docs/shortlink-inventory.md':(15108,'cf90e567484488c312bea309c99da31830f6f0d1'),
+           'docs/site-nav-audit.md':(12172,'8651af189344161985166b6a73a9acb464feb1c7'),
+           'docs/reading-map.md':(52318,'62f1f16caaded7234ae81491d53f55bfd91e5966')}
+          for k,v in EXP_OLD.items():
+              d=open(k,'rb').read()
+              assert (len(d),blob(d))==v, (k,len(d),blob(d))
+          if __name__=='__main__':
+              a,b,c=patch_all()
+              for p in ['docs/shortlink-inventory.md','docs/site-nav-audit.md','docs/reading-map.md']:
+                  d=open(p,'rb').read(); print(p, len(d), blob(d))
+              NEW={'docs/shortlink-inventory.md':(15665,'139af71b22985710192391d4d260182f2047af87'),
+               'docs/site-nav-audit.md':(12655,'0fb893d8a20aab60c62a97a94416bc8113c71d01'),
+               'docs/reading-map.md':(53093,'71941408944f2600f336140428aa8c31a3b92a02')}
+              bad=[]
+              for k,v in NEW.items():
+                  d=open(k,'rb').read()
+                  if (len(d),blob(d))!=v: bad.append((k,len(d),blob(d)))
+              print('MISMATCH' if bad else 'all OK', bad)
+              assert not bad, bad
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: ledgers to 349902"
+          git push
