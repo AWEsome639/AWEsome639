@@ -1,0 +1,27 @@
+name: nav-tail-256
+on:
+  push:
+    paths:
+      - .github/workflows/nav-tail-256.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          p = 'docs/site-nav-audit.md'
+          s = open(p, encoding='utf-8').read()
+          assert not s.endswith('\n'), 'already ends with newline'
+          open(p, 'w', encoding='utf-8').write(s + '\n')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(nav): 补上文件尾换行（R256 订正）"
+          git push
