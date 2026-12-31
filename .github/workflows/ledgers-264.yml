@@ -1,0 +1,99 @@
+name: ledgers-264
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-264.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          def d(x):
+              return base64.b64decode(x).decode('utf-8')
+
+          def rd(p):
+              return io.open(p, encoding='utf-8').read()
+
+          def wr(p, s):
+              io.open(p, 'w', encoding='utf-8').write(s)
+
+          def rep(s, o, n):
+              assert s.count(o) == 1, o
+              return s.replace(o, n)
+
+          def append(s, bullet):
+              L = s.split('\n')
+              assert L[-1] == ''
+              L.insert(len(L) - 1, bullet)
+              return '\n'.join(L)
+
+          def blob(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+          p = 'docs/shortlink-inventory.md'
+          s = rd(p)
+          assert len(s.encode()) == 9468
+          assert blob(p) == '2c23ae7aea0ba25dba0a073d3c4b326922654017'
+          for o, n in (
+              (d('5pe254K577yaUm91bmQgMjYz77yIMjAyNi0xMi0zMe+8iQ=='), d('5pe254K577yaUm91bmQgMjY077yIMjAyNi0xMi0zMe+8iQ==')),
+              (d('6aG16Z2i5ZCI6K6hIDM0MSw2Mzkg5a2X6IqC'), d('6aG16Z2i5ZCI6K6hIDM0MSw4MDEg5a2X6IqC')),
+              (d('fCBgbm93Lmh0bWxgIHwgMjEsMzU5IHw='), d('fCBgbm93Lmh0bWxgIHwgMjEsMzgyIHw=')),
+              (d('fCBgaW5kZXguaHRtbGAgfCAxOSwyMDkgfA=='), d('fCBgaW5kZXguaHRtbGAgfCAxOSwzNDggfA==')),
+          ):
+              s = rep(s, o, n)
+          s = append(s, d('LSBSb3VuZCAyNjQg5o2i5pWw5YiwIFIyNjQg5oiq6Z2i77ya6KGl6K6w6aG15re756ysIDI2MyDooYzjgIHliLAgNTEsNzAw77yIYGQ4ZTljYjJg77yJ77yM5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2MyDooYzjgIHliLAgODgsNzcy77yIYDRmZTJkYjdg77yJ77yM56uZ54K5IGBub3cuaHRtbGAg5LiOIGBpbmRleC5odG1sYCDpmo/liLAgMjEsMzgyIOS4jiAxOSwzNDjvvIhgOTQ3NTllOWDvvInvvJvkuKTpobXmt7vnmoTku43mmK/kuIDooYzova7mrKHljaHkuI7kuIDlj6Xor53vvIznn63pk77kuIDmnprmnKrliqDvvIzlpITmlbAgMjY344CB5ZSv5LiA5YC8IDIzMiDkuI4gMTcxIOS4ieWIl+eFp+aXp++8jOWQiOiuoeaNouWIsCAzNDEsODAx44CC'))
+          wr(p, s)
+          assert len(s.encode()) == 9841
+          assert blob(p) == '595e3585f83fb4d67e839f9321a417ea3931867a'
+          SL2 = len(s.encode())
+
+          p = 'docs/reading-map.md'
+          r = rd(p)
+          assert len(r.encode()) == 44287
+          assert blob(p) == '703e6e2160fbc9bc237488c5aa104436b27a5e9d'
+          for o, n in (
+              (d('77yIUm91bmQgMjYz77yJ55qEIGB3YyAtY2Ag5a6e5rWL5YC8'), d('77yIUm91bmQgMjY077yJ55qEIGB3YyAtY2Ag5a6e5rWL5YC8')),
+              (d('fCA4OCw0MDkg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2MiDooYwgfA=='), d('fCA4OCw3NzIg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2MyDooYwgfA==')),
+          ):
+              r = rep(r, o, n)
+          r = rep(r, d('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfA==') + ' 19,209 ' + d('fCBgYjY1MTRhZmAgfA=='), d('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfA==') + ' 19,348 ' + d('fCBgOTQ3NTllOWAgfA=='))
+          r = rep(r, d('fCBOb3cgfCBgbm93Lmh0bWxgIHw=') + ' 21,359 ' + d('fCBgYjY1MTRhZmAgfA=='), d('fCBOb3cgfCBgbm93Lmh0bWxgIHw=') + ' 21,382 ' + d('fCBgOTQ3NTllOWAgfA=='))
+          r = rep(r, d('NTAsNzg5IOWtl+iKgu+8jOihqOihjOS4gOeZvuS4gOWNgeS4ieadoe+8iOWQq+ihqOWktOS4pOihjO+8jOaVsOaNriAxNTPigJMyNjI='), d('NTEsNzAwIOWtl+iKgu+8jOihqOihjOS4gOeZvuS4gOWNgeWbm+adoe+8iOWQq+ihqOWktOS4pOihjO+8jOaVsOaNriAxNTPigJMyNjM='))
+          r = rep(r, d('YGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDvvIg5LDA5NSDlrZfoioLvvIk='), d('YGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDvvIg=') + str(SL2) + d('IOWtl+iKgu+8iQ=='))
+          r = rep(r, d('6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V6Lef5YiwIDksMDk1'), d('6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V6Lef5YiwIDksNDY4'))
+          r = append(r, d('Um91bmQgMjY0IOeFp+WJjeS4pOi9rueahOasoeW6j+W+gOS4i+aUtu+8muihpeiusOmhtea3u+esrCAyNjMg6KGM77yINTAsNzg5IOKGkiA1MSw3MDDvvIxgZDhlOWNiMmDvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjYzIOihjO+8iDg4LDQwOSDihpIgODgsNzcy77yMYDRmZTJkYjdg77yJ77yM56uZ54K55Lik6aG16ZqP5LmL5YiwIDIxLDM4MiDkuI4gMTksMzQ477yIYDk0NzU5ZTlg77yJ77yb5pys6aG15Y2B5YWt6KGM6YeM6aaW6aG15LiOIE5vdyDkuKTooYzjgIHooajlhoXkuLvntKLlvJXkuI7ooaXorrDkuKTmoLzkuIDlubbmjaLlgLzvvIzooajlpJbpgqPlj6Xnn63pk77muIXljZXot5/liLAg') + str(SL2) + d('77yM5Y2B5YWt6aG15ZCI6K6hIDM0MSw4MDHjgILlj6borqLmraMgUjI2MyDpgqPkuIDmrrXnmoTkuIDlpITml6flgLzvvJrnn63pk77muIXljZXlnKggUjI2MyDlt7LliLAgOSw0NjjvvIzpgqPkuIDmrrXljp/lhpkgOSwwOTXvvIzlnqvnmoTmmK/kuIrkuIDova7nmoTmlbDjgII='))
+          wr(p, r)
+          assert len(r.encode()) == 44797
+          assert blob(p) == 'fa45073fc3fae31510985284aaa27f60da5d4d74'
+
+          p = 'docs/site-nav-audit.md'
+          a = rd(p)
+          assert len(a.encode()) == 7112
+          assert blob(p) == 'fdb589336d70c887a7e6b2bce608cb6322ee7dbb'
+          a = rep(a, d('fCBgaW5kZXguaHRtbGAgfA==') + ' 19,209 ' + d('fCAxNiB8IOKAlCB8'), d('fCBgaW5kZXguaHRtbGAgfA==') + ' 19,348 ' + d('fCAxNiB8IOKAlCB8'))
+          a = rep(a, d('fCBgbm93Lmh0bWxgIHw=') + ' 21,359 ' + d('fCAxMSB8IOKAlCDvvIjpppbpobXlhpnkvZwgYC4vYO+8iSB8'), d('fCBgbm93Lmh0bWxgIHw=') + ' 21,382 ' + d('fCAxMSB8IOKAlCDvvIjpppbpobXlhpnkvZwgYC4vYO+8iSB8'))
+          a = rep(a, d('UjI2MyDlpI3nrpcgMzQxLDYzOeOAgg=='), d('UjI2MyDlpI3nrpcgMzQxLDYzOe+8jFIyNjQg5aSN566XIDM0MSw4MDHjgII='))
+          a = append(a, d('LSBSMjY077yIMjAyNi0xMi0zMe+8ie+8muihpeiusOmhtea3u+esrCAyNjMg6KGM44CB5YiwIDUxLDcwMO+8iGBkOGU5Y2IyYO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjMg6KGM44CB5YiwIDg4LDc3Mu+8iGA0ZmUyZGI3YO+8ie+8jOermeeCuSBgbm93Lmh0bWxgIOS4jiBgaW5kZXguaHRtbGAg6ZqP5YiwIDIxLDM4MiDkuI4gMTksMzQ477yIYDk0NzU5ZTlg77yJ77yb5pys6KGo6aaW6aG15LiOIE5vdyDkuKTooYznmoTlrZfoioLot5/nnYDmjaLvvIxuYXYg5p2h5pWw5LiO57y65Y+j5L+d5oyB6Zu277yM5Y2B5YWt6aG15ZCI6K6hIDM0MSw4MDHjgII='))
+          wr(p, a)
+          assert len(a.encode()) == 7458
+          assert blob(p) == '101428c7b7770034fa23733de9a49898677ee08f'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md
+          git add docs/shortlink-inventory.md
+          git add docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: ledgers to R264"
+          git push
