@@ -1,0 +1,93 @@
+name: ledgers-265
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-265.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+
+          def d(b):
+              return base64.b64decode(b).decode('utf-8')
+
+
+          def bl(p):
+              return subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+
+
+          def SL():
+              s = io.open('docs/shortlink-inventory.md', encoding='utf-8').read()
+              assert len(s.encode()) == 9841
+              assert bl('docs/shortlink-inventory.md') == '595e3585f83fb4d67e839f9321a417ea3931867a'
+              assert s.endswith('\n')
+              for o, v in (
+              [d('Um91bmQgMjY077yIMjAyNi0xMi0zMe+8iQ=='), d('Um91bmQgMjY177yIMjAyNi0xMi0zMe+8iQ==')],
+              [d('6aG16Z2i5ZCI6K6hIDM0MSw4MDEg5a2X6IqC'), d('6aG16Z2i5ZCI6K6hIDM0MSw5OTAg5a2X6IqC')],
+              [d('fCBgbm93Lmh0bWxgIHwgMjEsMzgyIHwgMjYgfCAyNCB8'), d('fCBgbm93Lmh0bWxgIHwgMjEsNDIzIHwgMjYgfCAyNCB8')],
+              [d('fCBgaW5kZXguaHRtbGAgfCAxOSwzNDggfCAxOSB8IDE4IHw='), d('fCBgaW5kZXguaHRtbGAgfCAxOSw0OTYgfCAxOSB8IDE4IHw=')]):
+                  assert s.count(o) == 1
+                  s = s.replace(o, v)
+              s = s + d('LSBSb3VuZCAyNjUg5o2i5pWw5YiwIFIyNjUg5oiq6Z2i77ya6KGl6K6w6aG15re756ysIDI2NCDooYzjgIHliLAgNTIsNjU277yIYDk2YmY0M2Vg77yJ77yM5Li757Si5byV6KGo5L2T5o6l5LiK56ysIDI2NCDooYzjgIHku73mlbDlj6XmjqjliLAgUm91bmQgMjY1IC8g5LqM55m+5LiJ5Y2B5Lu944CB5YiwIDg5LDE4Oe+8iGA4NDUwODNlYOOAgWA2YzY4YWZlYO+8ie+8jOermeeCuSBgbm93Lmh0bWxgIOS4jiBgaW5kZXguaHRtbGAg6ZqP5YiwIDIxLDQyMyDkuI4gMTksNDk277yIYGQ3Mzk0MjVg77yJ77yb5Lik6aG15re755qE5LuN5piv5LiA6KGM6L2u5qyh5Y2h5LiO5LiA5Y+l6K+d77yM55+t6ZO+5LiA5p6a5pyq5Yqg77yM5aSE5pWwIDI2N+OAgeWUr+S4gOWAvCAyMzIg5LiOIDE3MSDkuInliJfnhafml6fvvIzlkIjorqHmjaLliLAgMzQxLDk5MOOAgg==') + '\n'
+              io.open('docs/shortlink-inventory.md', 'w', encoding='utf-8').write(s)
+              assert len(s.encode()) == 10272
+              assert bl('docs/shortlink-inventory.md') == '45b79d471e4e29b01c5d16a54cd5a71ef71948c1'
+
+          def RM():
+              s = io.open('docs/reading-map.md', encoding='utf-8').read()
+              assert len(s.encode()) == 44797
+              assert bl('docs/reading-map.md') == 'fa45073fc3fae31510985284aaa27f60da5d4d74'
+              assert s.endswith('\n')
+              for o, v in (
+              [d('MjAyNi0xMi0zMSDlvZPova7vvIhSb3VuZCAyNjTvvIk='), d('MjAyNi0xMi0zMSDlvZPova7vvIhSb3VuZCAyNjXvvIk=')],
+              [d('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfCAxOSwzNDggfCBgOTQ3NTllOWAgfA=='), d('fCDpppbpobUgfCBgaW5kZXguaHRtbGAgfCAxOSw0OTYgfCBgZDczOTQyNWAgfA==')],
+              [d('fCBOb3cgfCBgbm93Lmh0bWxgIHwgMjEsMzgyIHwgYDk0NzU5ZTlgIHw='), d('fCBOb3cgfCBgbm93Lmh0bWxgIHwgMjEsNDIzIHwgYGQ3Mzk0MjVgIHw=')],
+              [d('fCA4OCw3NzIg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2MyDooYwgfA=='), d('fCA4OSwxODkg5a2X6IqCIHwg5LiA6L2u5LiA6KGM77yM6KGo5L2T5q2i5LqO56ysIDI2NCDooYwgfA==')],
+              [d('fCA1MSw3MDAg5a2X6IqC77yM6KGo6KGM5LiA55m+5LiA5Y2B5Zub5p2h77yI5ZCr6KGo5aS05Lik6KGM77yM5pWw5o2uIDE1M+KAkzI2M++8jOWPpuacieS4gOihjOaYr+esrCAyMjUg6KGM55qE5b2S5bGe6K6i5q2j77yJIHw='), d('fCA1Miw2NTYg5a2X6IqC77yM6KGo6KGM5LiA55m+5LiA5Y2B5LqU5p2h77yI5ZCr6KGo5aS05Lik6KGM77yM5pWw5o2uIDE1M+KAkzI2NO+8jOWPpuacieS4gOihjOaYr+esrCAyMjUg6KGM55qE5b2S5bGe6K6i5q2j77yJIHw=')],
+              [d('YGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDvvIg5ODQxIOWtl+iKgu+8iQ=='), d('YGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDvvIg5LDg0MSDlrZfoioLvvIk=')],
+              [d('6Lef5YiwIDk4NDE='), d('6Lef5YiwIDksODQx')]):
+                  assert s.count(o) == 1
+                  s = s.replace(o, v)
+              s = s + d('Um91bmQgMjY1IOeFpyBSMjY0IOeahOasoeW6j+W+gOS4i+aUtu+8muihpeiusOmhtea3u+esrCAyNjQg6KGM77yINTEsNzAwIOKGkiA1Miw2NTbvvIxgOTZiZjQzZWDvvInvvIzkuLvntKLlvJXooajkvZPmjqXkuIrnrKwgMjY0IOihjO+8iDg4LDc3MiDihpIgODksMTky77yMYDg0NTA4M2Vg77yJ77yM5Lu95pWw5Y+l6ZqP5ZCO5o6o5YiwIFJvdW5kIDI2NSAvIOS6jOeZvuS4ieWNgeS7ve+8iDg5LDE4Oe+8jGA2YzY4YWZlYO+8ie+8jOermeeCueS4pOmhtemaj+S5i+WIsCAyMSw0MjMg5LiOIDE5LDQ5Nu+8iGBkNzM5NDI1YO+8ie+8m+acrOmhteWNgeWFreihjOmHjOmmlumhteS4jiBOb3cg5Lik6KGM44CB6KGo5YaF5Li757Si5byV5LiO6KGl6K6w5Lik5qC85LiA5bm25o2i5YC877yM6KGo5aSW6YKj5Y+l55+t6ZO+5riF5Y2V6Lef5YiwIDEwLDI3Mu+8jOWNgeWFremhteWQiOiuoSAzNDEsOTkw44CC5Y+m5bCGIFIyNjQg6YKj5LiA5q615LiO5pys6aG16KGo5aSW55qE44CMOTg0MeOAjeS4pOWkhOihpeaIkOOAjDksODQx44CN77yM5pWw5rKh5Y+Y77yM5Y+q5piv5ryP5LqG5Y2D5L2N6YCX5Y+344CC') + '\n'
+              io.open('docs/reading-map.md', 'w', encoding='utf-8').write(s)
+              assert len(s.encode()) == 45370
+              assert bl('docs/reading-map.md') == '1ab7b983133c5d0aae221ab7d97152518cd32e34'
+
+          def NA():
+              s = io.open('docs/site-nav-audit.md', encoding='utf-8').read()
+              assert len(s.encode()) == 7458
+              assert bl('docs/site-nav-audit.md') == '101428c7b7770034fa23733de9a49898677ee08f'
+              assert s.endswith('\n')
+              for o, v in (
+              [d('fCBgaW5kZXguaHRtbGAgfCAxOSwzNDggfCAxNiB8IOKAlCB8'), d('fCBgaW5kZXguaHRtbGAgfCAxOSw0OTYgfCAxNiB8IOKAlCB8')],
+              [d('fCBgbm93Lmh0bWxgIHwgMjEsMzgyIHwgMTEgfCDigJQg77yI6aaW6aG15YaZ5L2cIGAuL2DvvIkgfA=='), d('fCBgbm93Lmh0bWxgIHwgMjEsNDIzIHwgMTEgfCDigJQg77yI6aaW6aG15YaZ5L2cIGAuL2DvvIkgfA==')],
+              [d('77yMUjI2NCDlpI3nrpcgMzQxLDgwMeOAgg=='), d('77yMUjI2NCDlpI3nrpcgMzQxLDgwMe+8jFIyNjUg5aSN566XIDM0MSw5OTDjgII=')]):
+                  assert s.count(o) == 1
+                  s = s.replace(o, v)
+              s = s + d('LSBSMjY177yIMjAyNi0xMi0zMe+8ie+8muihpeiusOmhtea3u+esrCAyNjQg6KGM44CB5YiwIDUyLDY1Nu+8iGA5NmJmNDNlYO+8ie+8jOS4u+e0ouW8leihqOS9k+aOpeS4iuesrCAyNjQg6KGM44CB5YiwIDg5LDE4Oe+8iGA4NDUwODNlYOOAgWA2YzY4YWZlYO+8ie+8jOermeeCuSBgbm93Lmh0bWxgIOS4jiBgaW5kZXguaHRtbGAg6ZqP5YiwIDIxLDQyMyDkuI4gMTksNDk277yIYGQ3Mzk0MjVg77yJ77yb5pys6KGo6aaW6aG15LiOIE5vdyDkuKTooYznmoTlrZfoioLot5/nnYDmjaLvvIxuYXYg5p2h5pWw5LiO57y65Y+j5L+d5oyB6Zu277yM5Y2B5YWt6aG15ZCI6K6hIDM0MSw5OTDjgII=') + '\n'
+              io.open('docs/site-nav-audit.md', 'w', encoding='utf-8').write(s)
+              assert len(s.encode()) == 7816
+              assert bl('docs/site-nav-audit.md') == '1178218da12141071dc5d1382444cc72ffd4c74d'
+
+          SL()
+          RM()
+          NA()
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: three ledgers to R265"
+          git push
