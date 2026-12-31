@@ -1,0 +1,62 @@
+name: ledgers-257
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-257.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import re
+          import subprocess
+
+          def check(p, want):
+              got = subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+              assert got == want, (p, got)
+
+          p = 'docs/shortlink-inventory.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 6964
+          o = '时点：Round 255（2026-12-31）。'
+          assert s.count(o) == 1
+          s = s.replace(o, '时点：Round 257（2026-12-31）。')
+          tail = '\n- Round 257 再回核一次：R256 与 R257 两轮动的都是主页仓的台账——审计单 4,899 → 5,263、核对单 13,862 → 14,125、主索引份数句推到 Round 255、补记页补第 255 行；十六页正文自 R255 起未动，逐页现量合计仍 340,594，处数二百六十七、逐页相加二百三十二、去重一百七十一三个数一个没动。\n'
+          assert s.endswith('两列未动。\n')
+          io.open(p, 'w', encoding='utf-8').write(s + tail)
+          assert len(io.open(p, encoding='utf-8').read().encode()) == 7340
+          check(p, '59235cc2c5d09fe4116339ca2ec7e4a2a103e2a0')
+
+          p = 'docs/reading-map.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 41195
+          o = '当轮（Round 255）的'
+          assert s.count(o) == 1
+          s = s.replace(o, '当轮（Round 257）的')
+          for o, r in [('83,067', '83,064'), ('45,045 字节', '45,508 字节'),
+                       ('一百零五条', '一百零六条'), ('13,862 字节', '14,125 字节'),
+                       ('6,416 字节', '7,340 字节')]:
+              assert s.count(o) == 1, o
+              s = s.replace(o, r)
+          pat = '数据 153.254'
+          assert len(re.findall(pat, s)) == 1
+          s = re.sub(pat, lambda m: m.group(0)[:-3] + '255', s)
+          para = 'Round 256 与 Round 257 两轮都在主页仓的台账里。R256 三份描述型台账一起跟到最新：`docs/site-nav-audit.md` 4,899 → 5,263（`d3764c3`）、`docs/publish-checks.md` 13,862 → 14,125（`f4e6311`）、`docs/rounds/README.md` 83,067 → 83,064（`1df5981`，份数句推到 Round 255 与二百二十份）。R257 让这张表与短链清单、补记页一并追上：本页时点句推到 Round 257，主索引格换 83,064，补记格换到 45,508 字节与一百零六表行，表外两页换成 14,125 与 7,340，末尾续这一段；补记页补上第 255 行；短链清单时点推到 Round 257 并添一条回核，写明十六页正文自 R255 起未动、合计仍 340,594。\n'
+          assert s.endswith('短链清单的合计 340,594。\n')
+          io.open(p, 'w', encoding='utf-8').write(s + '\n' + para)
+          assert len(io.open(p, encoding='utf-8').read().encode()) == 41905
+          check(p, '3bedde61588343ce9b7e09a85b046258eabf16cd')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/shortlink-inventory.md docs/reading-map.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: 短链清单与阅读地图追到 R257 实情"
+          git push
