@@ -1,0 +1,42 @@
+name: index-tail-263
+on:
+  push:
+    paths:
+      - .github/workflows/index-tail-263.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          ROW = base64.b64decode('fCAyNjMgfCBgZG9jcy9yb3VuZHMvaW5kZXgtdGFpbC5tZGDjgIFgZG9jcy9yb3VuZHMvUkVBRE1FLm1kYOOAgeermeeCuSBgbm93Lmh0bWxg44CBYGluZGV4Lmh0bWxg44CBYGRvY3MvcmVhZGluZy1tYXAubWRg44CBYGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDjgIFgZG9jcy9zaXRlLW5hdi1hdWRpdC5tZGDjgIFgZG9jcy9yb3VuZHMvcm91bmQtMjYzLm1kYCB8IOWJjeiAheihpeesrCAyNjIg6KGM44CB6KGo6KGM5LiA55m+5LiA5Y2B5LiJ77yb5qyh6ICF6KGo5L2T5o6l5LiK56ysIDI2MiDooYzjgIHku73mlbDlj6Xlho3mjqjliLAgUm91bmQgMjYzIC8g5LqM55m+5LqM5Y2B5YWr5Lu977yI562J6ZW/77yJ77yb5YaN5qyh5Lik6ICF5ZCM5pSvIHdvcmtmbG9377yaTm93IOWPsOi0puWPpeaOqOWIsCBgcm91bmQtMjYyLm1kYOOAgeS6jOeZvuS6jOWNgeS4g+S7veOAgeS4gOeZvuS4gOWNgeS4ieihjO+8jOWbm+i9ruaNouW6lSAyNTnigJMyNjLvvIzpppbpobUgYExhdGVzdGAg5pS544CM5pyA6L+R5Y2B5LiA6L2u44CN5bm26KGlIFIyNjMg5LiA56yU77yb5YaN5qyh5LiJ5Lu95Y+w6LSm5ZCM56yU5o2i5pWw77yM5YWo56uZ5ZCI6K6hIDM0MSw2MznvvJvmnKvogIXlu7rmoaMgfCBpbmRleC10YWlsIDQ5LDgyOSDihpIgNTAsNzg5IMK3IGBmN2E2NzQ2YO+8m3JvdW5kcy9SRUFETUUgODgsMDA0IOKGkiA4OCw0MDkgwrcgYGY0N2MwODhg44CB5Lu95pWw5Y+lIGBkNjJhZjA1YO+8m25vdyAyMSwyODMg4oaSIDIxLDM1OSDkuI4gaW5kZXggMTksMDYxIOKGkiAxOSwyMDkgwrcgYGI2NTE0YWZg77ybcmVhZGluZy1tYXAgNDQsMjg344CBc2hvcnRsaW5rIDksNDY444CBc2l0ZS1uYXYtYXVkaXQgNywxMTIgwrcgYDQzNTUyMTBg77ybcm91bmQtMjYzIOaWsOW7uiAzLDg2OCDCtyBgZGE4YWRiZmAgfA==').decode('utf-8')
+          p = 'docs/rounds/index-tail.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 50789
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '5d8046b749a0ac9cdf0b69d4799e3055cd2d6bf2'
+          L = s.split('\n')
+          assert len(L) == 130
+          assert L[120].startswith('| 261 |') and L[121].startswith('| 262 |') and L[122] == ''
+          assert ROW.startswith('| 263 |') and '| 263 |' not in s
+          L[122:122] = [ROW]
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 51700
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '224e62a382a662f2a91c16e30ea2c21dd669fa27'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): index-tail add row 263"
+          git push
