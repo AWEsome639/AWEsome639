@@ -1,0 +1,46 @@
+name: ledgers-round-253
+
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-253.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch two ledgers
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          NL = chr(10)
+          R251 = '| 251 | `docs/rounds/README.md`、`docs/rounds/index-tail.md`、`docs/publish-checks.md`、`docs/rounds/round-251.md` | 前者将主索引的表体一次从第 152 行接到第 250 行，页首份数句与四处实情同改；次者补第 249、250 两行、页首推到 Round 250；再次者添一条实证；末者建档 | README 38,128 → 83,028 · `d9feaf2`；index-tail 41,289 → 42,920 · 同上；publish-checks 13,475 → 13,862 · `6272181`；round-251 新建 3,828 · `5e7037d` |'
+          R252 = '| 252 | 站点 `map.html`、`docs/shortlink-inventory.md`、`docs/reading-map.md`、`docs/rounds/round-252.md` | 前者将第六节轮次表从第 147 行一次接到第 252 行（补一百零五行），表后句改实情；次者三处换数（时点句、`map.html` 行、合计）；再次者五处换数并续一段；末者建档 | map 45,807 → 62,903 · `2036339`；shortlink-inventory 6,141 → 6,416 · `7ce6a14`；reading-map 39,221 → 39,689 · 同上；round-252 新建 4,190 · `9819bab` |'
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8', newline='').write(s)
+          p = 'docs/rounds/index-tail.md'
+          s = rd(p)
+          o = NL + NL + '## 维护口径'
+          assert s.count(o) == 1
+          s = s.replace(o, NL + R251 + NL + R252 + o)
+          wr(p, s)
+          p = 'docs/rounds/README.md'
+          t = rd(p)
+          o2 = 'Round 36 到 Round 250，共二百一十五份，其中 153 起这九十八行在 Round 251 按顺序并入。'
+          assert t.count(o2) == 1
+          t = t.replace(o2, 'Round 36 到 Round 252，共二百一十七份，其中 153 起这九十八行在 Round 251 按顺序并入，251 与 252 两行还记在补记页。')
+          wr(p, t)
+          print('index-tail', len(s.encode()), 'README', len(t.encode()))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "rounds: 补记页补 251、252 两行，主索引份数句推到 Round 252"
+          git push
