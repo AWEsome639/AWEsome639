@@ -1,0 +1,32 @@
+name: publish-checks-256b
+on:
+  push:
+    paths:
+      - .github/workflows/publish-checks-256b.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          p = 'docs/publish-checks.md'
+          s = open(p, encoding='utf-8').read()
+          lines = s.split('\n')
+          idx = [i for i, l in enumerate(lines) if l.startswith('- blob ')]
+          assert len(idx) == 1, idx
+          add = '- `size` 差 0 而 blob 不同时，先看本地稿是不是旧稿：同一份文件可能同时存着草稿与发出稿，`cmp -l` 定位到一处等长差后，先用 `git show FETCH_HEAD` 读线上原文，再决定改哪边（R255 实证线上是对的）。'
+          assert add not in s
+          lines.insert(idx[0] + 1, add)
+          open(p, 'w', encoding='utf-8').write('\n'.join(lines))
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/publish-checks.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(checks): 差 0 时先疑本地稿，R255 实证入表"
+          git push
