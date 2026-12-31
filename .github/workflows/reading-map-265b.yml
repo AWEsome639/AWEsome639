@@ -1,0 +1,44 @@
+name: reading-map-265b
+on:
+  push:
+    paths:
+      - .github/workflows/reading-map-265b.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+
+          def d(b):
+              return base64.b64decode(b).decode('utf-8')
+
+
+          p = 'docs/reading-map.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 45370
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '1ab7b983133c5d0aae221ab7d97152518cd32e34'
+          assert s.count(d('YGRvY3MvcHVibGlzaC1jaGVja3MubWRg77yIMTQsMTI1IOWtl+iKgu+8iQ==')) == 1
+          s = s.replace(d('YGRvY3MvcHVibGlzaC1jaGVja3MubWRg77yIMTQsMTI1IOWtl+iKgu+8iQ=='), d('YGRvY3MvcHVibGlzaC1jaGVja3MubWRg77yIMTQsNjQ0IOWtl+iKgu+8iQ=='))
+          assert s.count(d('44CMOSw4NDHjgI3vvIzmlbDmsqHlj5jvvIzlj6rmmK/mvI/kuobljYPkvY3pgJflj7fjgII=')) == 1
+          s = s.replace(d('44CMOSw4NDHjgI3vvIzmlbDmsqHlj5jvvIzlj6rmmK/mvI/kuobljYPkvY3pgJflj7fjgII='), d('44CMOSw4NDHjgI3vvIzmlbDmsqHlj5jvvIzlj6rmmK/mvI/kuobljYPkvY3pgJflj7fjgILlj6blsIbmoLjlr7nljZXnrKzkuIPmrrXmt7vkuIDmrrXlhpnms5XvvJpSMjY0IOi1t+WGheW1jOiEmuacrOaUuei1sOOAjEFTQ0lJIOmqqOaetiArIGJhc2U2NCDovb3ojbfjgI3vvIzkuK3mlofkuLLlhYjnvJbnoIHjgIHohJrmnKznlKggZCgn4oCmJykg6Kej5Ye677yM5Lik6L2u5YWr5pSvIHdvcmtmbG93IOWdh+eFp+atpOiQveW6k++8iDE0LDEyNSDihpIgMTQsNjQ077yMYDBjZDc4YjZgIOaOqOiEmuacrOOAgWBhZDBkYWNlYCDokL3lupPvvInjgII='))
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 45628
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '472dcdefb12849dd9b51e9758f9d5d8edc5bffea'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: reading-map picks up publish-checks bytes"
+          git push
