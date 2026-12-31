@@ -85,3 +85,5 @@ Round 248 添一条实证，讲的是「CSS 里的百分号照原文抄」：`do
 - 留痕：推 workflow 是第二笔 commit，CI 落库是第三笔；两笔都留在仓里，谁改的、改了什么，翻提交即见。
 
 Round 250 实证两处：`docs/rounds/index-tail.md` 39,752 → 41,289 字节（`c2319e4` 推脚本、`2f3f1ab` CI 落库，blob `42d1caa8`），比已验证上限高一档而一次成；`now.html` 21,166 → 21,160（`b29e73d` + `fc90ce3`，blob `b67f44df`）。
+
+Round 251 实证一处：主索引 `docs/rounds/README.md` 38,128 → 83,028 字节（`a59d979` 推脚本、`d9feaf2` CI 落库，blob `11b8c2c1`），九十八行由补记页取行、日期用 `git log --diff-filter=A` 逐份问出；同一笔里补记页 41,289 → 42,920（blob `3d961a63`）。可见一支 workflow 能同时改几份文件，几份都落在同一条 commit 里。
