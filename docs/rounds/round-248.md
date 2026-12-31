@@ -8,10 +8,12 @@
 | --- | --- | --- |
 | `docs/rounds/index-tail.md` | 38,927 字节、106 行、91 条数据行 | 39,752 字节、108 行、93 条数据行 |
 | `now.html` | 21,196 字节 | 21,197 字节 |
+| `docs/shortlink-inventory.md` | 5,416 字节 | 5,657 字节 |
 
 两处细账：
 
 - 补记页在「维护口径」标题前插入第 243、244 两行，页首那句「到 Round 242 为止」一并推到 Round 244。两行各记该轮的落点、一句话与字节，格式照邻行——四格、单行、不带缩进。
+- `docs/shortlink-inventory.md` 两处加一笔账：逐页表的 `now.html` 行由 21,092 改到 21,197、页首合计由 322,546 改到 322,651，并在第六段补一条回核记（R246 加 104、R248 加 1）；处数与唯一值两列未动。
 - `now.html` 两处：台账句由 `round-245.md`、二百一十份、九十三行、第 242 行进到 `round-247.md`、二百一十二份、九十五行、第 244 行；「最近四轮」换底 243–246，Round 242 与 Round 243 两行挤出去，Round 246 补进来。
 
 ## 首推那一处偏差
@@ -34,9 +36,8 @@
 3. `map.html` §06 轮次表停在 147 行、45,807 字节（第 84 轮）。
 4. `writing.html` 29,436 字节未改，head 三处 OG 短链需后台登录（第 126 轮）。
 5. `gallery.html` 35,338 字节，缺 `onemore` 与 `now` 两颗 nav（第 126 轮）。
-6. `docs/shortlink-inventory.md` 页内 `now.html` 一行仍记 21,092 与合计 322,546，实为 21,197 与 322,651。
-7. 私有仓 `cad2bim-final` 缺 description（第 182 轮）。
-8. 经验文件 `github-large-file-repush-clone-verify.md` 未追加 R194–R248 批次坑，含这一轮的 `%%`。
+6. 私有仓 `cad2bim-final` 缺 description（第 182 轮）。
+7. 经验文件 `github-large-file-repush-clone-verify.md` 未追加 R194–R248 批次坑，含这一轮的 `%%`。
 
 ## 本轮 commit
 
@@ -45,6 +46,7 @@
 | `b9b17ae` | `docs/rounds/index-tail.md` | 38,927 → 39,752 | 补第 243、244 两行，页首推到 Round 244 |
 | `5b95e19` | `now.html` | 21,196 → 21,198 | 台账句推到 `round-247.md`，四轮换底 243–246 |
 | `7d2c554` | `now.html` | 21,198 → 21,197 | 订正 CSS 一处量纲 `100%%` → `100%` |
+| `0c0e340` | `docs/shortlink-inventory.md` | 5,416 → 5,657 | `now.html` 行改 21,197，合计改 322,651，记一条回核 |
 
 ## 本轮生图
 
