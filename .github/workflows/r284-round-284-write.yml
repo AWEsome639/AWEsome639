@@ -1,0 +1,49 @@
+name: r284-round-284-write
+on:
+  push:
+    paths:
+      - '.github/workflows/r284-round-284-write.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import ast, hashlib
+          src = open('.github/workflows/r284-round-284.yml', encoding='utf-8').read()
+          lines = src.split('\n')
+          start = None
+          for k, l in enumerate(lines):
+              if l.strip() == "python3 - <<'PY'":
+                  start = k + 1
+                  break
+          assert start is not None
+          body = []
+          for l in lines[start:]:
+              if l.strip() == 'PY':
+                  break
+              body.append(l[10:] if len(l) >= 10 else l)
+          code = '\n'.join(body)
+          tree = ast.parse(code)
+          doc = None
+          for node in tree.body:
+              if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'DOC':
+                  doc = node.value.value
+          assert doc and doc.startswith('# Round 284')
+          open('docs/rounds/round-284.md', 'w', encoding='utf-8').write(doc)
+          b = open('docs/rounds/round-284.md', 'rb').read()
+          assert len(b) == 5048, len(b)
+          assert hashlib.sha1(b).hexdigest() == '6661de0d24ecf15cf4d4cd1aaf0d83128508b174', hashlib.sha1(b).hexdigest()
+          print('gates ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-284.md
+          git commit -m 'add round-284 record'
+          git push origin main
