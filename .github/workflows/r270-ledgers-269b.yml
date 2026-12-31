@@ -1,0 +1,110 @@
+name: r270-ledgers-269b
+on:
+  push:
+    paths:
+      - .github/workflows/r270-ledgers-269b.yml
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch ledgers
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          def bs(b):
+              return hashlib.sha1(b'blob ' + str(len(b)).encode() + bytes([0]) + b).hexdigest()
+
+          DATA = r'''
+##FILE docs/reading-map.md
+##SIZE 48152
+##SHA1 9f44eeed5b771dd7039e20e907175979847d8d63
+##PAIRS
+当轮（Round 268）<<Round 268<<Round 269
+| 首页 |<<19,934<<20,219
+| 首页 |<<`a7fa5b9`<<`bfb09ba`
+| Map |<<63,413<<66,573
+| Map |<<`407c7a5`<<`0fb02b3`
+| Now |<<21,545<<21,609
+| Now |<<`a7fa5b9`<<`bfb09ba`
+| 主台账 |<<41,119<<42,883
+| 主索引 |<<90,657<<91,085
+| 主索引 |<<第 267 行<<第 268 行
+| 补记 |<<56,029<<57,041
+| 补记 |<<一百一十八条<<一百一十九条
+| 补记 |<<153–267<<153–268
+| 落点顺序 |<<第 254 行<<第 268 行
+##APPEND
+Round 269 没收三页两行，专攻一张挂账的表：`map.html` 第六节轮次表停在 254 已十几轮，这一轮一次补到 268（63,413 → 66,573，`0fb02b3`），十四行的「落在哪」逐条从各轮自己的档案里取；补记页随后添第 268 行（56,029 → 57,041，`397f0c3`），主索引表体接上第 268 行、份数句推到 Round 269 / 二百三十四份（90,657 → 91,085，同笔），站点两页收平到 21,609 与 20,219（`bfb09ba`）；本页十六行里首页、Map、Now 三行与表内主索引、补记、落点顺序三格一并换值，主台账那一格也补到 42,883（R267 已写到这个数，一直没回填），表外那句短链清单跟到 11,446，十六页合计 346,059。
+##FILE docs/shortlink-inventory.md
+##SIZE 11933
+##SHA1 db79f73c7baf518f0c6e5e4a87b64b6d89d16f94
+##PAIRS
+时点：<<Round 268<<Round 269
+时点：<<342,550<<346,059
+| `now.html` | 21,545<<21,545<<21,609
+| `index.html` | 19,934<<19,934<<20,219
+##APPEND
+- Round 269 换数到 R269 截面：`map.html` 轮次表一次补 255–268 十四行、到 66,573（`0fb02b3`），补记页添第 268 行、到 57,041（`397f0c3`），主索引表体接上第 268 行、份数句推到 Round 269 / 二百三十四份、到 91,085（同笔），站点 `now.html` 与 `index.html` 随到 21,609 与 20,219（`bfb09ba`）；十四行表行与两页添的文字都没有新短链，处数 267、唯一值 232 与 171 三列照旧，合计换到 346,059。
+##FILE docs/site-nav-audit.md
+##SIZE 9392
+##SHA1 1b43ce29ff7e87f8223eaaf1665fa3111bac2731
+##PAIRS
+| `index.html` |<<19,934<<20,219
+| `map.html` |<<63,413<<66,573
+| `now.html` |<<21,545<<21,609
+R268 复算 342,550<<R268 复算 342,550。<<R268 复算 342,550，R269 复算 346,059。
+##APPEND
+- R269（2027-01-01）：`map.html` 轮次表一次补 255–268 十四行、到 66,573（`0fb02b3`），补记页添第 268 行、到 57,041（`397f0c3`），主索引表体接上第 268 行、份数句推到 Round 269 / 二百三十四份、到 91,085（同笔），站点 `now.html` 与 `index.html` 随到 21,609 与 20,219（`bfb09ba`）；本表首页、Map、Now 三行的字节跟着换，nav 条数与缺口保持零，十六页合计 346,059。
+'''
+
+          META = []
+          for line in DATA.split('\n'):
+              if line.startswith('##FILE '):
+                  META.append({'path': line[7:].strip(), 'pairs': [], 'append': [], 'mode': ''})
+              elif line.startswith('##SIZE '):
+                  META[-1]['size'] = int(line[7:])
+              elif line.startswith('##SHA1 '):
+                  META[-1]['sha1'] = line[7:].strip()
+              elif line.startswith('##PAIRS'):
+                  META[-1]['mode'] = 'p'
+              elif line.startswith('##APPEND'):
+                  META[-1]['mode'] = 'a'
+              elif line.strip() and META[-1]['mode'] == 'p':
+                  n, o, v = line.split('<<')
+                  META[-1]['pairs'].append((n, o, v))
+              elif line.strip() and META[-1]['mode'] == 'a':
+                  META[-1]['append'].append(line)
+
+          for m in META:
+              path = m['path']
+              s = open(path, encoding='utf-8').read()
+              lines = s.split('\n')
+              for n, o, v in m['pairs']:
+                  idx = [i for i, l in enumerate(lines) if n in l]
+                  assert len(idx) == 1, (path, n, len(idx))
+                  i = idx[0]
+                  assert lines[i].count(o) == 1, (path, o, lines[i].count(o))
+                  lines[i] = lines[i].replace(o, v)
+              s = '\n'.join(lines)
+              a = '\n'.join(m['append'])
+              if a:
+                  if not s.endswith('\n'):
+                      s += '\n'
+                  s += a + '\n'
+              b = s.encode('utf-8')
+              open(path, 'wb').write(b)
+              assert len(b) == m['size'], (path, len(b), m['size'])
+              assert bs(b) == m['sha1'], (path, bs(b), m['sha1'])
+              print(path, len(b), bs(b))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: follow R269 numbers in three ledgers'
+          git push
