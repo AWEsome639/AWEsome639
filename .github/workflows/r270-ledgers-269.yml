@@ -1,0 +1,55 @@
+name: r270-ledgers-269
+on:
+  push:
+    paths:
+      - .github/workflows/r270-ledgers-269.yml
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch ledgers
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json
+
+          def d(x):
+              return base64.b64decode(x).decode('utf-8')
+
+          def bs(b):
+              return hashlib.sha1(b'blob ' + str(len(b)).encode() + bytes([0]) + b).hexdigest()
+
+          META = json.loads(d('PLACEHOLDER'))
+
+          for m in META:
+              path = m['path']
+              s = open(path, encoding='utf-8').read()
+              lines = s.split('\n')
+              for ndl, old, new in m['pairs']:
+                  n, o, v = d(ndl), d(old), d(new)
+                  idx = [i for i, l in enumerate(lines) if n in l]
+                  assert len(idx) == 1, (path, n, len(idx))
+                  i = idx[0]
+                  assert lines[i].count(o) == 1, (path, o, lines[i].count(o))
+                  lines[i] = lines[i].replace(o, v)
+              s = '\n'.join(lines)
+              a = d(m['append'])
+              if a:
+                  if not s.endswith('\n'):
+                      s += '\n'
+                  s += a + '\n'
+              b = s.encode('utf-8')
+              open(path, 'wb').write(b)
+              assert len(b) == m['size'], (path, len(b), m['size'])
+              assert bs(b) == m['sha1'], (path, bs(b), m['sha1'])
+              print(path, len(b), bs(b))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: follow R269 numbers in three ledgers'
+          git push
