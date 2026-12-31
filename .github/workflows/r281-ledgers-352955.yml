@@ -1,0 +1,115 @@
+name: r281 ledgers 352955
+on:
+  push:
+    paths:
+      - '.github/workflows/r281-ledgers-352955.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: edit
+        run: |
+          python3 - <<'PY'
+          # -*- coding: utf-8 -*-
+          import hashlib
+
+          D = 'docs/'
+          NEW_SITE = '490cd50'
+          TOTAL = '352,955'
+
+
+          def rd(p):
+              return open(D + p, encoding='utf-8').read()
+
+
+          def wr(p, s):
+              open(D + p, 'w', encoding='utf-8').write(s)
+
+
+          def rep(s, a, b, n=1):
+              assert s.count(a) == n, (a[:50], s.count(a), n)
+              return s.replace(a, b)
+
+
+          # ================= shortlink-inventory.md =================
+          s = rd('shortlink-inventory.md')
+          s = rep(s, '时点：Round 280（2027-01-01）。', '时点：Round 281（2027-01-01）。')
+          s = rep(s, '；页面合计 352,270 字节。', '；页面合计 352,955 字节。')
+          s = rep(s, '| `map.html` | 70,666 | 24 | 22 |', '| `map.html` | 71,063 | 24 | 22 |')
+          s = rep(s, '| `now.html` | 21,458 | 26 | 24 |', '| `now.html` | 21,498 | 26 | 24 |')
+          s = rep(s, '| `index.html` | 22,488 | 19 | 18 |', '| `index.html` | 22,736 | 19 | 18 |')
+          last = [l for l in s.split('\n') if l.startswith('- Round 280 换数到 R280 截面：')]
+          assert len(last) == 1
+          bullet = ('- Round 281 换数到 R281 截面：`map.html` 补第 280 行、表后句改到第 280 行并注明这一行是 R281 补的、到 71,063；'
+                    '`now.html` 的四张卡从 276–279 换到 277–280、到 21,498（比被挤掉的 276 那张长 40 字节，那张带两处 sha）；'
+                    '`index.html` 的 `Latest` 改「最近二十八轮」、份数到 245、到 22,736（三页同笔 `%s`）；'
+                    '索引两页接上第 279 行、到 67,133 与 95,976（`a1f40b7`），主索引份数句推到 Round 280 / 二百四十五份。'
+                    '十六页合计 352,270 → 352,955。') % NEW_SITE
+          s = s.replace(last[0], last[0] + '\n\n' + bullet, 1)
+          assert s.count(TOTAL) == 2
+          wr('shortlink-inventory.md', s)
+          SL = len(open(D + 'shortlink-inventory.md', 'rb').read())
+          print('shortlink', SL, hashlib.sha1(open(D + 'shortlink-inventory.md', 'rb').read()).hexdigest())
+
+          # ================= reading-map.md =================
+          r = rd('reading-map.md')
+          r = rep(r, '2027-01-01 当轮（Round 280）的 `wc -c` 实测值', '2027-01-01 当轮（Round 281）的 `wc -c` 实测值')
+          r = rep(r, '| 首页 | `index.html` | 22,488 | `9576275` |', '| 首页 | `index.html` | 22,736 | `%s` |' % NEW_SITE)
+          r = rep(r, '| Map | `map.html` | 70,666 | `9576275` |', '| Map | `map.html` | 71,063 | `%s` |' % NEW_SITE)
+          r = rep(r, '| Now | `now.html` | 21,458 | `9576275` |', '| Now | `now.html` | 21,498 | `%s` |' % NEW_SITE)
+          r = rep(r, '| 95,572 字节 | 一轮一行，表体止于第 279 行 |', '| 95,976 字节 | 一轮一行，表体止于第 280 行 |')
+          r = rep(r, '| 66,326 字节，表行一百三十条（含表头两行，数据 153–279，另有一行是第 225 行的归属订正） |',
+                  '| 67,133 字节，表行一百三十一条（含表头两行，数据 153–280，另有一行是第 225 行的归属订正） |')
+          r = rep(r, '第六节 | 表体止于第 279 行 |', '第六节 | 表体止于第 280 行 |')
+          r = rep(r, '`docs/shortlink-inventory.md`（17,426 字节）', '`docs/shortlink-inventory.md`（%s 字节）' % format(SL, ','))
+          para = ('Round 281 将「先表、再页、后台账」再走一遍，三处的数都换到 R280 落地后的那个截面。'
+                  '索引两页接上第 279 行，补记页 66,326 → 67,133、主索引 95,572 → 95,976、份数句推到 Round 280 / 二百四十五份（`a1f40b7`）；'
+                  '自指的四个数照旧先在本机收敛成定值，再原样嵌进 workflow，CI 只做写、量、对三段闸。'
+                  '站点三页随后跟上——`map.html` 补第 280 行、表后句改到第 280 行并注明这一行是 R281 补的、到 71,063，'
+                  '`now.html` 四张卡从 276–279 换到 277–280、比上一版长 40 字节、到 21,498，'
+                  '`index.html` 的 `Latest` 改「最近二十八轮」、份数到 245、比上一版长 248 字节、到 22,736（三页同笔 `%s`）。'
+                  '三份描述型台账收在本笔，十六页合计 352,270 → 352,955（+397 +40 +248）。') % NEW_SITE
+          lines = r.split('\n')
+          k = [i for i, l in enumerate(lines) if l.startswith('Round 280 将「先表、再页、后台账」再走一遍')][0]
+          assert lines[k + 1] == '' and lines[k - 1] == ''
+          r = '\n'.join(lines[:k + 1] + ['', para] + lines[k + 1:])
+          wr('reading-map.md', r)
+          print('reading-map', len(open(D + 'reading-map.md', 'rb').read()),
+                hashlib.sha1(open(D + 'reading-map.md', 'rb').read()).hexdigest())
+
+          # ================= site-nav-audit.md =================
+          n = rd('site-nav-audit.md')
+          n = rep(n, '| `index.html` | 22,488 | 16 | — |', '| `index.html` | 22,736 | 16 | — |')
+          n = rep(n, '| `map.html` | 70,666 | 12 | — （R273 补 271、272 两行', '| `map.html` | 71,063 | 12 | — （R273 补 271、272 两行')
+          n = rep(n, 'R280 补第 279 行） |', 'R280 补第 279 行，R281 补第 280 行） |')
+          n = rep(n, '| `now.html` | 21,458 | 11 | — （首页写作 `./`） |', '| `now.html` | 21,498 | 11 | — （首页写作 `./`） |')
+          n = rep(n, 'R279 复算 351,377，R280 复算 352,270。', 'R279 复算 351,377，R280 复算 352,270，R281 复算 352,955。')
+          nl = n.split('\n')
+          m = [i for i, l in enumerate(nl) if l.startswith('- R280（2027-01-01）：')][0]
+          assert nl[m + 1] == ''
+          n = '\n'.join(nl[:m + 1] + ['', '- R281（2027-01-01）：`map.html` 轮次表接上第 280 行、到 71,063，`now.html` 的四张卡换到 277–280、到 21,498（比被挤掉的 276 那张长 40 字节），`index.html` 的 `Latest` 改「最近二十八轮」、到 22,736（三页同笔 `%s`）；索引两页接上第 279 行、到 67,133 与 95,976（`a1f40b7`）；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。' % NEW_SITE] + nl[m + 1:])
+          wr('site-nav-audit.md', n)
+          print('site-nav-audit', len(open(D + 'site-nav-audit.md', 'rb').read()),
+                hashlib.sha1(open(D + 'site-nav-audit.md', 'rb').read()).hexdigest())
+          GATE = {
+              'shortlink-inventory.md': (17983, '162c1ab158099f8ae799ee6525ab5c8134fe119e'),
+              'reading-map.md': (56941, '2a4b47e71d369908ec07a8c4e66cf15cecf384ab'),
+              'site-nav-audit.md': (14609, '36863506d25a06a263d49f32d8b6f5b842a9e36e'),
+          }
+
+          for p, (sz, h) in GATE.items():
+              b = open(D + p, 'rb').read()
+              assert len(b) == sz, (p, len(b), sz)
+              assert hashlib.sha1(b).hexdigest() == h, (p, hashlib.sha1(b).hexdigest(), h)
+          print('ledgers ok', sum(v[0] for v in GATE.values()))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/shortlink-inventory.md docs/reading-map.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: ledgers to 352955'
+          git push
