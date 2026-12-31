@@ -1,0 +1,97 @@
+name: r285-ledgers-355904
+on:
+  push:
+    paths:
+      - '.github/workflows/r285-ledgers-355904.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8').write(s)
+          def rep(s, a, b, n=1):
+              c = s.count(a)
+              assert c == n, (c, n, a[:40])
+              return s.replace(a, b)
+          def ins_after(s, head, new):
+              L = s.split('\n')
+              i = [k for k, l in enumerate(L) if l.startswith(head)]
+              assert len(i) == 1, (head, i)
+              L[i[0] + 1:i[0] + 1] = ['', new]
+              return '\n'.join(L)
+
+          BUL = """- Round 285 换数到 R285 截面：`map.html` 补第 284 行、表后句改到第 284 行并注明这一行是 R285 补的、到 72,803；`now.html` 的四张卡从 280–283 换到 281–284、到 21,613（比挤掉的 280 那张长 75 字节，那张也带四处 sha，差在文字）；`index.html` 的 `Latest` 份数到 249、末段补 R284 一笔、到 23,830（三页同笔 `38d9de1`）；索引两页接上第 284 行、到 71,215 与 97,779（`c49d431`），主索引份数句推到 Round 284 / 二百四十九份，并在补记页的订正条里补记第 283 行的落库号 `943081a`。十六页合计 355,020 → 355,904（+531 +75 +278），另将核对单补三段实证、到 19,655。"""
+          RM = """Round 285 将「先表、再页、后台账」再走第七遍，三处的数都换到 R284 落地后的那个截面。索引两页接上第 284 行，补记页 70,109 → 71,215、主索引 97,375 → 97,779、份数句推到 Round 284 / 二百四十九份（`c49d431`）；这一轮另一件事是把上一轮留的空补齐——补记页第 283 行的落库号在订正条里写成 `943081a`，原字一格不动。站点三页跟着走：map 补第 284 行、Now 四卡换 281–284、首页份数到 249，三页到 72,803 / 21,613 / 23,830（`38d9de1`）；三份描述型台账收口到十六页合计 355,904，核对单另补三段实证到 19,655。"""
+          NA = """- R285（2027-01-01）：`map.html` 轮次表接上第 284 行、到 72,803，`now.html` 的四张卡换到 281–284、到 21,613（比被挤掉的 280 那张长 75 字节），`index.html` 的 `Latest` 份数到 249、末段补 R284 一笔、到 23,830（三页同笔 `38d9de1`）；索引两页接上第 284 行、到 71,215 与 97,779（`c49d431`），补记页订正条里补记第 283 行的落库号；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。"""
+          CA = """Round 284 实证一处，第一次是「尺寸闸放行、sha 闸拦下」：建档 `round-284.md` 本机 5,048 字节，推送后 CI 的 `assert len(b) == 5048` 过了、`assert hashlib.sha1(b).hexdigest() == 922074…` 抛错，`docs/rounds/` 停在 248 份。缘由是誊写时顺手将两句里的「把」写成「将」——两字同为三字节，长度一个不多一个不少，只有 sha1 换了。这道双闸的价值正在这里：只押尺寸的稿子会静默落库一份与自己预设不同的文本。"""
+          CB = """同一轮还会了另一手：落库失败别重誊。补刀那支 1,708 字节的短 workflow 从「已经推上去的那份 yml」里取正文——按行找到 `python3 - <<'PY'`、逐行剥十格直到 `PY`、`ast.parse` 之后取 `Assign` 里 `targets[0].id == 'DOC'` 的 `value.value`——再按 5,048 与 `6661de0d…` 双闸写文件。一次通过，`404f0ff` 落库，远端正文与 yml 里的 `DOC` 逐字节相同。二次誊写零次，新错零个。"""
+          CC = """Round 284 还将「索引表最新一行的落库号写不出来」定成了规矩：那一行的改动正由这一笔提交落库，自指 sha 在写下时不存在，硬抄上一笔正是 R279 起五处同位置漂移的根——补记页、主索引、短链总账、阅读地图、导航审计各错一轮，而字节闸与 sha 闸都不报警。现在的写法是留空、写「落库号见下条订正」，下一轮在表后的订正条里补上真号，并用 `git ls-tree -l` 摊出真值链。这类错只有将链摊开对一遍才看得见。"""
+
+          p = 'docs/shortlink-inventory.md'
+          s = rd(p)
+          s = rep(s, '时点：Round 284（2027-01-01）。', '时点：Round 285（2027-01-01）。')
+          s = rep(s, '页面合计 355,020 字节。', '页面合计 355,904 字节。')
+          s = rep(s, '| `map.html` | 72,272 | 24 | 22 |', '| `map.html` | 72,803 | 24 | 22 |')
+          s = rep(s, '| `now.html` | 21,538 | 26 | 24 |', '| `now.html` | 21,613 | 26 | 24 |')
+          s = rep(s, '| `index.html` | 23,552 | 19 | 18 |', '| `index.html` | 23,830 | 19 | 18 |')
+          s = ins_after(s, '- Round 284 换数到 R284 截面', BUL)
+          wr(p, s)
+
+          p = 'docs/reading-map.md'
+          r = rd(p)
+          r = rep(r, '当轮（Round 284）的', '当轮（Round 285）的')
+          r = rep(r, '| 首页 | `index.html` | 23,552 | `c56c2ea` |', '| 首页 | `index.html` | 23,830 | `38d9de1` |')
+          r = rep(r, '| Map | `map.html` | 72,272 | `c56c2ea` |', '| Map | `map.html` | 72,803 | `38d9de1` |')
+          r = rep(r, '| Now | `now.html` | 21,538 | `c56c2ea` |', '| Now | `now.html` | 21,613 | `38d9de1` |')
+          r = rep(r, '| 97,375 字节 | 一轮一行，表体止于第 283 行 |', '| 97,779 字节 | 一轮一行，表体止于第 284 行 |')
+          r = rep(r, '| 70,109 字节，表行一百三十四条（含表头两行，数据 153–283，',
+                  '| 71,215 字节，表行一百三十五条（含表头两行，数据 153–284，')
+          r = rep(r, '| 表体止于第 282 行 |', '| 表体止于第 284 行 |')
+          r = rep(r, '`docs/publish-checks.md`（18,109 字节）', '`docs/publish-checks.md`（19,655 字节）')
+          r = rep(r, '`docs/shortlink-inventory.md`（20,044 字节）', '`docs/shortlink-inventory.md`（20,747 字节）')
+          r = ins_after(r, 'Round 284 将「先表、再页、后台账」再走第六遍', RM)
+          wr(p, r)
+
+          p = 'docs/site-nav-audit.md'
+          a = rd(p)
+          a = rep(a, '| `index.html` | 23,552 | 16 | — |', '| `index.html` | 23,830 | 16 | — |')
+          a = rep(a, '| `map.html` | 72,272 | 12 | — （R273 补 271、272 两行，',
+                  '| `map.html` | 72,803 | 12 | — （R273 补 271、272 两行，')
+          a = rep(a, 'R284 补第 283 行） |', 'R284 补第 283 行，R285 补第 284 行） |')
+          a = rep(a, '| `now.html` | 21,538 | 11 | — （首页写作 `./`） |', '| `now.html` | 21,613 | 11 | — （首页写作 `./`） |')
+          a = rep(a, 'R284 复算 355,020。', 'R284 复算 355,020，R285 复算 355,904。')
+          a = ins_after(a, '- R284（2027-01-01）：', NA)
+          wr(p, a)
+
+          p = 'docs/publish-checks.md'
+          c = rd(p)
+          L = c.split('\n')
+          i = [k for k, l in enumerate(L) if l.startswith('Round 279 碰到一处新的自指')]
+          assert len(i) == 1, i
+          L[i[0] + 1:i[0] + 1] = ['', CA, '', CB, '', CC]
+          c = '\n'.join(L)
+          wr(p, c)
+
+          for f, sz, sh in [('docs/shortlink-inventory.md', 20747, '4ae38c1a30c5bb2fdab347446a7e2603b3d2f244'), ('docs/reading-map.md', 60463, 'b9c0ce6d43a77070d9406ebc905fbca13168cf07'),
+                            ('docs/site-nav-audit.md', 16718, '3ff48d39da56e89103c5bc10f420f3522d811893'), ('docs/publish-checks.md', 19655, '19a483201d622d0670e0ba04972f3abe1eebc241')]:
+              bb = open(f, 'rb').read()
+              assert len(bb) == sz, (f, len(bb))
+              assert hashlib.sha1(bb).hexdigest() == sh, (f, hashlib.sha1(bb).hexdigest())
+          print('gates ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/shortlink-inventory.md docs/reading-map.md docs/site-nav-audit.md docs/publish-checks.md
+          git commit -m 'ledgers to 355904'
+          git push origin main
