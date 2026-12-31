@@ -1,7 +1,7 @@
 
 # 分轮索引 · 补记（Round 153 起）
 
-主索引在 [`README.md`](README.md)，表体停在第 152 行。153 起的逐轮一行先记在这里，原意是等主索引下一次整篇重推时按顺序并入。到 Round 237 为止，这一步还没有发生：主索引三万八千字节，整篇一次内联超出单轮预算，此后八十多轮都没推成。所以这一页不是暂存，它是 153 起的主读入口；确实并入之后，再在标题下注一句「已并入第 N 行」。
+主索引在 [`README.md`](README.md)，表体停在第 152 行。153 起的逐轮一行先记在这里，原意是等主索引下一次整篇重推时按顺序并入。到 Round 242 为止，这一步还没有发生：主索引三万八千字节，整篇一次内联超出单轮预算，此后八十多轮都没推成。所以这一页不是暂存，它是 153 起的主读入口；确实并入之后，再在标题下注一句「已并入第 N 行」。
 
 为什么分开：主索引已到三万八千字节，正文到 153 行之后还挂着十几张图注，整篇一次内联输出超过单轮预算，历史上这种体量的推送出过残页。与其让读者等一个推不动的表，不如先将能查的部分落下来。
 
@@ -93,6 +93,11 @@
 | 235 | `index.html`、`docs/publish-checks.md`、`docs/rounds/round-235.md` | 前者首次整篇内联零偏差，反证偏差来自手上只有旧稿；中者追一条实证；后者建档并补号 | index 19,179 → 19,213 · `75e76f8`；publish-checks → 3,922 · `80f90a8`；round-235 新建 · `4997196`（补号 `4c46efc`） |
 | 236 | `docs/reading-map.md`、`docs/glossary.md`、`index.html`、`docs/rounds/round-236.md` | 前者对照表一次追平七轮；中者补「首行空行」「占位串」「短号 sha」三条；再次者 `Latest` 跟到当期；末者建档，扫出一个字面问号后改住 | reading-map 34,967 → 37,085 · `a4c532b`；glossary 6,391 → 7,056 · `4804ae3`；index 19,213 → 19,250 · `7b97b31`；round-236 新建 · `28ead41` |
 | 237 | `now.html`、`index.html`、`docs/publish-checks.md`、`docs/rounds/round-237.md` | 前者两处（最近四轮换底 232–235、台账句推到 `round-236.md` 与二百零一份）；次者 `Latest` 整段重写、短了 154 字节；再次者两条实证；末者建档，唯一偏差是推送前自查改住的六格缩进 | now 21,210 → 21,242 · `b3a9885`；index 19,250 → 19,096 · `00afb30`；publish-checks 3,922 → 4,481 · `8713214`；round-237 新建 · `2d88d54` |
+| 238 | `docs/glossary.md`、`docs/publish-checks.md`、`docs/rounds/round-238.md` | 前者补「块起点」「现版全文」「写短」三词，后两条正是 R237 六格缩进与「手上只有旧稿」两次偏差的总结；次者添两条实证（等长换字 `size` 看不出、本地稿要跟线上版对齐）；末者建档 | glossary 7,056 → 7,981 · `0f5fe77`；publish-checks 4,481 → 5,227 · `e16a20f`；round-238 新建 · `870fbf8` |
+| 239 | `now.html`、`docs/rounds/round-239.md` | 前者两处（最近四轮换底 235–238、台账句推到 `round-238.md` 与二百零三份，行数半句仍写补记页线上截面）；末者建档 | now 21,242 → 21,103 · `ae24cff`；round-239 新建 · `ffa5c69` |
+| 240 | `docs/rounds/index-tail.md`、`docs/publish-checks.md`、`docs/rounds/round-240.md` | 前者补第 231–237 七行、页首推到 Round 237，整篇独占一笔；次者添一条实证并立「大内联独占一轮」，首推「栽」落成形近字、另开订正；末者建档 | index-tail 34,125 → 36,867 · `bf35993`；publish-checks 5,227 → 5,893 · `7a26d34`／`ad0eb7c`；round-240 新建 · `d810e1a` |
+| 241 | `docs/shortlink-inventory.md`、`docs/publish-checks.md`、`docs/rounds/round-241.md` | 前者新建，将全站十六页短链处数与唯一值逐页数出一份底数，首推 `index.html` 那枚处数写成 3、另开订正；次者添一条实证，首推误落一处裸下划线、另开订正；末者建档 | shortlink-inventory 新建 4,213 → 4,499 · `86c7ded`／`5402fc3`；publish-checks 5,893 → 6,600 · `c8a5836`／`1c443e9`；round-241 新建 · `76f31bb` |
+| 242 | `now.html`、`docs/publish-checks.md`、`docs/rounds/round-242.md` | 前者三处（台账句推到 `round-241.md`、二百零六份与八十八行、四轮换底 238–241、正文补短链总账一句）；次者添一条实证（短链计数相等不证每串未错位）；末者建档 | now 21,103 → 21,092 · `4b220c9`；publish-checks 6,600 → 7,334 · `38f58ef`；round-242 新建 · `f90ecea` |
 
 ## 维护口径
 
