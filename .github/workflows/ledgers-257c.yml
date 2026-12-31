@@ -1,0 +1,37 @@
+name: ledgers-257c
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-257c.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          p = 'docs/rounds/index-tail.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 45045
+          row = '| 255 | `docs/shortlink-inventory.md`、`docs/reading-map.md`、`docs/rounds/index-tail.md`、`docs/rounds/round-257.md` | 前者时点句推到 Round 257 并添一条回核；次者时点句、主索引格、补记格与表外两页一并换数，末尾续一段；再次者补第 255 行；末者建档 | shortlink 6,964 → 7,340 · 同上；reading-map 41,195 → 41,905 · 同上；index-tail 45,045 → 45,508 · 同上；round-257 新建 · 建档另笔 |'
+          anchor = '\n\n## 维护口径'
+          assert s.count(anchor) == 1
+          s = s.replace(anchor, '\n' + row + anchor)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(io.open(p, encoding='utf-8').read().encode()) == 45508
+          got = subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip()
+          assert got == 'd36c3c6dbf115d9873497456dd27113d88e5ce96', got
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): 补记页补第 255 行"
+          git push
