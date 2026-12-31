@@ -1,0 +1,50 @@
+name: r275-index-274
+on:
+  push:
+    paths:
+      - .github/workflows/r275-index-274.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          NL=chr(10)
+          def dump(name, s):
+              b=s.encode(); print(name, len(b), hashlib.sha1(b).hexdigest()); return len(b), hashlib.sha1(b).hexdigest()
+
+          p='docs/rounds/index-tail.md'; s=open(p).read()
+          assert len(s.encode())==60895, len(s.encode())
+          L=s.split('\n')
+          idx=[i for i,l in enumerate(L) if l.startswith('| 273 |')]
+          assert len(idx)==1, idx
+          row='| 274 | `docs/rounds/index-tail.md`、`docs/rounds/README.md`、站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-275.md` | 索引两页接上 272 与 273 两行（补记页表行一百二十四 → 一百二十五、主索引份数句到二百三十八份）；站点三页跟着走：map 补第 273 行、表后句改到第 273 行，Now 四卡整块换 270–273、台账句到 `round-273.md`；随后三份描述型台账收口到 347,929；末者建档 | index-tail 59,317 → 60,895、主索引 92,228 → 92,927 · `5792379`；map 67,732 → 68,052、now 21,375 → 21,299、index 20,708 → 20,920 · `01e51e0`；三份台账 · `f84ca5b`；round-274 新建 4,797 · `6e8e13e` |'
+          L[idx[0]+1:idx[0]+1]=[row]
+          s=NL.join(L)
+          open(p,'w').write(s)
+          assert dump('tail',s)==(61682,'7f0ad8c2c6a50596c30d3316af264b3407c20e6d'), dump('tail',s)
+
+          p='docs/rounds/README.md'; s=open(p).read()
+          assert len(s.encode())==92927, len(s.encode())
+          assert s.count('Round 36 到 Round 273，共二百三十八份')==1
+          s=s.replace('Round 36 到 Round 273，共二百三十八份','Round 36 到 Round 274，共二百三十九份')
+          L=s.split('\n')
+          idx=[i for i,l in enumerate(L) if l.startswith('| 273 |')]
+          assert len(idx)==1, idx
+          row='| 274 | 2027-01-01 | [round-274.md](round-274.md) | 索引两页接上 272 与 273 两行：补记页 59,317 → 60,895、主索引 92,228 → 92,927、份数句到二百三十八份（`5792379`）；站点三页推前，map 67,732 → 68,052、Now 21,375 → 21,299、首页 20,708 → 20,920（`01e51e0`）；三份台账收口到 347,929（`f84ca5b`）；建档后修一处手误（`53c8d62`） |'
+          L[idx[0]+1:idx[0]+1]=[row]
+          s=NL.join(L)
+          open(p,'w').write(s)
+          assert dump('README',s)==(93327,'4fe7c7a6ad36e27b7b5f1c8139940d5f76ff8065'), dump('README',s)
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: index rows to 274, count sentence to 239"
+          git push
