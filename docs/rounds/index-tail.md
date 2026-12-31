@@ -112,6 +112,7 @@
 | 252 | 站点 `map.html`、`docs/shortlink-inventory.md`、`docs/reading-map.md`、`docs/rounds/round-252.md` | 前者将第六节轮次表从第 147 行一次接到第 252 行（补一百零五行），表后句改实情；次者三处换数（时点句、`map.html` 行、合计）；再次者五处换数并续一段；末者建档 | map 45,807 → 62,903 · `2036339`；shortlink-inventory 6,141 → 6,416 · `7ce6a14`；reading-map 39,221 → 39,689 · 同上；round-252 新建 4,190 · `9819bab` |
 | 253 | 站点 `now.html`、`index.html`、`docs/rounds/index-tail.md`、`docs/rounds/README.md`、`docs/rounds/round-253.md` | 前两者同一支 workflow 落地：Now 台账句推到 `round-252.md`、二百一十七份、一百零一行，四轮换底 249–252，首页 `Latest` 整段重写并指到 `round-252`；再次者补第 251、252 两行；再次者份数句推到 Round 252、二百一十七份；末者建档 | now 21,160 → 20,941 · `3af2dd8`；index 18,567 → 18,582 · 同上；index-tail 42,920 → 43,918 · `78a8fe9`；README 83,028 → 83,067 · 同上；round-253 新建 4,358 · `693cdb27` |
 | 254 | 站点 `writing.html`、`gallery.html`、`colophon.html`、`docs/site-nav-audit.md` | 前两者补 nav 六颗（写作页九条 → 十二条、图库页九条 → 十一条），均走一次性 workflow 只改那六行；再次者 §06 缺口表与两段说明改实情；再次者整表按实测重写，缺口一栏全为破折号 | writing 29,436 → 29,554 · `e0cb6d0`；gallery 35,338 → 35,409 · 同上；colophon 16,041 → 16,430 · 同上；site-nav-audit 3,736 → 4,899 · `2125b6e` |
+| 255 | `docs/shortlink-inventory.md`、`docs/reading-map.md`、`docs/rounds/index-tail.md`、`docs/rounds/round-257.md` | 前者时点句推到 Round 257 并添一条回核；次者时点句、主索引格、补记格与表外两页一并换数，末尾续一段；再次者补第 255 行；末者建档 | shortlink 6,964 → 7,340 · 同上；reading-map 41,195 → 41,905 · 同上；index-tail 45,045 → 45,508 · 同上；round-257 新建 · 建档另笔 |
 
 ## 维护口径
 
