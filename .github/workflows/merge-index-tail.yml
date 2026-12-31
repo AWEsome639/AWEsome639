@@ -1,0 +1,111 @@
+name: merge-index-tail
+
+on:
+  push:
+    paths:
+      - .github/workflows/merge-index-tail.yml
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Merge tail into main index
+        run: |
+          python3 - <<'PY'
+          import subprocess
+
+          NL = chr(10)
+
+
+          def rows_of(text):
+              out = {}
+              for line in text.split(NL):
+                  if not line.startswith('| '):
+                      continue
+                  parts = line.split(' | ')
+                  k = parts[0][2:]
+                  if k.isdigit():
+                      out[int(k)] = line
+              return out
+
+
+          tail_p = 'docs/rounds/index-tail.md'
+          readme_p = 'docs/rounds/README.md'
+
+          tail = open(tail_p, encoding='utf-8').read()
+
+          r249 = '| 249 | `docs/publish-checks.md`、`now.html`、`docs/shortlink-inventory.md`、`docs/rounds/round-249.md` | 前者判因表添「差 0」一行，将 R247、R248 两段也记下去（10,727 → 12,250）；次者台账句推到 `round-248.md`、二百一十三份、「九十五行，已排到第 244 行」，四轮换底 244–247（21,197 → 21,166）；再次短链清单全表回核（5,657 → 5,883）；末者建档，专写「补记页为什么按住没推」一节 | publish-checks 10,727 → 12,250 · `e50b85d`；now 21,197 → 21,166 · `7948498`；shortlink 5,657 → 5,883 · `18bceb5`；round-249 新建 · `2f8ed6b` |'
+
+          r250 = '| 250 | `docs/rounds/index-tail.md`、`now.html`、`docs/shortlink-inventory.md`、`docs/publish-checks.md`、`docs/rounds/round-250.md` | 前者改走一次性 workflow 由 CI 落库，补第 245–248 四行、页首推到 Round 248（39,752 → 41,289）；次者台账句推到 `round-249.md`、二百一十四份、「九十九行，已排到第 248 行」，四轮换底 245–248（21,166 → 21,160）；再次两份台账各改实情，核对单新开第七段将这条路写成四条规矩（5,883 → 6,141 与 12,250 → 13,475）；末者建档，首稿一处等长误字由 CI 订正 | index-tail 39,752 → 41,289 · `2f3f1ab`；now 21,166 → 21,160 · `fc90ce3`；shortlink 6,141 与 publish-checks 13,475 · `3be1101`；round-250 新建 · `dbd537b`（订正 `e4f2e98`） |'
+
+          anchor = NL + NL + '## 维护口径'
+          assert tail.count(anchor) == 1, 'anchor tail'
+          assert tail.count('| 248 |') == 1
+          tail = tail.replace(anchor, NL + r249 + NL + r250 + anchor, 1)
+
+          old4 = '到 Round 248 为止，这一步还没有发生：主索引三万八千字节，整篇一次内联超出单轮预算，此后八十多轮都没推成。'
+          new4 = '到 Round 250 为止，这一步已经发生：主索引的表体从第 152 行接到第 250 行，本页 153 起的九十八行按顺序并入，日期取自各份文件首次入仓那天。'
+          assert tail.count(old4) == 1, 'sent4'
+          tail = tail.replace(old4, new4)
+
+          title = '# 分轮索引 · 补记（Round 153 起）' + NL
+          assert tail.count(title) == 1, 'title'
+          tail = tail.replace(title, title + NL + '已并入第 250 行，本页此后只作反查与原始记录。' + NL, 1)
+
+          o5 = '主索引在 [`README.md`](README.md)，表体停在第 152 行。'
+          n5 = '主索引在 [`README.md`](README.md)，表体已满到第 250 行。'
+          assert tail.count(o5) == 1, 'sent5'
+          tail = tail.replace(o5, n5)
+
+          o6 = '主索引已到三万八千字节，正文到 153 行之后还挂着十几张图注'
+          n6 = '主索引到三万八千字节那一档时，正文到 153 行之后还挂着十几张图注'
+          assert tail.count(o6) == 1, 'sent6'
+          tail = tail.replace(o6, n6)
+
+          o7 = '本页的行数，就是主索引待并入的行数；并入完成后在这里写一句「已并入第 N 行」。'
+          n7 = '本页的行数，就是主索引待并入的行数。Round 251 已经并完，上方那句「已并入第 250 行」就是记号；此后新行仍旧记在这里，等下一次整篇重推再挪。'
+          assert tail.count(o7) == 1, 'sent7'
+          tail = tail.replace(o7, n7)
+
+          open(tail_p, 'w', encoding='utf-8').write(tail)
+
+          readme = open(readme_p, encoding='utf-8').read()
+          R = rows_of(readme)
+          T = rows_of(tail)
+          assert 152 in R and 153 in T and 250 in T
+
+          new_rows = []
+          for n in range(153, 251):
+              d = subprocess.run(['git', 'log', '--diff-filter=A', '--date=short',
+                                  '--format=%ad', '--', 'docs/rounds/round-%d.md' % n],
+                                 capture_output=True, text=True).stdout.strip().split(NL)[-1]
+              cells = [c.strip() for c in T[n].strip().strip('|').split('|')]
+              where, what, delta = cells[1], cells[2], cells[3]
+              new_rows.append('| %d | %s | [round-%d.md](round-%d.md) | %s %s %s |' % (n, d, n, n, where, what, delta))
+
+          old = R[152]
+          assert readme.count(old) == 1, 'row152'
+          readme = readme.replace(old, old + NL + NL.join(new_rows), 1)
+
+          oldc = 'Round 36 到 Round 152，共一百一十七份。'
+          newc = 'Round 36 到 Round 250，共二百一十五份，其中 153 起这九十八行在 Round 251 按顺序并入。'
+          assert readme.count(oldc) == 1, 'count sentence'
+          readme = readme.replace(oldc, newc)
+          open(readme_p, 'w', encoding='utf-8').write(readme)
+
+          for p in (tail_p, readme_p):
+              print(p, len(open(p, 'rb').read()))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs/rounds: 主索引并入 153-250 九十八行，补记页补齐 249 与 250 两行"
+          git push
