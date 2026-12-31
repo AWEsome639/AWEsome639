@@ -1,0 +1,39 @@
+name: r283-fix-round283
+on:
+  push:
+    paths:
+      - '.github/workflows/r283-fix-round283.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8').write(s)
+          s = rd('docs/rounds/round-283.md')
+          assert s.count('照拄') == 2, s.count('照拄')
+          s = s.replace('照拄', '照抄')
+          assert s.count('（字节对、sha 对）') == 1
+          s = s.replace('（字节对、sha 对）', '（字节对、sha 对、事实也对不上）')
+          wr('docs/rounds/round-283.md', s)
+          b = open('docs/rounds/round-283.md', 'rb').read()
+          assert len(b) == 5040, len(b)
+          assert hashlib.sha1(b).hexdigest() == 'a0e3a7bef21e6aa92a6d3886cfaae21a9cbe80f9'
+          print('gates ok')
+
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-283.md
+          git commit -m 'docs: fix round-283 typos'
+          git push origin main
