@@ -1,0 +1,75 @@
+name: r274-ledgers-347929
+on:
+  push:
+    paths:
+      - .github/workflows/r274-ledgers-347929.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p): return open(p).read()
+          def rep(s,a,b):
+              assert s.count(a)==1,(a[:30],s.count(a))
+              return s.replace(a,b)
+
+          # shortlink
+          s=rd('docs/shortlink-inventory.md')
+          s=rep(s,'时点：Round 273（2027-01-01）','时点：Round 274（2027-01-01）')
+          s=rep(s,'页面合计 347,473 字节','页面合计 347,929 字节')
+          s=rep(s,'| `map.html` | 67,732 | 24 | 22 |','| `map.html` | 68,052 | 24 | 22 |')
+          s=rep(s,'| `now.html` | 21,375 | 26 | 24 |','| `now.html` | 21,299 | 26 | 24 |')
+          s=rep(s,'| `index.html` | 20,708 | 19 | 18 |','| `index.html` | 20,920 | 19 | 18 |')
+          BL="- Round 273 换数到 R273 截面"
+          i=s.rindex(BL)
+          j=s.index('\n',i)
+          s=s[:j]+"\n\n- Round 274 换数到 R274 截面：`map.html` 补第 273 行、到 68,052，`now.html` 的四张卡从 269–272 换到 270–273、到 21,299（比被挤掉的 269 那张短 76 字节），`index.html` 的 `Latest` 改「最近二十一轮」、到 20,920（三页同笔 `01e51e0`）；索引两页接上 272 与 273 两行、到 60,895 与 92,927（`5792379`）；三页添的一行表行与一张轮次卡没有新短链，处数 267、唯一值 232 与 171 三列照旧，合计换到 347,929。"+s[j:]
+          open('docs/shortlink-inventory.md','w').write(s)
+          sl=len(s.encode())
+
+          # site-nav
+          s=rd('docs/site-nav-audit.md')
+          s=rep(s,'| `index.html` | 20,708 | 16 | — |','| `index.html` | 20,920 | 16 | — |')
+          s=rep(s,'| `map.html` | 67,732 | 12 | — （R273 补轮次表 271、272 两行） |','| `map.html` | 68,052 | 12 | — （R273 补 271、272 两行，R274 补第 273 行） |')
+          s=rep(s,'| `now.html` | 21,375 | 11 | — （首页写作 `./`） |','| `now.html` | 21,299 | 11 | — （首页写作 `./`） |')
+          s=rep(s,'R272 复算 346,847，R273 复算 347,473。','R272 复算 346,847，R273 复算 347,473，R274 复算 347,929。')
+          i=s.rindex('- R273（2027-01-01）')
+          j=s.index('\n',i)
+          s=s[:j]+"\n\n- R274（2027-01-01）：`map.html` 轮次表接上第 273 行、到 68,052，`now.html` 的四张卡换到 270–273、到 21,299，`index.html` 的 `Latest` 改「最近二十一轮」、到 20,920（三页同笔 `01e51e0`）；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，十六页合计 347,929。"+s[j:]
+          open('docs/site-nav-audit.md','w').write(s)
+          nv=len(s.encode())
+
+          # reading-map
+          s=rd('docs/reading-map.md')
+          s=rep(s,'（Round 273）的 `wc -c`','（Round 274）的 `wc -c`')
+          s=rep(s,'| 首页 | `index.html` | 20,708 | `1343c00` |','| 首页 | `index.html` | 20,920 | `01e51e0` |')
+          s=rep(s,'| Map | `map.html` | 67,732 | `1343c00` |','| Map | `map.html` | 68,052 | `01e51e0` |')
+          s=rep(s,'| Now | `now.html` | 21,375 | `1343c00` |','| Now | `now.html` | 21,299 | `01e51e0` |')
+          s=rep(s,'| 92,228 字节 | 一轮一行，表体止于第 271 行 |','| 92,927 字节 | 一轮一行，表体止于第 273 行 |')
+          s=rep(s,'59,317 字节，表行一百二十二条（含表头两行，数据 153–271','60,895 字节，表行一百二十四条（含表头两行，数据 153–273')
+          s=rep(s,'| 表体止于第 271 行 | 按页反查','| 表体止于第 273 行 | 按页反查')
+          s=rep(s,'`docs/shortlink-inventory.md`（13,426 字节）','`docs/shortlink-inventory.md`（%s 字节）' % format(sl,','))
+          i=s.rindex('Round 273 将站点两页往前推。')
+          j=s.index('\n',i)
+          para="\n\nRound 274 将索引两页与站点三页一起往前推。索引两页接上 272 与 273 两行，补记页 59,317 → 60,895、主索引 92,228 → 92,927、份数句推到 Round 273 / 二百三十八份（`5792379`）；站点三页随后跟上——`map.html` 补第 273 行、表后句改到第 273 行，`now.html` 四卡换到 270–273、台账句到二百三十八份，`index.html` 的 `Latest` 改「最近二十一轮」（三页同笔 `01e51e0`）。本页十六行里首页、Map、Now 三行与表内主索引、补记两行一并换值，十六页合计 347,929（= 347,473 + 320 − 76 + 212）。"
+          s=s[:j]+para+s[j:]
+          open('docs/reading-map.md','w').write(s)
+          rm=len(s.encode())
+
+          for p in ('docs/shortlink-inventory.md','docs/site-nav-audit.md','docs/reading-map.md'):
+              b=open(p,'rb').read(); print(p,len(b),hashlib.sha1(b).hexdigest())
+          assert (lambda b:(len(b),hashlib.sha1(b).hexdigest()))(open('docs/shortlink-inventory.md','rb').read())==(13928,'ca4dc7043f6083ac61f5c97d17b627d8cc38b71b')
+          assert (lambda b:(len(b),hashlib.sha1(b).hexdigest()))(open('docs/site-nav-audit.md','rb').read())==(11141,'ddc086e44cf25f835393e771d6e5473d966217b2')
+          assert (lambda b:(len(b),hashlib.sha1(b).hexdigest()))(open('docs/reading-map.md','rb').read())==(50290,'f89369ffc427d4d7e401332b6d7270761f84bed6')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/shortlink-inventory.md docs/site-nav-audit.md docs/reading-map.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: ledgers to 347929"
+          git push
