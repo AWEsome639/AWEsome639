@@ -1,0 +1,48 @@
+name: r274-index-rows-272-273
+on:
+  push:
+    paths:
+      - .github/workflows/r274-index-rows-272-273.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rewrite
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          T272 = '| 272 | `docs/rounds/index-tail.md`、`docs/rounds/README.md`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-272.md` | 前两者接上第 270 与 271 两行（补记页表行到一百二十二、主索引份数句推到 Round 271 / 二百三十六份；表体此前止于第 269 行、份数句已写到 270，是拆开留下的半截）；中三者同一截面换数到 R271：阅读地图首页与 Map 与 Now 三行、短链清单合计 346,847 与 §六 一条、导航审计对照表三行与 §四 合计句；末者建档 | index-tail 57,934 → 59,317、rounds/README 91,447 → 92,228 · `83c2794`；reading-map 48,152 → 48,927、shortlink 11,933 → 12,970、site-nav 9,392 → 10,337 · `aa29a60`；round-272 新建 3,705 · `3bce031` |'
+          T273 = '| 273 | 站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-273.md` | 站点三页推前：map 补 271 与 272 两行、表后句改到第 272 行并注明补行轮次；Now 四卡整块换 269–272、台账句到 `round-272.md` 与二百三十七份、一百二十二行、五万九千三百一十七字节；首页 `Latest` 改「最近二十轮」、份数 237；随后三份描述型台账收口，十六页合计 347,473；末者建档 | map 67,179 → 67,732、now 21,647 → 21,375、index 20,363 → 20,708 · `1343c00`；reading-map 48,927 → 49,675、shortlink 12,970 → 13,426、site-nav 10,337 → 10,772 · `c31bcdd`；round-273 新建 3,867 · `b312951` |'
+          R272 = '| 272 | 2027-01-01 | [round-272.md](round-272.md) | 补记页与主索引接上第 270 与 271 两行、份数句推到 Round 271 / 二百三十六份 57,934 → 59,317、91,447 → 92,228（`83c2794`）；三份描述型台账同笔换数到 R271 截面，十六页合计 346,847（`aa29a60`）；末者建档 3,705（`3bce031`） |'
+          R273 = '| 273 | 2027-01-01 | [round-273.md](round-273.md) | 站点三页推前两轮：map 补 271 与 272 两行 67,179 → 67,732、Now 四卡换 269–272 21,647 → 21,375、首页 `Latest` 改「最近二十轮」20,363 → 20,708（三页同笔 `1343c00`）；三份描述型台账收口到十六页合计 347,473（`c31bcdd`）；末者建档 3,867（`b312951`） |'
+
+          def apply(path, anchor, rows, old=None, new=None):
+              s = open(path).read()
+              if old:
+                  assert s.count(old) == 1
+                  s = s.replace(old, new)
+              L = s.split('\n')
+              idx = [i for i, l in enumerate(L) if l.startswith(anchor)]
+              assert len(idx) == 1, idx
+              for r in reversed(rows):
+                  L.insert(idx[0] + 1, r)
+              s = '\n'.join(L)
+              open(path, 'w').write(s)
+              b = s.encode()
+              h = hashlib.sha1(b).hexdigest()
+              print(path, len(b), h)
+              return len(b), h
+
+          assert apply('docs/rounds/index-tail.md', '| 271 |', [T272, T273]) == (60895, '135e9cee062504b50a7981442556b4bb5a4d4809')
+          assert apply('docs/rounds/README.md', '| 271 |', [R272, R273],
+                'Round 36 到 Round 271，共二百三十六份',
+                'Round 36 到 Round 273，共二百三十八份') == (92927, 'a3446f482eca56dd71c7e67a848a0dcbd3bad684')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: index rows through round 273"
+          git push
