@@ -1,0 +1,64 @@
+name: r280 index rows to 279
+on:
+  push:
+    paths:
+      - '.github/workflows/r280-index-279.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: edit
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          T = 'docs/rounds/index-tail.md'
+          R = 'docs/rounds/README.md'
+          OLD = 'Round 36 到 Round 278，共二百四十三份，'
+          NEW = 'Round 36 到 Round 279，共二百四十四份，'
+          ROW_T = '| 279 | 站点 `map.html`、`now.html`、`index.html`、`docs/publish-checks.md`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-279.md` | 索引两页接上第 278 行（补记页表行一百二十九、主索引份数句推到 Round 278 / 二百四十三份）；站点三页跟着走：map 补第 278 行、表后句改到第 278 行并注明补行轮次，Now 四卡整块换 275–278、台账句到 `round-278.md`、一百二十九行、六万五千二百九十二字节；三份描述型台账收口到 351,377；核对单补「自指数字用占位符加定值迭代」与「now 这一笔是变小的」两段；末者建档。另补掉阅读地图里 `publish-checks` 漏了两轮的旧值 15,998 | index-tail 65,292 → 66,326、主索引 95,116 → 95,572 · `11beae1`；map 69,792 → 70,223、now 21,352 → 21,347、index 21,849 → 22,149 · `1146c34`；三份台账 · `63c00d8`；核对单 17,007 → 18,109 · `2a2655e`；round-279 新建 7,081 · `cefd337` |'
+          ROW_R = '| 279 | 2027-01-01 | [round-279.md](round-279.md) | 索引两页接上第 278 行：补记页 65,292 → 66,326、主索引 95,116 → 95,572、份数句到二百四十四份（`11beae1`）；站点三页推前，map 69,792 → 70,223、Now 21,352 → 21,347、首页 21,849 → 22,149（`1146c34`）；三份描述型台账收口到十六页合计 351,377（`63c00d8`）；核对单补两段实证到 18,109（`2a2655e`）；建档 7,081（`cefd337`） |'
+
+
+          def sha1(p):
+              return hashlib.sha1(open(p, 'rb').read()).hexdigest()
+
+
+          t = open(T, encoding='utf-8').read()
+          r = open(R, encoding='utf-8').read()
+          assert t.count('\n| 278 | ') == 1
+          assert r.count('\n| 278 | 2027-01-01 |') == 1
+          assert r.count(OLD) == 1
+          assert '@@' not in ROW_T and '@@' not in ROW_R
+          assert r.count('Round 36 到 Round 279，共二百四十四份') == 0
+
+          Lt = t.split('\n')
+          i = [k for k, l in enumerate(Lt) if l.startswith('| 278 | ')][0]
+          assert Lt[i + 1] == '' and Lt[i + 2] == ''
+          Lr = r.split('\n')
+          j = [k for k, l in enumerate(Lr) if l.startswith('| 278 | 2027-01-01 |')][0]
+          assert Lr[j + 1] == ''
+
+          ct = '\n'.join(Lt[:i + 1] + [ROW_T] + Lt[i + 1:])
+          cr = '\n'.join([l.replace(OLD, NEW) if l == Lr[18] else l for l in Lr[:j + 1]] + [ROW_R] + Lr[j + 1:])
+
+          open(T, 'w', encoding='utf-8').write(ct)
+          open(R, 'w', encoding='utf-8').write(cr)
+
+          assert len(ct.encode()) == 66326, len(ct.encode())
+          assert sha1(T) == '6961bee263cfbd844765293ac27f1b7730a62fcf', sha1(T)
+          assert len(cr.encode()) == 95572, len(cr.encode())
+          assert sha1(R) == '05bbd21adba40c8ef525dbacd3c7f00e6b462d70', sha1(R)
+          assert cr.count('\u5171\u4e8c\u767e\u56db\u5341\u56db\u4efd') == 1
+          print('index pages ok', len(ct.encode()), len(cr.encode()))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: index pages to row 279'
+          git push
