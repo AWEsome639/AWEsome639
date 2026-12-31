@@ -1,0 +1,89 @@
+name: r291-led-b.yml
+on:
+  push:
+    paths:
+      - '.github/workflows/r291-led-b.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: apply ops
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          EXPECT = {
+           'docs/reading-map.md': (65012, 'c09d3a52039c7b56bb881e41ca33720e2dbdbddb'),
+           'docs/site-nav-audit.md': (20308, '2381a2c6628ffd97969962918aae92aa5ec7dfff'),
+          }
+          
+          OPS = [
+            ('docs/reading-map.md', [
+             ('2027-01-01 当轮（Round 290）',
+              '2027-01-01 当轮（Round 291）'),
+             ('| 首页 | `index.html` | 25,334 | `5eb2bd2` |',
+              '| 首页 | `index.html` | 25,668 | `c20e38c` |'),
+             ('| Map | `map.html` | 75,583 | `5eb2bd2` |',
+              '| Map | `map.html` | 76,166 | `80cfc84` |'),
+             ('| Now | `now.html` | 21,692 | `5eb2bd2` |',
+              '| Now | `now.html` | 21,694 | `670f361` |'),
+             ('| 99,928 字节 | 一轮一行，表体止于第 289 行 |',
+              '| 100,397 字节 | 一轮一行，表体止于第 290 行 |'),
+             ('| 76,577 字节，表行一百四十条（含表头两行，数据 153–289，另有一行是第 225 行的归属订正） |',
+              '| 78,230 字节，表行一百四十一条（含表头两行，数据 153–290，另有一行是第 225 行的归属订正） |'),
+             ('| 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 289 行 |',
+              '| 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 290 行 |'),
+             ('`docs/publish-checks.md`（25,033 字节）',
+              '`docs/publish-checks.md`（25,948 字节）'),
+             ('`docs/shortlink-inventory.md`（24,493 字节）',
+              '`docs/shortlink-inventory.md`（25,126 字节）'),
+             ('核对单另补两段（订正条「不再留位」的判法、同字节错字只能靠通读）到 25,033。',
+              '核对单另补两段（订正条「不再留位」的判法、同字节错字只能靠通读）到 25,033。\n\nRound 291 将「先表、再页、后台账」走第十三遍。索引两页接上第 290 行，补记页 76,577 → 78,230、主索引 99,928 → 100,397、份数句推到 Round 290 / 二百五十五份（`6388e1c`），并在补记页表后新添一节「四列怎么读」，将轮、落在哪、一句话、变化四列各自怎么读写成四条，订正条尾补一句收口、此后不再逐行补号。站点三页拆成三支 yml 分推：map 补第 290 行、到 76,166（`80cfc84`），Now 四卡换 287–290、到 21,694（`670f361`），首页份数到 255、到 25,668（`c20e38c`）。四份描述型台账与核对单收口到十六页合计 361,186（+583 +2 +334），核对单另补两段（分推三支的取舍、手写子串 op 省去整行回显）到 25,948，短链总账到 25,126。'),
+            ]),
+            ('docs/site-nav-audit.md', [
+             ('| `index.html` | 25,334 | 16 | — |',
+              '| `index.html` | 25,668 | 16 | — |'),
+             ('| `map.html` | 75,583 | 12 | — （R273 补 271、272 两行',
+              '| `map.html` | 76,166 | 12 | — （R273 补 271、272 两行'),
+             ('R290 补第 289 行） |',
+              'R290 补第 289 行，R291 补第 290 行） |'),
+             ('| `now.html` | 21,692 | 11 | — （首页写作 `./`） |',
+              '| `now.html` | 21,694 | 11 | — （首页写作 `./`） |'),
+             ('，R289 复算 359,340，R290 复算 360,267。',
+              '，R289 复算 359,340，R290 复算 360,267，R291 复算 361,186。'),
+             ('本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。十六页合计 360,267。',
+              '本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。十六页合计 360,267。\n- R291（2027-01-01）：`map.html` 轮次表接上第 290 行、到 76,166（`80cfc84`），`now.html` 的四张卡换到 287–290、到 21,694（只长 2 字节），`index.html` 的 `Latest` 份数到 255、末段补 R290 一笔、到 25,668（`c20e38c`）；索引两页接上第 290 行、到 78,230 与 100,397（`6388e1c`），补记页另添一节「四列怎么读」、订正条收口；本表三行的字节跟着换，nav 条数与缺口仍照 R256 实测值，事实未变。十六页合计 361,186。'),
+            ]),
+          ]
+          
+          def rd(p):
+              return open(p, encoding='utf-8').read()
+          
+          def wr(p, s):
+              open(p, 'w', encoding='utf-8', newline='').write(s)
+          
+          for path, ops in OPS:
+              t = rd(path)
+              for old, new in ops:
+                  n = t.count(old)
+                  assert n == 1, (path, n, old[:40])
+                  t = t.replace(old, new)
+              wr(path, t)
+          
+          for path, (size, h) in EXPECT.items():
+              b = open(path, 'rb').read()
+              assert len(b) == size, (path, len(b), size)
+              assert hashlib.sha1(b).hexdigest() == h, (path, hashlib.sha1(b).hexdigest(), h)
+          print('OK')
+          PY
+      - name: commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add -A
+          git commit -m 'ledgers: reading-map+nav'
+          git push origin HEAD:main
