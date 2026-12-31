@@ -1,0 +1,42 @@
+name: index-tail-261
+on:
+  push:
+    paths:
+      - .github/workflows/index-tail-261.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          p = 'docs/rounds/index-tail.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 48913
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '1f8029249c3e3586c8f1ed94dddae75cd3cb73dd'
+          L = s.split('\n')
+          assert 128 == len(L)
+          assert L[118].startswith('| 259 |')
+          assert L[119].startswith('| 260 |')
+          assert L[120] == ''
+          row = '| 261 | `docs/rounds/index-tail.md`、`docs/rounds/README.md`、站点 `now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-261.md` | 前者补第 260 行、表行一百一十一；次者表体接上 259 与 260 两行、份数句再推到 Round 261 / 二百二十六份（等长）；再次两者同支 workflow：Now 台账句推到 `round-260.md`、二百二十五份、一百一十一行，四轮换底 257–260，首页 `Latest` 改「最近九轮」并补 R261 一笔；再次三份台账同笔换数，全站合计 341,158；末者建档 | index-tail 48,199 → 48,913 · `80f2fd0`；rounds/README 86,541 → 87,636 · `8fa63a8`、份数句 `5357ccc`；now 21,057 → 21,174 与 index 18,757 → 18,913 · `a01817b`；reading-map 43,507、shortlink 8,722、site-nav-audit 6,420 · `c0bc5c9`；round-261 新建 3,564 · `e91c5da` |'
+          assert len(row.split('\n')) == 1
+          L.insert(120, row)
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 49829
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '893ef540f8c2543bcc609188f719bebc88d9e779'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(index-tail): 补第 261 行"
+          git push
