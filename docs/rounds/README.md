@@ -16,7 +16,7 @@
 
 ## 已存在的分轮文件
 
-Round 36 到 Round 258，共二百二十三份，其中 153 起这九十八行在 Round 251 按顺序并入，251 至 255 五行还记在补记页。
+Round 36 到 Round 258，共二百二十三份，其中 153 起这九十八行在 Round 251 按顺序并入，251 至 258 八行在 Round 259 也按顺序并入。
 
 | 轮次 | 日期 | 文件 | 一句话 |
 |---|---|---|---|
@@ -235,6 +235,14 @@ Round 36 到 Round 258，共二百二十三份，其中 153 起这九十八行�
 | 248 | 2026-12-31 | [round-248.md](round-248.md) | `docs/rounds/index-tail.md`、`now.html`、`docs/shortlink-inventory.md`、`docs/rounds/round-248.md` 前者补第 243、244 两行、页首推到 Round 244；次者首推将 CSS 百分号落成两个、另开订正，回核短链处数未动；再次者跟改两格；末者建档，立「估算超三万九就主动缩行数」 index-tail 38,927 → 39,752 · `b9b17ae`；now 21,196 → 21,197 · `5b95e19`／`7d2c554`；shortlink-inventory 5,416 → 5,657 · `0c0e340`；round-248 新建 3,890 · `7491e2b` |
 | 249 | 2026-12-31 | [round-249.md](round-249.md) | `docs/publish-checks.md`、`now.html`、`docs/shortlink-inventory.md`、`docs/rounds/round-249.md` 前者判因表添「差 0」一行，将 R247、R248 两段也记下去（10,727 → 12,250）；次者台账句推到 `round-248.md`、二百一十三份、「九十五行，已排到第 244 行」，四轮换底 244–247（21,197 → 21,166）；再次短链清单全表回核（5,657 → 5,883）；末者建档，专写「补记页为什么按住没推」一节 publish-checks 10,727 → 12,250 · `e50b85d`；now 21,197 → 21,166 · `7948498`；shortlink 5,657 → 5,883 · `18bceb5`；round-249 新建 · `2f8ed6b` |
 | 250 | 2026-12-31 | [round-250.md](round-250.md) | `docs/rounds/index-tail.md`、`now.html`、`docs/shortlink-inventory.md`、`docs/publish-checks.md`、`docs/rounds/round-250.md` 前者改走一次性 workflow 由 CI 落库，补第 245–248 四行、页首推到 Round 248（39,752 → 41,289）；次者台账句推到 `round-249.md`、二百一十四份、「九十九行，已排到第 248 行」，四轮换底 245–248（21,166 → 21,160）；再次两份台账各改实情，核对单新开第七段将这条路写成四条规矩（5,883 → 6,141 与 12,250 → 13,475）；末者建档，首稿一处等长误字由 CI 订正 index-tail 39,752 → 41,289 · `2f3f1ab`；now 21,166 → 21,160 · `fc90ce3`；shortlink 6,141 与 publish-checks 13,475 · `3be1101`；round-250 新建 · `dbd537b`（订正 `e4f2e98`） |
+| 251 | 2026-12-31 | [round-251.md](round-251.md) | 主索引表体一次从第 152 行接到第 250 行，页首份数句与四处实情同改；补记页补第 249、250 两行；核对单添一条实证；建档 README 38,128 → 83,028 · `d9feaf2`；index-tail 41,289 → 42,920 · 同上；publish-checks 13,475 → 13,862 · `6272181`；round-251 新建 3,828 · `5e7037d` |
+| 252 | 2026-12-31 | [round-252.md](round-252.md) | 站点 `map.html` 轮次表从第 147 行一次接到第 252 行（补一百零五行），表后句改实情；短链清单三处换数；阅读地图五处换数并续一段；建档 map 45,807 → 62,903 · `2036339`；shortlink 6,141 → 6,416 · `7ce6a14`；reading-map 39,221 → 39,689 · 同上；round-252 新建 4,190 · `9819bab` |
+| 253 | 2026-12-31 | [round-253.md](round-253.md) | Now 台账句推到 `round-252.md`、二百一十七份、一百零一行，四轮换底 249–252；首页 `Latest` 整段重写并指到 `round-252`；补记页补第 251、252 两行；份数句推到 Round 252、二百一十七份；建档 now 21,160 → 20,941 · `3af2dd8`；index 18,567 → 18,582 · 同上；index-tail 42,920 → 43,918 · `78a8fe9`；README 83,028 → 83,067 · 同上；round-253 新建 4,358 · `693cdb27` |
+| 254 | 2026-12-31 | [round-254.md](round-254.md) | 写作页与图库页各补 nav 六颗（九条 → 十二条、九条 → 十一条），漏掉的六颗一次补齐；colophon §06 缺口表与两段说明改实情；审计单整表按实测重写，缺口一栏全为破折号；建档 writing 29,436 → 29,554 · `e0cb6d0`；gallery 35,338 → 35,409 · 同上；colophon 16,041 → 16,430 · 同上；site-nav-audit 3,736 → 4,899 · `2125b6e`；round-254 新建 4,188 · `198e301` |
+| 255 | 2026-12-31 | [round-255.md](round-255.md) | 站点 `map.html` 轮次表补 253、254 两行；短链清单与阅读地图换数到 R255 截面；建档 map 62,903 → 63,413 · `407c7a5`；shortlink 6,755 → 6,964、reading-map 40,803 → 41,195 · `03839ed`；round-255 新建 5,557 · `31f1c91` |
+| 256 | 2026-12-31 | [round-256.md](round-256.md) | 审计单收整到 5,263（§五 添 R255 一条、页首时点句与两行字节）；核对单开第七段讲大文件交 CI 落库；主索引份数句推到 Round 255、二百二十一；建档，首稿一处「把」由 CI 订正 site-nav-audit 4,899 → 5,263 · `35a87bf`（末行换行 `d3764c3`）；publish-checks 13,862 → 14,125 · `f4e6311`；README 83,067 → 83,064 · `1df5981`；round-256 新建 4,575 · `9dd4867` |
+| 257 | 2026-12-31 | [round-257.md](round-257.md) | 短链清单与阅读地图换数到 R257 截面；补记页补第 255 行；主索引份数句推到 Round 257；建档，首版 workflow 锚串命中两行零提交，改带上下文后落库 shortlink 6,964 → 7,340 · `26e530d`；reading-map 41,195 → 41,905 · 同上；index-tail 45,045 → 45,508 · `5c530d8`；README 83,064 → 83,067 · `d886d37`；round-257 新建 3,842 · `1df1ee3` |
+| 258 | 2026-12-31 | [round-258.md](round-258.md) | Now 台账句推到 `round-257.md`、二百二十二份、一百零六行，四轮换底 254–257；首页 `Latest` 整段重写并指到 `round-257`；三份台账同笔换数，全站合计收到 340,591；建档 now 20,941 → 21,001 · `68d0930`；index 18,582 → 18,519 · 同上；shortlink 7,730、reading-map 42,467、site-nav-audit 5,563 · `fefb6dd`；round-258 新建 3,914 · `3b438c6` |
 
 <p align="center"><img src="https://aka.doubaocdn.com/s/jjbeN5VBzH" alt="Dozens of thin upright bars on a baseline, heights creeping up to the right, the last three tipped with mint dots" width="880"></p>
 

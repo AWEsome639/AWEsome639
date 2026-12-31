@@ -1,9 +1,9 @@
 
 # 分轮索引 · 补记（Round 153 起）
 
-已并入第 250 行，本页此后只作反查与原始记录。
+已并入第 258 行，本页此后只作反查与原始记录。
 
-主索引在 [`README.md`](README.md)，表体已满到第 250 行。153 起的逐轮一行先记在这里，原意是等主索引下一次整篇重推时按顺序并入。到 Round 250 为止，这一步已经发生：主索引的表体从第 152 行接到第 250 行，本页 153 起的九十八行按顺序并入，日期取自各份文件首次入仓那天。所以这一页不是暂存，它是 153 起的主读入口；确实并入之后，再在标题下注一句「已并入第 N 行」。
+主索引在 [`README.md`](README.md)，表体在 Round 259 接到第 258 行。153 起的逐轮一行先记在这里，原意是等主索引下一次整篇重推时按顺序并入。到 Round 250 为止，这一步已经发生：主索引的表体从第 152 行接到第 250 行，本页 153 起的九十八行按顺序并入，日期取自各份文件首次入仓那天。251 至 258 八行在 Round 259 一并并了过去。所以这一页不是暂存，它是 153 起的主读入口；确实并入之后，再在标题下注一句「已并入第 N 行」。
 
 为什么分开：主索引到三万八千字节那一档时，正文到 153 行之后还挂着十几张图注，整篇一次内联输出超过单轮预算，历史上这种体量的推送出过残页。与其让读者等一个推不动的表，不如先将能查的部分落下来。
 
@@ -113,9 +113,13 @@
 | 253 | 站点 `now.html`、`index.html`、`docs/rounds/index-tail.md`、`docs/rounds/README.md`、`docs/rounds/round-253.md` | 前两者同一支 workflow 落地：Now 台账句推到 `round-252.md`、二百一十七份、一百零一行，四轮换底 249–252，首页 `Latest` 整段重写并指到 `round-252`；再次者补第 251、252 两行；再次者份数句推到 Round 252、二百一十七份；末者建档 | now 21,160 → 20,941 · `3af2dd8`；index 18,567 → 18,582 · 同上；index-tail 42,920 → 43,918 · `78a8fe9`；README 83,028 → 83,067 · 同上；round-253 新建 4,358 · `693cdb27` |
 | 254 | 站点 `writing.html`、`gallery.html`、`colophon.html`、`docs/site-nav-audit.md` | 前两者补 nav 六颗（写作页九条 → 十二条、图库页九条 → 十一条），均走一次性 workflow 只改那六行；再次者 §06 缺口表与两段说明改实情；再次者整表按实测重写，缺口一栏全为破折号 | writing 29,436 → 29,554 · `e0cb6d0`；gallery 35,338 → 35,409 · 同上；colophon 16,041 → 16,430 · 同上；site-nav-audit 3,736 → 4,899 · `2125b6e` |
 | 255 | `docs/shortlink-inventory.md`、`docs/reading-map.md`、`docs/rounds/index-tail.md`、`docs/rounds/round-257.md` | 前者时点句推到 Round 257 并添一条回核；次者时点句、主索引格、补记格与表外两页一并换数，末尾续一段；再次者补第 255 行；末者建档 | shortlink 6,964 → 7,340 · 同上；reading-map 41,195 → 41,905 · 同上；index-tail 45,045 → 45,508 · 同上；round-257 新建 · 建档另笔 |
+| 256 | `docs/site-nav-audit.md`、`docs/publish-checks.md`、`docs/rounds/README.md`、`docs/rounds/round-256.md` | 前者收整到 5,263（§五 添 R255 一条，页首时点句与两行字节同改）；次者开第七段讲大文件交 CI 落库；再次者份数句推到 Round 255、二百二十一；末者建档，首稿一处「把」由 CI 订正 audit 4,899 → 5,263 · `35a87bf`（末行换行 `d3764c3`）；publish-checks 13,862 → 14,125 · `f4e6311`；README 83,067 → 83,064 · `1df5981`；round-256 新建 4,575 · `9dd4867` |
+| 257 | `docs/shortlink-inventory.md`、`docs/reading-map.md`、`docs/rounds/index-tail.md`、`docs/rounds/README.md`、`docs/rounds/round-257.md` | 前两者换数到 R257 截面；再次者补第 255 行；再次者份数句推到 Round 257、二百二十二；末者建档，首版 workflow 锚串命中两行零提交 shortlink 7,340 · `26e530d`；reading-map 41,905 · 同上；index-tail 45,508 · `5c530d8`；README 83,067 · `d886d37`；round-257 新建 3,842 · `1df1ee3` |
+| 258 | 站点 `now.html`、`index.html`、`docs/shortlink-inventory.md`、`docs/reading-map.md`、`docs/site-nav-audit.md`、`docs/rounds/round-258.md` | 前两者同一支 workflow 落库：Now 台账句推到 `round-257.md`、二百二十二份、一百零六行，四轮换底 254–257，首页 `Latest` 整段重写并指到 `round-257`；再次三份台账同笔换数，全站合计收到 340,591；末者建档 now 20,941 → 21,001 · `68d0930`；index 18,582 → 18,519 · 同上；shortlink 7,730、reading-map 42,467、site-nav-audit 5,563 · `fefb6dd`；round-258 新建 3,914 · `3b438c6` |
+
 
 ## 维护口径
 
 - 每轮收尾才追加一行，不改上面已有的行；订正就另开一行写在下面，不抹掉原来的错。
-- 本页的行数，就是主索引待并入的行数。Round 251 已经并完，上方那句「已并入第 250 行」就是记号；此后新行仍旧记在这里，等下一次整篇重推再挪。
+- 本页的行数，就是主索引待并入的行数。Round 251 并了 153 至 250，Round 259 又并了 251 至 258 八行，上方那句「已并入第 258 行」就是记号；此后新行仍旧记在这里，等下一次整篇重推再挪。
 - 逐轮正文仍在 `round-<N>.md`，本页只做反查，不重复正文。
