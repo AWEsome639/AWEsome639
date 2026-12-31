@@ -1,0 +1,45 @@
+name: r288-record-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/r288-record-fix.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib
+
+          OPS = {
+          'docs/rounds/round-288.md': (5273, '64151c8d9d1f8b61d8c95488aa39170828277437', [
+              ('百来字节，謄进载荷', '百来字节，誊进载荷'),
+              ('省下的不是字节，是謄写。', '省下的不是字节，是誊写。'),
+          ]),
+          }
+
+          for path, item in OPS.items():
+              size, sha1w, ops = item
+              p = pathlib.Path(path)
+              text = p.read_text(encoding='utf-8')
+              for old, new in ops:
+                  assert text.count(old) == 1, ('not unique', path, old[:60])
+                  text = text.replace(old, new, 1)
+              p.write_text(text, encoding='utf-8')
+              back = p.read_bytes()
+              assert len(back) == size, ('size mismatch', path, len(back), size)
+              assert hashlib.sha1(back).hexdigest() == sha1w, ('sha1 mismatch', path)
+              print('ok', path, len(back))
+          print('all ok')
+          PY
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add -A
+          git commit -m "fix record wording"
+          git push
