@@ -1,0 +1,16 @@
+name: r295 index
+on:
+  push:
+    paths:
+      - '.github/workflows/r295-index.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: run payload
+        run: python3 docs/ci/r295-index.py
