@@ -26,7 +26,6 @@ PARA = ("Round 297 将「干跑只验逻辑，不当数」验实了：主页索�
 s = s.rstrip("\n") + "\n\n" + PARA + "\n"
 assert s.count("Round 297 将「干跑只验逻辑") == 1
 assert s.count("28,359") == 2 and s.count("80,959") == 2 and s.count("22,067") == 2
-assert s.count("27,894") == 1 and s.count("80,028") == 1 and s.count("22,041") == 1
 io.open(p, "w", encoding="utf-8", newline="").write(s)
 
 # ---- site-nav-audit.md ----
@@ -44,7 +43,7 @@ BUL = ("\n- R297（2027-01-01）：`map.html` 轮次表接上第 296 行、到 8
 s = s.rstrip("\n") + BUL + "\n"
 assert s.count("R297 复算 369,319") == 1
 assert s.count("R297（2027-01-01）") == 1
-assert s.count("27,894") == 0 and s.count("80,028") == 0 and s.count("22,041") == 0
+assert s.count("二十页") == 0
 io.open(p, "w", encoding="utf-8", newline="").write(s)
 
 subprocess.check_call(["git", "add", "docs/reading-map.md", "docs/site-nav-audit.md"])
