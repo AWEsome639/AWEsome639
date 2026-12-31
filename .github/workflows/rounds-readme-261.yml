@@ -1,0 +1,48 @@
+name: rounds-readme-261
+on:
+  push:
+    paths:
+      - .github/workflows/rounds-readme-261.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          p = 'docs/rounds/README.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 86541
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '99bbcf02b53bf4cd1ce9852f9d99bd04e91110db'
+          L = s.split('\n')
+          assert L[244].startswith('| 258 | 2026-12-31 | [round-258.md]')
+          assert L[245] == ''
+          r259 = ('| 259 | 2026-12-31 | [round-259.md](round-259.md) | 主索引表体一次接上 251 至 258 八行、页首份数句改实情；'
+                  '补记页补第 256–258 三行、页首记号推到第 258 行；Now 与首页同笔换数，全站合计 340,769；'
+                  '建档，一处等长形近字由 CI 订正 README 83,067 → 86,541 · `1c96229`；index-tail 45,508 → 47,259 · 同上；'
+                  'now 21,001 → 21,003 与 index 18,519 → 18,695 · `753b6f3`；reading-map 42,930、shortlink 8,058、site-nav-audit 5,845 · `061684b`；'
+                  'round-259 新建 4,986 · `0c0c8f0` |')
+          r260 = ('| 260 | 2026-12-31 | [round-260.md](round-260.md) | 补记页补第 259 行、表行到一百一十条；'
+                  'Now 台账句推到 `round-259.md`、二百二十四份、一百一十行，四轮换底 256–259，首页 `Latest` 改「最近八轮」并指到 `round-259`；'
+                  '三份台账同笔换数，全站合计 340,885；建档 index-tail 47,259 → 48,199 · `adac45e`；'
+                  'now 21,003 → 21,057 与 index 18,695 → 18,757 · `c4e2232`；reading-map 43,174、shortlink 8,353、site-nav-audit 6,097 · `2e09876`；'
+                  'round-260 新建 4,747 · `4ce4f8f` |')
+          L[245:245] = [r259, r260]
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 87636
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '9a5783d42db0aac7e3880df33e6a05433b7a74b6'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): 主索引表体接上 259 与 260 两行"
+          git push
