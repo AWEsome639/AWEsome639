@@ -1,0 +1,49 @@
+name: r287-index-286
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch and write
+        run: |
+          PAYLOAD = '''{"files": [{"path": "docs/rounds/index-tail.md", "ops": [{"op": "insa", "anchor": "round-285 新建 5,279 · `8499f2d` |", "text": "\n| 286 | 站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/publish-checks.md`、`docs/rounds/round-286.md` | 索引两页接上第 285 行（补记页表行一百三十六 → 一百三十七、主索引份数句推到 Round 285 / 二百五十份）；站点三页跟着走：map 补第 285 行、表后句改到第 285 行并注明补行轮次，Now 四卡整块换 282–285、台账句到 `round-285.md`、一百三十六行、七万二千三百一十七字节；四份描述型台账收口到 356,751，核对单补载荷改写、三字节小差与首页订正三处；末者建档 | index-tail 72,317 → 73,335、主索引 98,192 → 98,608 · 落库号见下条订正；map 73,322 → 73,873、now 21,651 → 21,692、index 24,120 → 24,410 · `faf80a0`；四份台账 · `334e13e`；round-286 新建 5,328 · `171b24d` |"}, {"op": "rep", "old": "· 落库号见下条订正；map 72,803 → 73,322", "new": "· `1803679`；map 72,803 → 73,322"}, {"op": "rep", "old": "第 285 行的落库号同理，留到 Round 287 补。原字一律不改。", "new": "第 285 行的落库号同理，留到 Round 287 补——Round 287 补记：那一笔的落库提交是 `1803679`。第 286 行的落库号同理，留到 Round 288 补。原字一律不改。"}], "size": 73335, "sha1": "abe5ebf4719db842fcab256341828e00e9ba7ffa"}, {"path": "docs/rounds/README.md", "ops": [{"op": "rep", "old": "Round 36 到 Round 285，共二百五十份", "new": "Round 36 到 Round 286，共二百五十一份"}, {"op": "insa", "anchor": "建档 5,279（`8499f2d`） |", "text": "\n| 286 | 2027-01-01 | [round-286.md](round-286.md) | 索引两页接上第 285 行：补记页 71,215 → 72,317、主索引 97,779 → 98,192、份数句到二百五十份（`1803679`）；站点三页跟上，map 72,803 → 73,322、Now 21,613 → 21,651、首页 23,830 → 24,120（`faf80a0`）；四份描述型台账与核对单收口到十六页合计 356,751（`334e13e`）；建档 5,328（`171b24d`） |"}], "size": 98608, "sha1": "d3aa04629a9654d4e0a62b7ca13cfa01f14a7f29"}]}'''
+          import json, hashlib
+          P = json.loads(PAYLOAD)
+
+          def app(s, ops):
+              for o in ops:
+                  k = o["op"]
+                  if k == "rep":
+                      c = s.count(o["old"])
+                      assert c == o.get("n", 1), ("rep", c, o["old"][:40])
+                      s = s.replace(o["old"], o["new"])
+                  elif k == "insa":
+                      c = s.count(o["anchor"])
+                      assert c == 1, ("insa", c, o["anchor"][:40])
+                      s = s.replace(o["anchor"], o["anchor"] + o["text"])
+                  else:
+                      raise AssertionError("bad op " + k)
+              return s
+
+          for f in P["files"]:
+              src = open(f["path"], encoding="utf-8").read()
+              out = app(src, f["ops"])
+              b = out.encode("utf-8")
+              with open(f["path"], "w", encoding="utf-8", newline="") as h:
+                  h.write(out)
+              assert len(b) == f["size"], ("size", len(b), f["size"])
+              assert hashlib.sha1(b).hexdigest() == f["sha1"], ("sha1", hashlib.sha1(b).hexdigest())
+          print("patched", len(P["files"]))
+
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add -A
+          git commit -m 'index pages to 73335 and 98608'
+          git push
