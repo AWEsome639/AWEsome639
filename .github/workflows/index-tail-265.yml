@@ -1,0 +1,42 @@
+name: index-tail-265
+on:
+  push:
+    paths:
+      - .github/workflows/index-tail-265.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import base64
+          import io
+          import subprocess
+
+          ROW = base64.b64decode('fCAyNjUgfCBgZG9jcy9yb3VuZHMvaW5kZXgtdGFpbC5tZGDjgIFgZG9jcy9yb3VuZHMvUkVBRE1FLm1kYOOAgWBkb2NzL3B1Ymxpc2gtY2hlY2tzLm1kYOOAgeermeeCuSBgbm93Lmh0bWxg44CBYGluZGV4Lmh0bWxg44CBYGRvY3MvcmVhZGluZy1tYXAubWRg44CBYGRvY3Mvc2hvcnRsaW5rLWludmVudG9yeS5tZGDjgIFgZG9jcy9zaXRlLW5hdi1hdWRpdC5tZGDjgIFgZG9jcy9yb3VuZHMvcm91bmQtMjY1Lm1kYCB8IOWJjeiAheihpeesrCAyNjQg6KGM44CB6KGo6KGM5LiA55m+5LiA5Y2B5LqU77yb5qyh6ICF6KGo5L2T5o6l5LiK56ysIDI2NCDooYzjgIHku73mlbDlj6Xlho3mjqjliLAgUm91bmQgMjY1IC8g5LqM55m+5LiJ5Y2B5Lu977yI5bCR5LiJ5Liq5a2X6IqC77yJ77yb5YaN5qyh5Lik6ICF5ZCM5pSvIHdvcmtmbG9377yaTm93IOWPsOi0puWPpeaOqOWIsCBgcm91bmQtMjY0Lm1kYOOAgeS6jOeZvuS6jOWNgeS5neS7veOAgeS4gOeZvuS4gOWNgeS6lOihjO+8jOWbm+i9ruaNouW6lSAyNjHigJMyNjTvvIzpppbpobUgYExhdGVzdGAg5pS544CM5pyA6L+R5Y2B5LiJ6L2u44CN5bm26KGlIFIyNjUg5LiA56yU77yb5YaN5qyh5LiJ5Lu95Y+w6LSm5ZCM56yU5o2i5pWw77yM5YWo56uZ5ZCI6K6hIDM0MSw5OTDvvIzlubblsIbpmIXor7vlnLDlm77kuKTlpITjgIw5ODQx44CN6KGl5oiQ5Y2D5L2N6YCX5Y+377yb5qC45a+55Y2V56ys5LiD5q615re744CMQVNDSUkg6aqo5p62ICsgYmFzZTY0IOi9veiNt+OAjeWGmeazle+8jOmYheivu+WcsOWbvui3n+WIsCAxNCw2NDTvvJvmnKvogIXlu7rmoaMgfCBpbmRleC10YWlsIDUxLDcwMCDihpIgNTIsNjU2IMK3IGA5NmJmNDNlYO+8m3JvdW5kcy9SRUFETUUgODgsNzcyIOKGkiA4OSwxOTIgwrcgYDg0NTA4M2Vg44CB5Lu95pWw5Y+lIDg5LDE4OSDCtyBgNmM2OGFmZWDvvJtub3cgMjEsMzgyIOKGkiAyMSw0MjMg5LiOIGluZGV4IDE5LDM0OCDihpIgMTksNDk2IMK3IGBkNzM5NDI1YO+8m3JlYWRpbmctbWFwIDQ1LDYyOCDCtyBgMDNjZWExY2DjgIFzaG9ydGxpbmsgMTAsMjcy44CBc2l0ZS1uYXYtYXVkaXQgNyw4MTYgwrcgYGIyMTdhNTRg77ybcHVibGlzaC1jaGVja3MgMTQsNjQ0IMK3IGBhZDBkYWNlYO+8m3JvdW5kLTI2NSDmlrDlu7ogNSw1MDcgwrcgYDI0YzJmYWZgIHw=').decode('utf-8')
+          HEAD = base64.b64decode('IyMg57u05oqk5Y+j5b6E').decode('utf-8')
+          p = 'docs/rounds/index-tail.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 52656
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == '87ebd80d5e4b79c5bdc28eebc7c11959e54fe7c2'
+          assert s.count(ROW) == 0
+          L = s.split('\n')
+          assert L[123].startswith('| 264 | ') and L[124] == '' and L[125] == '' and L[126] == HEAD
+          L[124:124] = [ROW]
+          s = '\n'.join(L)
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 53808
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == 'bc2276915f9a70af61e1526bde501a5141e27055'
+          print('ok')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): index-tail row 265"
+          git push
