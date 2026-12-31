@@ -21,6 +21,7 @@
 
 - `size` 只证「长度对不对」，不证内容。与本地 `len(s.encode())` 对照。
 - blob 证内容。与本地 `git hash-object <绝对路径>` 对照；`size` 一致而 blob 不同，多半是形近字或等长替换（`把`→`将`、`现`→`世`、`成型`→`成塑`）。
+- `size` 差 0 而 blob 不同时，先看本地稿是不是旧稿：同一份文件可能同时存着草稿与发出稿，`cmp -l` 定位到一处等长差后，先用 `git show FETCH_HEAD` 读线上原文，再决定改哪边（R255 实证线上是对的）。
 - 回执 `content.sha` 等于改动前的旧值，先怀疑本地稿没改成功，别急着再发一笔。
 - 推送后一律回拉：`git fetch origin main` + `git show FETCH_HEAD:<path>` + `cmp` 与本地稿。**不用 raw.githubusercontent.com 判定**，缓存滞后会递旧文件。
 
