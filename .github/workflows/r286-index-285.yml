@@ -1,0 +1,95 @@
+name: r286-index-285
+on:
+  push:
+    paths:
+      - '.github/workflows/r286-index-285.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: r286-index-285
+  cancel-in-progress: false
+jobs:
+  land:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch and write
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def rd(p):
+              return open(p, encoding="utf-8", newline="").read()
+          def wr(p, s):
+              open(p, "w", encoding="utf-8", newline="").write(s)
+          def rep(s, a, b):
+              c = s.count(a)
+              assert c == 1, ("rep", a[:40], c)
+              return s.replace(a, b, 1)
+          def insa(s, head, new):
+              L = s.split(chr(10))
+              idx = [i for i, l in enumerate(L) if l.startswith(head)]
+              assert len(idx) == 1, ("insa", head[:40], len(idx))
+              L.insert(idx[0] + 1, new)
+              return chr(10).join(L)
+          def insb(s, head, new):
+              L = s.split(chr(10))
+              idx = [i for i, l in enumerate(L) if l.startswith(head)]
+              assert len(idx) == 1, ("insb", head[:40], len(idx))
+              L.insert(idx[0], new)
+              return chr(10).join(L)
+          def drop(s, head):
+              L = s.split(chr(10))
+              idx = [i for i, l in enumerate(L) if l.startswith(head)]
+              assert len(idx) == 1, ("drop", head[:40], len(idx))
+              del L[idx[0]]
+              return chr(10).join(L)
+          def apply(s, ops):
+              for op in ops:
+                  if op[0] == "rep":
+                      s = rep(s, op[1], op[2])
+                  elif op[0] == "insa":
+                      s = insa(s, op[1], op[2])
+                  elif op[0] == "insb":
+                      s = insb(s, op[1], op[2])
+                  elif op[0] == "drop":
+                      s = drop(s, op[1])
+                  else:
+                      raise SystemExit("bad op")
+              return s
+          JOBS = [
+              (
+                  'docs/rounds/index-tail.md',
+                  [
+                      ('insa', '| 284 | 站点 ', '| 285 | 站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/publish-checks.md`、`docs/rounds/round-285.md` | 索引两页接上第 284 行（补记页表行一百三十五 → 一百三十六、主索引份数句推到 Round 284 / 二百四十九份）；站点三页跟着走：map 补第 284 行、表后句改到第 284 行并注明补行轮次，Now 四卡整块换 281–284、台账句到 `round-284.md`、一百三十五行、七万一千二百一十五字节；三份描述型台账收口到 355,904，核对单补两段实证（空行少十个空格、7KB 内建档直推正文）；末者建档，另在订正条里补记第 284 行的落库号 | index-tail 71,215 → 72,317、主索引 97,779 → 98,192 · 落库号见下条订正；map 72,803 → 73,322、now 21,613 → 21,651、index 23,830 → 24,120 · `38d9de1`；三份台账 · `3ee4d6a`；round-285 新建 5,279 · `8499f2d` |'),
+                      ('rep', '第 284 行的落库号同理，留到 Round 286 补。原字一律不改。', '第 284 行的落库号同理，留到 Round 286 补——Round 286 补记：那一笔的落库提交是 `c49d431`。第 285 行的落库号同理，留到 Round 287 补。原字一律不改。'),
+                  ],
+              ),
+              (
+                  'docs/rounds/README.md',
+                  [
+                      ('rep', 'Round 36 到 Round 284，共二百四十九份', 'Round 36 到 Round 285，共二百五十份'),
+                      ('insa', '| 284 | 2027-01-01 |', '| 285 | 2027-01-01 | [round-285.md](round-285.md) | 索引两页接上第 284 行：补记页 71,215 → 72,317、主索引 97,779 → 98,192、份数句到二百四十九份（`c49d431`）；站点三页跟上，map 72,803 → 73,322、Now 21,613 → 21,651、首页 23,830 → 24,120（`38d9de1`）；三份描述型台账与核对单收口到十六页合计 355,904（`3ee4d6a`）；建档 5,279（`8499f2d`） |'),
+                  ],
+              ),
+          ]
+          GATE = {
+              'docs/rounds/index-tail.md': (72317, '62668a116fd778be3414a1f4158f1e4851a5d3b1'),
+              'docs/rounds/README.md': (98192, '9851e66f58447af78ec2affdfc9c23ef5ee71c4c'),
+          }
+          for path, ops in JOBS:
+              s = apply(rd(path), ops)
+              wr(path, s)
+              b = open(path, "rb").read()
+              assert len(b) == GATE[path][0], ("size", path, len(b), GATE[path][0])
+              assert hashlib.sha1(b).hexdigest() == GATE[path][1], ("sha", path)
+          print("gate ok", len(JOBS))
+          PY
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add docs/rounds/index-tail.md
+          git add docs/rounds/README.md
+          git commit -m "index pages to 285"
+          git push
