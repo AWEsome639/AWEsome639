@@ -1,0 +1,73 @@
+name: r277 index rows 275
+on:
+  push:
+    paths:
+      - .github/workflows/r277-index-275.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          def blob(d):
+              h=hashlib.sha1(); h.update(b'blob %d' % len(d)); h.update(bytes([0])); h.update(d); return h.hexdigest()
+          def gate(p, size, sha):
+              d=open(p,'rb').read()
+              assert len(d)==size, (p,'size',len(d),size)
+              assert blob(d)==sha, (p,'sha',blob(d),sha)
+          def check(p, size, sha):
+              d=open(p,'rb').read()
+              ok=(len(d)==size and blob(d)==sha)
+              print(p, len(d), blob(d), 'OK' if ok else 'MISMATCH')
+              assert ok, p
+
+          TAIL='docs/rounds/index-tail.md'
+          RM='docs/rounds/README.md'
+          gate(TAIL, 62574, '9d2741e7115c21fbb84b3986386713bab61d56b8')
+          gate(RM, 93751, '41d8d2691c11888281b475851aa5cd7e6cef65c8')
+
+          TAIL_ROW = ("| 276 | `docs/rounds/index-tail.md`、`docs/rounds/README.md`、站点 `map.html`、`now.html`、`index.html`、"
+           "`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/rounds/round-276.md` | "
+           "索引两页接上第 275 行（补记页表行一百二十六 → 一百二十七、主索引份数句推到 Round 276 / 二百四十一份）；"
+           "站点三页跟着走：map 补第 276 行、表后句改到第 276 行，Now 四卡整块换 273–276、台账句到 `round-276.md`；"
+           "随后三份描述型台账收口到 349,179；末者建档后另起一笔把份数读数改成「二百四十一份（R36–R276）」 | "
+           "index-tail 61,682 → 62,574、主索引 93,327 → 93,751 · `415ee0e`；map 68,487 → 68,929、now 21,276 → 21,243、"
+           "index 21,121 → 21,349 · `9a818c9`；三份台账 · `9145ab0`；round-276 新建 4,659 → 4,671 · `277f30c` |")
+
+          RM_ROW = ("| 276 | 2027-01-01 | [round-276.md](round-276.md) | 索引两页接上第 275 行：补记页 61,682 → 62,574、"
+           "主索引 93,327 → 93,751、份数句到二百四十一份，并订正第 274 行文件列（`415ee0e`）；站点三页推前，"
+           "map 68,487 → 68,929、Now 21,276 → 21,243、首页 21,121 → 21,349（`9a818c9`）；三份台账收口到 349,179（`9145ab0`）；"
+           "建档后另有份数读数订正（`277f30c`） |")
+
+          s=open(TAIL,encoding='utf-8').read(); L=s.split('\n')
+          idx=[i for i,x in enumerate(L) if x.startswith('| 275 |')]
+          assert len(idx)==1, idx
+          L[idx[0]+1:idx[0]+1]=[TAIL_ROW]
+          s2='\n'.join(L); open(TAIL,'w',encoding='utf-8',newline='').write(s2)
+
+          r=open(RM,encoding='utf-8').read(); R=r.split('\n')
+          j=[i for i,x in enumerate(R) if x.startswith('| 275 | 2027-01-01 |')]
+          assert len(j)==1, j
+          R[j[0]+1:j[0]+1]=[RM_ROW]
+          cnt=[i for i,x in enumerate(R) if x.startswith('Round 36 到 Round 275，共二百四十份')]
+          assert len(cnt)==1, cnt
+          R[cnt[0]]=R[cnt[0]].replace('Round 36 到 Round 275，共二百四十份','Round 36 到 Round 276，共二百四十一份')
+          r2='\n'.join(R); open(RM,'w',encoding='utf-8',newline='').write(r2)
+
+          check(TAIL, 63455, 'eee6609c55b8d3407897362eac61cda34fd36fff')
+          check(RM, 94187, 'ce9ba55b8571d2faf0cea5a70ec94190213e0428')
+          print('done')
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: index rows to 275"
+          git push
