@@ -1,0 +1,36 @@
+name: round259-typo
+on:
+  push:
+    paths:
+      - .github/workflows/round259-typo.yml
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+          import subprocess
+
+          p = 'docs/rounds/round-259.md'
+          s = io.open(p, encoding='utf-8').read()
+          assert len(s.encode()) == 4986
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == 'ab9d2ebc8e1cd84a782511a800708d0f4f0023a7'
+          o = '等于白写一遗。'
+          assert s.count(o) == 1
+          s = s.replace(o, '等于白写一遍。')
+          io.open(p, 'w', encoding='utf-8').write(s)
+          assert len(s.encode()) == 4986
+          assert subprocess.run(['git', 'hash-object', p], capture_output=True, text=True).stdout.strip() == 'f53d0f09560949727fa3c096cc58731960d88170'
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/round-259.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(rounds): round-259 一处形近字订正"
+          git push
