@@ -1,0 +1,54 @@
+name: ledgers-255b
+on:
+  push:
+    paths:
+      - .github/workflows/ledgers-255b.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: patch
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 - <<'PY'
+          import io
+
+          D = chr(8211)
+          NL = chr(10)
+
+          def one(s, o, n):
+              assert s.count(o) == 1, o[:30] + ' ' + str(s.count(o))
+              return s.replace(o, n)
+
+          p = 'docs/reading-map.md'
+          s = io.open(p, encoding='utf-8').read()
+          b0 = len(s.encode())
+          s = one(s, '（Round 254）的 `wc -c` 实测值', '（Round 255）的 `wc -c` 实测值')
+          s = one(s, '| Map | `map.html` | 62,903 | `2036339` |', '| Map | `map.html` | 63,413 | `407c7a5` |')
+          tail = ('Round 255 补上轮次表最后两行：`map.html` §06 那句「表已排到第 252 行」改到 254，253 与 254 两行插进表尾（62,903 ' + D + ' 63,413，`407c7a5`）；这一页与 `docs/shortlink-inventory.md` 同轮将 Map 行与合计一并追到 63,413 与 340,594。三处口径至此一致：轮次表排到 254 行、这一页的 Map 行 63,413、短链清单的合计 340,594。')
+          s = s + NL + tail + NL
+          io.open(p, 'w', encoding='utf-8', newline='').write(s)
+          print('reading-map', b0, '->', len(s.encode()), '把', s.count('把'), '问号', s.count('？'))
+
+          p = 'docs/shortlink-inventory.md'
+          s = io.open(p, encoding='utf-8').read()
+          b0 = len(s.encode())
+          s = one(s, '时点：Round 254（2026-12-31）。', '时点：Round 255（2026-12-31）。')
+          s = one(s, '| `map.html` | 62,903 |', '| `map.html` | 63,413 |')
+          s = one(s, '页面合计 340,084 字节', '页面合计 340,594 字节')
+          tail = ('- Round 255 再回核一次：`map.html` 补 253 与 254 两行、到 63,413，合计随之改到 340,594；那两行只有行标签与文字、没有图，处数二十四、唯一值二十二两列未动。')
+          s = s + NL + tail + NL
+          io.open(p, 'w', encoding='utf-8', newline='').write(s)
+          print('shortlink', b0, '->', len(s.encode()), '把', s.count('把'), '问号', s.count('？'))
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m 'docs: Map 行与合计追到 63,413 / 340,594'
+          git push
