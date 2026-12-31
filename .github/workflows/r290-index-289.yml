@@ -1,0 +1,66 @@
+name: r290-index-289
+on:
+  push:
+    paths:
+      - '.github/workflows/r290-index-289.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+
+          import hashlib, pathlib
+
+          OPS = {
+           'docs/rounds/index-tail.md': (76577, 'e2b8ca15a9584937ebb65cd649ffb9b99e40ea36', [
+            ('99,024 · 落库号见下条订正；map', '99,024 · `1d6743f`；map'),
+            ('第 288 行的落库号同理，留到 Round 290 补。原字一律不改。', '第 288 行的落库号同理，留到 Round 290 补。Round 290 补记：那一笔的落库提交是 `1d6743f`。第 289 行的落库号不再留位——那一笔在本轮补行时早已落定，号直接写在第 289 行里。原字一律不改。'),
+            ('；round-288 新建 5,273 · `49c7ce8` |', '；round-288 新建 5,273 · `49c7ce8` |\n| 289 | 站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/publish-checks.md`、`docs/rounds/round-289.md` | 索引两页接上第 288 行（补记页表行一百三十九 → 一百四十、主索引份数句推到 Round 289 / 二百五十四份）；站点三页跟着走：map 补第 288 行、表后句改到第 288 行并注明补行轮次，Now 四卡整块换 285–288、台账句到 `round-289.md`、一百三十九行、七万五千四百三十七字节；四份描述型台账收口到 359,340，核对单补 op 两形态同居与「行 + 句」拆账两处；末者建档，另补一刀订正将「拄」正作「抄」 | index-tail 74,381 → 75,437、主索引 99,024 → 99,476 · `1d6743f`；map 74,423 → 74,991、now 21,680 → 21,674、index 24,700 → 25,017 · `cd8fe14`；四份台账 · `2b52094`；round-289 新建 5,082 · `9222f3b`；另补一刀订正 · `e4d34d5` |'),
+           ]),
+           'docs/rounds/README.md': (99928, 'f9e2086448ffc2bd3e9520bf7acc0be38aba2067', [
+            ('Round 36 到 Round 288，共二百五十三份', 'Round 36 到 Round 289，共二百五十四份'),
+            ('；建档 5,273（`49c7ce8`），另补一刀订正（`e85fe15`） |', '；建档 5,273（`49c7ce8`），另补一刀订正（`e85fe15`） |\n| 289 | 2027-01-01 | [round-289.md](round-289.md) | 索引两页接上第 288 行：补记页 74,381 → 75,437、主索引 99,024 → 99,476、份数句到二百五十四份（`1d6743f`）；站点三页跟上，map 74,423 → 74,991、Now 21,680 → 21,674、首页 24,700 → 25,017（`cd8fe14`）；四份描述型台账与核对单收口到十六页合计 359,340（`2b52094`）；建档 5,082（`9222f3b`），另补一刀订正（`e4d34d5`） |'),
+           ]),
+          }
+
+          def apply(text, ops):
+              for op in ops:
+                  if op[0] == '@delline':
+                      prefix = op[1]
+                      lines = text.split('\n')
+                      hit = [i for i, l in enumerate(lines) if l.startswith(prefix)]
+                      assert len(hit) == 1, ('delline', prefix, hit)
+                      del lines[hit[0]]
+                      text = '\n'.join(lines)
+                  else:
+                      old, new = op
+                      assert text.count(old) == 1, ('not unique', old[:50])
+                      text = text.replace(old, new, 1)
+              return text
+
+          for path, item in OPS.items():
+              size, sha1w, ops = item
+              p = pathlib.Path(path)
+              text = apply(p.read_text(encoding='utf-8'), ops)
+              p.write_text(text, encoding='utf-8')
+              back = p.read_bytes()
+              assert len(back) == size, ('size', path, len(back), size)
+              assert hashlib.sha1(back).hexdigest() == sha1w, ('sha1', path)
+              print('ok', path, len(back))
+
+          print('all ok')
+
+          PY
+
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add -A
+          git commit -m "ci: index rows to 289"
+          git push
