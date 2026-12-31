@@ -1,0 +1,53 @@
+name: r278 publish checks
+on:
+  push:
+    paths:
+      - '.github/workflows/r278-publish-checks.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+
+          S1 = 17007; H1 = 'a558f1578aa41369618226bfe71edaf3d26147ff'
+
+          def gate(path, size, sha1):
+              b = open(path, 'rb').read()
+              d = hashlib.sha1(b).hexdigest()
+              if size == 0:
+                  print('MEASURE', path, len(b), d); return
+              assert len(b) == size, (path, len(b), size)
+              assert d == sha1, (path, d, sha1)
+
+          p1 = 'docs/publish-checks.md'
+          s = open(p1, encoding='utf-8').read()
+          PARA = (
+              'Round 277 实证一处，也是这条路上第一次被断言真正救下来：站点那支首版将「二百四十一份」写成了「二百十一份」，'
+              '三字节之差先在本地对账时露头（远端 6,040、本地 6,043，差额正是那个「四」）。CI 跑完之后仓库里一格未动——'
+              '因为 `check()` 写在写文件之后、`git add` 之前，字节一对不上就抛，整支停在提交门口。要紧的是这个次序：'
+              '断言放在写之后，才有新内容可比；放在写之前，比的是旧值，永远过。'
+          )
+
+          PARA2 = (
+              '改好内容重推同一路径（`9265093`），同一支 workflow 重跑一遍即落库，不必再新建第二支。Round 278 沿用此路，'
+              '三支皆一次过：索引两页 63,455 → 64,407 与 94,187 → 94,660（`5672343` 推脚本、`935a367` CI 落库），'
+              '站点三页 69,365 / 21,278 / 21,601 → 69,792 / 21,352 / 21,849（`e2a5007` 推脚本、`b949dff` CI 落库），'
+              '三份 `size` 与 `sha1` 全过，本地稿与服务端 `diff` 报 IDENTICAL。'
+          )
+
+          s = s.rstrip('\n') + '\n\n' + PARA + '\n\n' + PARA2 + '\n'
+          open(p1, 'w', encoding='utf-8').write(s)
+          gate(p1, S1, H1)
+          print('done')
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/publish-checks.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: publish checks round 278"
+          git push
