@@ -1,0 +1,37 @@
+name: publish-checks-round-251
+
+on:
+  push:
+    paths:
+      - .github/workflows/publish-checks-round-251.yml
+
+permissions:
+  contents: write
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Append round 251 evidence
+        run: |
+          python3 - <<'PY'
+          p = 'docs/publish-checks.md'
+          s = open(p, encoding='utf-8').read()
+          old = 'blob `b67f44df`）。'
+          assert s.count(old) == 1, 'anchor'
+          add = ('Round 251 实证一处：主索引 `docs/rounds/README.md` 38,128 → 83,028 字节'
+                 '（`a59d979` 推脚本、`d9feaf2` CI 落库，blob `11b8c2c1`），九十八行由补记页取行、'
+                 '日期用 `git log --diff-filter=A` 逐份问出；同一笔里补记页 41,289 → 42,920'
+                 '（blob `3d961a63`）。可见一支 workflow 能同时改几份文件，几份都落在同一条 commit 里。')
+          s = s.replace(old, old + chr(10) + chr(10) + add, 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          print(len(s.encode()))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/publish-checks.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs(publish-checks): 第七段补一条 R251 实证"
+          git push
