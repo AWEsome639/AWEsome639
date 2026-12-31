@@ -1,0 +1,71 @@
+name: r279-index-278
+on:
+  push:
+    paths:
+      - .github/workflows/r279-index-278.yml
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          TAIL = 'docs/rounds/index-tail.md'
+          IDX = 'docs/rounds/README.md'
+          TAIL_ROW = ('| 278 | 站点 `map.html`、`now.html`、`index.html`、`docs/reading-map.md`、`docs/shortlink-inventory.md`、`docs/site-nav-audit.md`、`docs/publish-checks.md`、`docs/rounds/round-278.md` | '
+                      '索引两页接上第 277 行（补记页表行一百二十八、主索引份数句推到 Round 277 / 二百四十二份）；站点三页跟着走：map 补第 277 行、表后句改到第 277 行并注明补行轮次，Now 四卡整块换 274–277、台账句到 `round-277.md`、一百二十八行、六万四千四百零七字节；三份描述型台账收口到 350,651；核对单补两段实证；末者建档 | '
+                      'index-tail 64,407 → @@TL@@、主索引 94,660 → @@RM@@ · `935a367`；map 69,365 → 69,792、now 21,278 → 21,352、index 21,601 → 21,849 · `b949dff`；三份台账 · `fe9cadb`；核对单 15,998 → 17,007 · `503afcc`；round-278 新建 5,454 · `f646721` |')
+          IDX_ROW = ('| 278 | 2027-01-01 | [round-278.md](round-278.md) | '
+                     '索引两页接上第 277 行：补记页 64,407 → @@TL@@、主索引 94,660 → @@RM@@、份数句到二百四十三份（`935a367`）；站点三页推前，map 69,365 → 69,792、Now 21,278 → 21,352、首页 21,601 → 21,849（`b949dff`）；三份描述型台账收口到十六页合计 350,651（`fe9cadb`）；核对单补两段实证到 17,007（`503afcc`）；建档 5,454（`f646721`） |')
+          OLD_COUNT = 'Round 36 到 Round 277，共二百四十二份'
+          NEW_COUNT = 'Round 36 到 Round 278，共二百四十三份'
+
+          def raw(p):
+              return open(p, 'rb').read().decode('utf-8')
+
+          def ins(s, prefix, row):
+              lines = s.split('\n')
+              pos = [i for i, ln in enumerate(lines) if ln.startswith(prefix)]
+              assert len(pos) == 1, prefix
+              lines.insert(pos[0] + 1, row)
+              return '\n'.join(lines)
+
+          t_src = raw(TAIL)
+          i_src = raw(IDX)
+          assert len(t_src.encode()) == 64407
+          assert len(i_src.encode()) == 94660
+          t_body = ins(t_src, '| 277 | 站点 `map.html`', TAIL_ROW)
+          i_body = ins(i_src, '| 277 | 2027-01-01 | [round-277.md]', IDX_ROW)
+          assert i_body.count(OLD_COUNT) == 1
+          i_body = i_body.replace(OLD_COUNT, NEW_COUNT)
+          tl, rm = '0', '0'
+          for _ in range(12):
+              t_c = t_body.replace('@@TL@@', tl).replace('@@RM@@', rm)
+              i_c = i_body.replace('@@TL@@', tl).replace('@@RM@@', rm)
+              n_tl, n_rm = format(len(t_c.encode()), ','), format(len(i_c.encode()), ',')
+              if n_tl == tl and n_rm == rm:
+                  break
+              tl, rm = n_tl, n_rm
+          t_fin = t_body.replace('@@TL@@', tl).replace('@@RM@@', rm)
+          i_fin = i_body.replace('@@TL@@', tl).replace('@@RM@@', rm)
+          assert '@@' not in t_fin and '@@' not in i_fin
+          assert format(len(t_fin.encode()), ',') == tl
+          assert format(len(i_fin.encode()), ',') == rm
+          assert t_fin.count('| 278 |') == 1 and i_fin.count('| 278 |') == 1
+          open(TAIL, 'w', encoding='utf-8').write(t_fin)
+          open(IDX, 'w', encoding='utf-8').write(i_fin)
+          for p in (TAIL, IDX):
+              b = raw(p).encode()
+              print(p, len(b), hashlib.sha1(b).hexdigest()[:12])
+          PY
+      - name: commit
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: index pages to row 278"
+          git push
