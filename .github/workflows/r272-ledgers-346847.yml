@@ -1,0 +1,81 @@
+name: r272-ledgers-346847
+on:
+  push:
+    paths:
+      - .github/workflows/r272-ledgers-346847.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          P = r"""
+          ##FILE docs/shortlink-inventory.md
+          ##SIZE 12970
+          ##SHA1 c7ca7a2f3c9bd75a6a93040061607a85370887b6
+          时点：Round 269（2027-01-01）<<时点：Round 272（2027-01-01）
+          页面合计 346,059 字节。<<页面合计 346,847 字节。
+          | `map.html` | 63,413 | 24 | 22 |<<| `map.html` | 67,179 | 24 | 22 |
+          | `now.html` | 21,609 | 26 | 24 |<<| `now.html` | 21,647 | 26 | 24 |
+          | `index.html` | 20,219 | 19 | 18 |<<| `index.html` | 20,363 | 19 | 18 |
+          合计换到 346,059。<<合计换到 346,059。^^^^- Round 270 未动十六页，只换主页仓的三份描述型台账（`c83d913`）：本页合计句、阅读地图三行与审计单三行一起换到 R269 的截面，处数 267、唯一值 232 与 171 三列照旧。^^^^- Round 271 换数到 R271 截面：站点三页跟着 R270 走——`map.html` 补 269 与 270 两行、到 67,179，`now.html` 台账句推到 `round-270.md`、到 21,647，`index.html` 的 `Latest` 改「最近十八轮」、到 20,363（三页同笔 `922c255`）；三页添的两行表行与两张轮次卡都没有新短链，处数 267、唯一值 232 与 171 三列照旧，合计换到 346,847。^^^^- Round 272 收口：本页时点句改到 Round 272、合计句换到 346,847，`map.html` 那一行从 R255 留下的 63,413 直接换到 67,179（欠了两轮），`now.html` 与 `index.html` 两行换到 21,647 与 20,363；阅读地图与审计单同笔换值，主索引与补记页接上 270、271 两行（`83c2794`）。十六页合计 346,847，处数 267、唯一值 232 与 171 三列未动。
+          ##END
+          ##FILE docs/reading-map.md
+          ##SIZE 48927
+          ##SHA1 4e7ed6a770603bdcb5c07470e4088fa496824c74
+          当轮（Round 269）<<当轮（Round 272）
+          | 首页 | `index.html` | 20,219 | `bfb09ba` |<<| 首页 | `index.html` | 20,363 | `922c255` |
+          | Map | `map.html` | 66,573 | `0fb02b3` |<<| Map | `map.html` | 67,179 | `922c255` |
+          | Now | `now.html` | 21,609 | `bfb09ba` |<<| Now | `now.html` | 21,647 | `922c255` |
+          `docs/rounds/README.md` | 91,085 字节 | 一轮一行，表体止于第 268 行 |<<`docs/rounds/README.md` | 92,228 字节 | 一轮一行，表体止于第 271 行 |
+          57,041 字节，表行一百一十九条（含表头两行，数据 153–268，另有一行是第 225 行的归属订正）<<59,317 字节，表行一百二十二条（含表头两行，数据 153–271，另有一行是第 225 行的归属订正）
+          | 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 268 行 |<<| 落点顺序 | 站点仓 `map.html` 第六节 | 表体止于第 271 行 |
+          `docs/publish-checks.md`（14,644 字节）<<`docs/publish-checks.md`（15,998 字节）
+          `docs/shortlink-inventory.md`（11,446 字节）<<`docs/shortlink-inventory.md`（12,970 字节）
+          十六页合计 346,059。<<十六页合计 346,059。^^^^Round 270 先将三份描述型台账换到 R269 的截面（`c83d913`），接着索引两页接上第 269 行（`281d3ab`），最后建档 `round-270.md`（`ca467d8e`）；Round 271 让站点三页跟上——`map.html` 补 269 与 270 两行、到 67,179，`now.html` 到 21,647，`index.html` 到 20,363（三页同笔 `922c255`），同一笔里核对单第七段添上纯文本载荷的写法与三页实证（14,644 → 15,998，`5468892`）；Round 272 将这三页的新字节一次收进本页十六行——首页、Map、Now 三行与表内主索引、补记、落点顺序三格一并换值，主索引到 92,228（表体止于第 271 行）、补记到 59,317（表行一百二十二条），表外那句短链清单跟到 12,970，十六页合计 346,847。
+          ##END
+          ##FILE docs/site-nav-audit.md
+          ##SIZE 10337
+          ##SHA1 625a4f78ee6f78d3b2475bbf87f3b0a1cd361ce4
+          | `index.html` | 20,219 | 16 | — |<<| `index.html` | 20,363 | 16 | — |
+          | `map.html` | 66,573 | 12 | — （R255 补轮次表 253、254 两行） |<<| `map.html` | 67,179 | 12 | — （R271 补轮次表 269、270 两行） |
+          | `now.html` | 21,609 | 11 | — （首页写作 `./`） |<<| `now.html` | 21,647 | 11 | — （首页写作 `./`） |
+          ，R269 复算 346,059。<<，R269 复算 346,059，R270 未动十六页，R271 复算 346,847（三页同笔长 788 字节），R272 复算 346,847。
+          nav 条数与缺口保持零，十六页合计 346,059。<<nav 条数与缺口保持零，十六页合计 346,059。^^^^- R270（2027-01-01）：这一轮没动十六页，只换主页仓的三份描述型台账（`c83d913`）与索引两页（`281d3ab`）；本表三行的字节、nav 条数与缺口两栏都照 R269 复测值，未动。^^^^- R271（2027-01-01）：站点三页跟着 R270 走——`map.html` 补 269 与 270 两行、到 67,179，`now.html` 台账句推到 `round-270.md`、四轮换底 267–270、到 21,647，`index.html` 的 `Latest` 改「最近十八轮」、到 20,363（三页同笔 `922c255`）；本表首页、Map、Now 三行的字节跟着换，nav 条数与缺口保持零，十六页合计 346,847。^^^^- R272（2027-01-01）：三份描述型台账收口，本表时点句之外的字节与合计一并换到 R272 截面；nav 未重测，条数与缺口两栏仍照 R256 实测值，事实未变，只是没有重新数一遍。
+          ##END
+          """
+          def dec(t): return t.replace('^^', '\n')
+          mode, cur, files = None, None, {}
+          for ln in P.split('\n'):
+              if ln.startswith('##FILE'):
+                  cur = ln.split(' ', 1)[1].strip(); files[cur] = {'subs': []}
+              elif ln.startswith('##SIZE'): files[cur]['size'] = int(ln.split(' ', 1)[1])
+              elif ln.startswith('##SHA1'): files[cur]['sha'] = ln.split(' ', 1)[1].strip()
+              elif ln == '##END': cur = None
+              elif cur is None: pass
+              else:
+                  o, n = ln.split('<<', 1); files[cur]['subs'].append([o, n])
+          for name in files:
+              f = files[name]
+              s = open(name, encoding='utf-8').read()
+              for o, n in f['subs']:
+                  o = dec(o); n = dec(n)
+                  assert s.count(o) == 1, (name, o[:30], s.count(o))
+                  s = s.replace(o, n)
+              open(name, 'w', encoding='utf-8').write(s)
+              b = s.encode()
+              assert len(b) == f['size'], (name, len(b), f['size'])
+              assert hashlib.sha1(b).hexdigest() == f['sha'], (name, hashlib.sha1(b).hexdigest())
+              print('ok', name, len(b))
+
+          PY
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+          git add docs/reading-map.md docs/shortlink-inventory.md docs/site-nav-audit.md
+          git diff --cached --quiet && echo nothing-to-commit || git commit -m "docs: align three ledgers to 346847"
+          git push
