@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 P1 = (
     "这一轮三处常数先现量再写：`map.html` 里以 `<tr><td>` 开头的行上一轮二百二十一、插一行后二百二十二；"
     "同一串当子串数是三百四十五与三百四十六。`now.html` 里删掉 330 那张卡之后 `round-330.md` 全页归零；"
-    "`index.html` 末行改指之后 `round-333` 归零、`round-344` 不存在，新名 `round-334` 恰两处。"
+    "`index.html` 末行改指之后 `round-333` 归零、`round-334` 恰两处。"
 )
 P2 = (
     "这一轮三页一共长 1,649 字节：`map.html` 接上第 334 行（新行 914 字节、两段表后句各续 34），"
