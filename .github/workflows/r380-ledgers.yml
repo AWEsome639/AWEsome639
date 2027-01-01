@@ -1,0 +1,27 @@
+name: r380 ledgers
+on:
+  push:
+    paths:
+      - '.github/workflows/r380-ledgers.yml'
+permissions:
+  contents: write
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: configure git
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+      - name: run ledger a
+        run: python3 docs/ci/r380-ledger-a.py
+      - name: run ledger b
+        run: python3 docs/ci/r380-ledger-b.py
+      - name: commit and push
+        run: |
+          git add docs/publish-checks.md docs/shortlink-inventory.md docs/reading-map.md docs/site-nav-audit.md docs/rounds/sums-audit.md
+          git commit -m "docs: ledgers record round 379"
+          git push
