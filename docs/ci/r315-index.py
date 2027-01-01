@@ -20,7 +20,8 @@ ROW314 = ("| 314 | 站点 `map.html`、`now.html`、`index.html`、`ci/`；主�
     "阅读地图 80,505 → 81,021、导航审计 31,760 → 32,213 · `e65a123`；"
     "round-314 新建 3,120 · `bd89f41` |")
 
-TAIL_L = TAIL.read_text(encoding='utf-8').split('\n')
+TAIL_OLD = TAIL.read_text(encoding='utf-8')
+TAIL_L = TAIL_OLD.split('\n')
 hits = [i for i, l in enumerate(TAIL_L) if l.startswith('| 313 | 站点')]
 assert len(hits) == 1, hits
 i = hits[0]
@@ -29,7 +30,8 @@ assert ROW314.count('| 314 |') == 1
 TAIL_NEW = TAIL_L[:i + 1] + [ROW314] + TAIL_L[i + 1:]
 new_t = '\n'.join(TAIL_NEW)
 
-MAIN_L = MAIN.read_text(encoding='utf-8').split('\n')
+MAIN_OLD = MAIN.read_text(encoding='utf-8')
+MAIN_L = MAIN_OLD.split('\n')
 s18 = MAIN_L[18]
 assert s18.count('Round 36 到 Round 313，共二百七十八份') == 1
 assert s18.count('台账句那五处替换全等长。') == 1
@@ -54,8 +56,8 @@ assert ROW314M.count('[round-314.md]') == 1
 MAIN_L = MAIN_L[:j + 1] + [ROW314M] + MAIN_L[j + 1:]
 new_m = '\n'.join(MAIN_L)
 
-assert new_t.count('| 314 |') == 2
-assert new_m.count('| 314 | 2027-01-01') == 1
+assert new_t.count('| 314 |') == TAIL_OLD.count('| 314 |') + 1
+assert new_m.count('| 314 | 2027-01-01') == MAIN_OLD.count('| 314 | 2027-01-01') + 1
 assert new_m.count('Round 36 到 Round 314，共二百七十九份') == 1
 assert new_m.count('Round 314 五笔数据一次全中') == 1
 
