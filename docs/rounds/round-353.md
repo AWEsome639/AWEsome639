@@ -25,7 +25,7 @@
 | `docs/shortlink-inventory.md` | 63,120 | 63,615 | +495 |
 | `docs/reading-map.md` | 106,268 | 106,692 | +424 |
 | `docs/site-nav-audit.md` | 60,164 | 60,634 | +470 |
-| `docs/rounds/sums-audit.md` | 5,358 | 5,430 | +72 |
+| `docs/rounds/sums-audit.md` | 5,358 | 5,431 | +73 |
 
 三页净长 1,712 字节：`map.html` 一笔 1,031 加两段表后句各 34 合 68，共 1,099；`now.html` 新卡 536 减掉被挤的 563、再加台账句 15，净短 12；`index.html` 段 625。十六页合计 457,460 → 459,172。三页小计 219,526 → 221,238。
 
