@@ -1,0 +1,29 @@
+name: r384 ledgers
+
+on:
+  push:
+    paths: ['.github/workflows/r384-ledgers.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: config
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+      - name: ledger a
+        run: python3 docs/ci/r384-ledger-a.py
+      - name: ledger b
+        run: python3 docs/ci/r384-ledger-b.py
+      - name: commit
+        run: |
+          git add docs/publish-checks.md docs/shortlink-inventory.md docs/reading-map.md docs/site-nav-audit.md docs/rounds/sums-audit.md
+          git commit -m "docs: ledgers record round 383"
+          git push
