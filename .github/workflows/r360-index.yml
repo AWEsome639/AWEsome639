@@ -1,4 +1,4 @@
-name: r360 index
+name: r360 index retry
 on:
   push:
     paths: ['docs/ci/r360-index.yml']
