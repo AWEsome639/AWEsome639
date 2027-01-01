@@ -1,0 +1,28 @@
+name: r371 index
+
+on:
+  push:
+    paths:
+      - '.github/workflows/r371-index.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: configure git
+        run: |
+          git config user.name 'Zile WANG'
+          git config user.email '629469514@qq.com'
+      - name: index
+        run: python3 docs/ci/r371-index.py
+      - name: commit and push
+        run: |
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git commit -m 'docs: index record round 370'
+          git push
