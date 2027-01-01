@@ -1,0 +1,25 @@
+name: r393 index
+on:
+  push:
+    paths:
+      - '.github/workflows/r393-index.yml'
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: configure git
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+      - name: index
+        run: python3 docs/ci/r393-index.py
+      - name: commit and push
+        run: |
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git commit -m "docs: index records rounds 391 and 392"
+          git push
