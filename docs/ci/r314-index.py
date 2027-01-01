@@ -1,9 +1,7 @@
 import os, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-for _ in range(3):
-    ROOT = ROOT.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 
 TAIL = ROOT / 'docs/rounds/index-tail.md'
 IDX = ROOT / 'docs/rounds/README.md'
@@ -54,7 +52,7 @@ assert old_t.count('| 313 |') == 0
 new_lines = lines[:j + 1] + [ROW] + lines[j + 1:]
 new_t = '\n'.join(new_lines)
 assert new_t.count(ROW) == 1
-assert new_t.count('| 313 |') == 2, new_t.count('| 313 |')
+assert new_t.count('| 313 |') == 1
 assert new_t.endswith('\n')
 
 old_i = IDX.read_text(encoding='utf-8')
