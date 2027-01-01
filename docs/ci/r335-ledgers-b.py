@@ -61,7 +61,7 @@ P5 = (
 N = N[:-1] + ["", P5, ""]
 out2 = "\n".join(N)
 assert out2.count("R335 复算 428,122。") == 1
-assert out2.count("428,122") == 2, out2.count("428,122")
+assert out2.count("428,122") == 1, out2.count("428,122")
 print("site-nav-audit", len(t.encode()), "->", len(out2.encode()))
 
 if os.environ.get("DRY"):
