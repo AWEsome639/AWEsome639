@@ -1,0 +1,23 @@
+name: r336 ledgers b
+on:
+  push:
+    paths:
+      - '.github/workflows/r336-ledgers-b.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          python3 docs/ci/r336-ledgers-b-fix.py
+          python3 docs/ci/r336-ledgers-b-fix2.py
+          python3 docs/ci/r336-ledgers-b.py
+          git add docs/reading-map.md docs/site-nav-audit.md
+          git commit -m "docs: reading map and site nav audit to round 336"
+          git push
