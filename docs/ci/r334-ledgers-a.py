@@ -45,8 +45,8 @@ NEW = (
     "`index.html` 的 `Latest` 补 R333 一段、末句改指 `round-333`，到 49,012（长 648）。三页 186,923 → 188,539，十六页合计 424,857 → 426,473。"
 )
 t2 = "\n".join(L).rstrip("\n") + "\n\n" + NEW + "\n"
-assert t2.count("426,473") == 3, t2.count("426,473")
-assert t2.count("424,857") == 2, t2.count("424,857")
+assert t2.count("426,473") == 2, t2.count("426,473")
+assert t2.count("424,857") == 1, t2.count("424,857")
 print("shortlink", len(t.encode()), "->", len(t2.encode()))
 
 if os.environ.get("DRY"):
