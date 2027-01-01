@@ -31,6 +31,7 @@ ROW_MAIN = ('| 359 | 2027-01-01 | [round-359.md](round-359.md) | '
             '四份台账 107,192 / 67,089 / 109,460 / 63,464；十六页合计 469,173（现量口径） | '
             '`d2554d7` `14c94df` `94c0a1e` `2638364` `98fec44` `8086857` |')
 
+# --- index-tail.md
 s = TAIL.read_text()
 b0 = len(s.encode())
 L = s.split('\n')
@@ -40,8 +41,10 @@ assert s.count('| 359 |') == 0
 L.insert(218, ROW_TAIL)
 new = '\n'.join(L)
 assert new.count('| 359 |') == 1
+assert len(new.encode()) == 168386 + len(ROW_TAIL.encode()) + 1
 TAIL.write_text(new)
 
+# --- rounds/README.md
 s2 = MAIN.read_text()
 b2 = len(s2.encode())
 M = s2.split('\n')
