@@ -1,0 +1,21 @@
+name: r340 sums
+on:
+  push:
+    paths:
+      - '.github/workflows/r340-sums.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          python3 docs/ci/r340-sums.py
+          git add docs/rounds/sums-audit.md
+          git commit -m "docs: sums audit add round 340 row"
+          git push
