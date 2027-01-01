@@ -1,0 +1,21 @@
+name: r321 ledgers B
+on:
+  push:
+    paths:
+      - '.github/workflows/r321-ledgers-b.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          python3 docs/ci/r321-ledgers-b.py
+          git add docs/reading-map.md docs/site-nav-audit.md
+          git commit -m "docs: ledgers B to round 321"
+          git push
