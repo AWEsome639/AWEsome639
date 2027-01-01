@@ -1,0 +1,21 @@
+name: r321 ledgers A
+on:
+  push:
+    paths:
+      - '.github/workflows/r321-ledgers-a.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          python3 docs/ci/r321-ledgers-a.py
+          git add docs/publish-checks.md docs/shortlink-inventory.md
+          git commit -m "docs: ledgers A to round 321"
+          git push
