@@ -36,7 +36,7 @@ PI = (
 )
 L = L[:-1] + ["", PS, "", PI, ""]
 out = "\n".join(L)
-assert out.count("94ffe3d") == 3
+assert out.count("94ffe3d") == 4
 assert out.count("426,473") == 1
 print("reading-map", len(s.encode()), "->", len(out.encode()))
 
