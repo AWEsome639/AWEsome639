@@ -1,0 +1,21 @@
+name: r324 index
+on:
+  push:
+    paths:
+      - '.github/workflows/r324-index.yml'
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          python3 docs/ci/r324-index.py
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git commit -m "docs: index pages to round 323"
+          git push
