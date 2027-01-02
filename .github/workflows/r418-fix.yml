@@ -1,0 +1,26 @@
+name: r418 fix
+
+on:
+  push:
+    paths:
+      - '.github/workflows/r418-fix.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run fix payload
+        run: python3 docs/ci/r418-fix.py
+      - name: Commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add docs/site-nav-audit.md
+          git commit -m "docs: put the round 417 nav paragraph after round 415"
+          git push
