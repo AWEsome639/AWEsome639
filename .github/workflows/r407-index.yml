@@ -1,0 +1,26 @@
+name: r407-index
+
+on:
+  push:
+    paths:
+      - '.github/workflows/r407-index.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: run payload
+        run: python3 docs/ci/r407-index.py
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git commit -m "docs: index rows 402 and 403"
+          git push
