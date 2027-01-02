@@ -1,1 +1,23 @@
-PLACEHOLDER_AR
+name: r440 ledgers a
+on:
+  push:
+    paths:
+      - .github/workflows/r440-ledgers-a.yml
+permissions:
+  contents: write
+jobs:
+  ledgers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: run payload
+        run: python3 docs/ci/r440-ledgers-a.py
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add docs/publish-checks.md docs/shortlink-inventory.md
+          git commit -m "docs: push the publish checks and shortlink ledger to round 439"
+          git push
