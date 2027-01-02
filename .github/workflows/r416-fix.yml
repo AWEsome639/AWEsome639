@@ -1,0 +1,26 @@
+name: r416 fix
+
+on:
+  push:
+    paths:
+      - '.github/workflows/r416-fix.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Correct the card rotation wording
+        run: python3 docs/ci/r416-fix.py
+      - name: Commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add docs/rounds/round-415.md
+          git commit -m "docs: correct round 415 card rotation wording"
+          git push
