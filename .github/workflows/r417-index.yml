@@ -1,0 +1,23 @@
+name: round 417 index
+on:
+  push:
+    paths:
+      - .github/workflows/r417-index.yml
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: apply
+        run: python3 docs/ci/r417-index.py
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add docs/rounds/index-tail.md docs/rounds/README.md
+          git commit -m "docs: index rows 412-413 for rounds 415-416"
+          git push
