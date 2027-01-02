@@ -1,0 +1,23 @@
+name: r431c record fix
+on:
+  push:
+    paths:
+      - .github/workflows/r431c-doc.yml
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: run payload
+        run: python3 docs/ci/r431c-doc.py
+      - name: commit
+        run: |
+          git config user.name "Zile WANG"
+          git config user.email "629469514@qq.com"
+          git add docs/rounds/round-431.md
+          git commit -m "docs: tighten the index-drift point in round 431"
+          git push
